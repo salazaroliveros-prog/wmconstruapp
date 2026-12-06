@@ -1,0 +1,106 @@
+/**
+ * Asesor financiero local: analiza flujo de efectivo, gasto e ingresos por
+ * proyecto y emite sugerencias accionables. No usa servicios externos.
+ */
+import type { ModuleRecord } from '../domain/records'
+import { fieldNumber, fieldText } from '../domain/records'
+import type { Portfolio } from '../domain/project'
+import { formatCurrency } from '../lib/format'
+import type { Insight } from './types'
+
+export interface CashFlowPoint {
+  label: string
+  income: number
+  expense: number
+}
+
+export interface FinancialAdvice {
+  income: number
+  expense: number
+  net: number
+  available: number
+  burnRate: number
+  runwayMonths: number
+  suggestions: Insight[]
+}
+
+const sum = (records: ModuleRecord[], key: string): number =>
+  records.reduce((total, record) => total + fieldNumber(record, key), 0)
+
+/** Agrupa ingresos (FEL) y gastos por mes (YYYY-MM) para el gráfico de flujo. */
+export const buildCashFlow = (invoices: ModuleRecord[], expenses: ModuleRecord[]): CashFlowPoint[] => {
+  const buckets = new Map<string, CashFlowPoint>()
+  const add = (record: ModuleRecord, kind: 'income' | 'expense') => {
+    const raw = fieldText(record, kind === 'income' ? 'issueDate' : 'date')
+    const month = /^\d{4}-\d{2}/.test(raw) ? raw.slice(0, 7) : 'sin-fecha'
+    const point = buckets.get(month) ?? { label: month, income: 0, expense: 0 }
+    point[kind] += fieldNumber(record, 'amount')
+    buckets.set(month, point)
+  }
+  invoices.forEach((record) => add(record, 'income'))
+  expenses.forEach((record) => add(record, 'expense'))
+  return [...buckets.values()].sort((a, b) => a.label.localeCompare(b.label))
+}
+
+export const financialAdvisor = (
+  portfolio: Portfolio,
+  invoices: ModuleRecord[],
+  expenses: ModuleRecord[],
+): FinancialAdvice => {
+  const income = sum(invoices, 'amount')
+  const expense = sum(expenses, 'amount')
+  const net = income - expense
+  const available = portfolio.summary.totalAvailable
+  const burnRate = expense
+  const runwayMonths = burnRate > 0 ? Math.round((available / burnRate) * 10) / 10 : 0
+  const suggestions: Insight[] = []
+
+  if (portfolio.summary.totalBudget === 0) {
+    suggestions.push({
+      id: 'fin-empty',
+      severity: 'info',
+      title: 'Sin datos financieros',
+      message: 'Registra proyectos, gastos y facturas para activar el asesor financiero.',
+    })
+    return { income, expense, net, available, burnRate, runwayMonths, suggestions }
+  }
+
+  if (available < portfolio.summary.totalBudget * 0.15) {
+    suggestions.push({
+      id: 'fin-liquidity',
+      severity: 'critical',
+      title: 'Liquidez baja',
+      message: `El disponible (${formatCurrency(available)}) es menor al 15% del presupuesto. Prioriza cobros y controla egresos.`,
+    })
+  }
+  if (expense > income && income > 0) {
+    suggestions.push({
+      id: 'fin-burn',
+      severity: 'warning',
+      title: 'Gastos superan ingresos',
+      message: `Los gastos (${formatCurrency(expense)}) exceden los ingresos (${formatCurrency(income)}) en ${formatCurrency(expense - income)}.`,
+    })
+  }
+  if (net > 0) {
+    suggestions.push({
+      id: 'fin-positive',
+      severity: 'success',
+      title: 'Flujo de efectivo positivo',
+      message: `Ingresos netos de ${formatCurrency(net)}. Considera reinvertir en los proyectos en ejecución.`,
+    })
+  }
+  portfolio.projects
+    .filter((project) => project.stage === 'execution' && project.executionRate >= 85)
+    .slice(0, 3)
+    .forEach((project) => {
+      suggestions.push({
+        id: `fin-${project.id}`,
+        severity: 'warning',
+        title: `Margen ajustado en ${project.name}`,
+        message: `Ejecución al ${Math.round(project.executionRate)}% del presupuesto. Disponible: ${formatCurrency(project.available)}.`,
+        project: project.name,
+      })
+    })
+
+  return { income, expense, net, available, burnRate, runwayMonths, suggestions }
+}

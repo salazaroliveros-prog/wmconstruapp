@@ -2,6 +2,8 @@ import { useEffect, useMemo, useRef, type CSSProperties } from 'react'
 import { appModules } from './moduleCatalog'
 import { useAllModuleRecords } from './useAllModuleRecords'
 import { computeDashboardMetrics } from '../domain/metrics'
+import { buildIntelligence } from '../ai'
+import { STAGES, STAGE_ORDER } from '../domain/project'
 import {
   currentPeriodLabel,
   formatCurrency,
@@ -11,6 +13,10 @@ import {
   initials,
 } from '../lib/format'
 import { pushNotification } from '../lib/notifications'
+import DonutChart from '../components/charts/DonutChart'
+import BarChart from '../components/charts/BarChart'
+import CashFlowChart from '../components/charts/CashFlowChart'
+import IntelligencePanel from '../components/IntelligencePanel'
 
 interface DashboardProps {
   userId: string
@@ -24,6 +30,7 @@ const moduleLabels: Record<string, string> = Object.fromEntries(
 export default function Dashboard({ userId, userLabel }: DashboardProps) {
   const byModule = useAllModuleRecords(userId)
   const metrics = useMemo(() => computeDashboardMetrics(byModule, moduleLabels), [byModule])
+  const intelligence = useMemo(() => buildIntelligence(byModule), [byModule])
   const period = currentPeriodLabel()
   const alertsNotified = useRef(false)
 
@@ -44,6 +51,18 @@ export default function Dashboard({ userId, userLabel }: DashboardProps) {
 
   const executionRate = Math.round(metrics.executionRate)
   const progress = Math.round(metrics.avgProgress)
+  const { portfolio, cashFlow } = intelligence
+  const { summary, projects } = portfolio
+
+  const stageData = STAGE_ORDER.map((stage) => ({
+    label: STAGES[stage].label,
+    value: projects.filter((project) => project.stage === stage).length,
+    color: STAGES[stage].color,
+  }))
+
+  const topProjects = projects
+    .slice(0, 5)
+    .map((project) => ({ label: project.name, primary: project.budget, secondary: project.spent }))
 
   return (
     <main className="app-main">
@@ -89,6 +108,28 @@ export default function Dashboard({ userId, userLabel }: DashboardProps) {
             <span className="metric-trend">
               {metrics.hasBudget ? `${formatPercent(executionRate)} ejecutado` : 'Sin presupuesto conectado'}
             </span>
+          </div>
+        </article>
+
+        <article className="metric-card">
+          <div className="metric-heading">
+            <p>Disponible</p>
+            <span className="metric-icon" aria-hidden="true">◈</span>
+          </div>
+          <strong className="metric-value">{metrics.hasBudget ? formatCurrency(metrics.availableBudget) : '—'}</strong>
+          <div className="metric-footer">
+            <span className="metric-trend">{metrics.hasBudget ? `${formatCurrency(metrics.executedBudget)} ejecutado` : 'Sin datos'}</span>
+          </div>
+        </article>
+
+        <article className="metric-card">
+          <div className="metric-heading">
+            <p>Flujo neto</p>
+            <span className="metric-icon" aria-hidden="true">⇅</span>
+          </div>
+          <strong className="metric-value">{metrics.hasProjects ? formatCurrency(intelligence.advisor.net) : '—'}</strong>
+          <div className="metric-footer">
+            <span className="metric-trend">{metrics.hasProjects ? `Ingresos ${formatCurrency(intelligence.advisor.income)}` : 'Sin movimientos'}</span>
           </div>
         </article>
 
@@ -211,6 +252,110 @@ export default function Dashboard({ userId, userLabel }: DashboardProps) {
           )}
         </article>
       </section>
+
+      <section className="charts-grid" aria-label="Gráficas del portafolio">
+        <article className="surface-card chart-card">
+          <div className="card-heading">
+            <div>
+              <p className="eyebrow">Estado del portafolio</p>
+              <h2>Etapas</h2>
+            </div>
+          </div>
+          <div className="chart-donut-wrap">
+            <DonutChart
+              data={stageData}
+              centerLabel="Proyectos"
+              ariaLabel="Distribución de proyectos por etapa"
+            />
+            <ul className="chart-legend-list">
+              {stageData.map((item) => (
+                <li key={item.label}>
+                  <i style={{ background: item.color }} />
+                  <span>{item.label}</span>
+                  <strong>{item.value}</strong>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </article>
+
+        <article className="surface-card chart-card">
+          <div className="card-heading">
+            <div>
+              <p className="eyebrow">Control financiero</p>
+              <h2>Presupuesto vs. ejecutado</h2>
+            </div>
+          </div>
+          <BarChart data={topProjects} ariaLabel="Presupuesto versus ejecutado por proyecto" />
+        </article>
+
+        <article className="surface-card chart-card">
+          <div className="card-heading">
+            <div>
+              <p className="eyebrow">Liquidez</p>
+              <h2>Flujo de efectivo</h2>
+            </div>
+          </div>
+          <CashFlowChart data={cashFlow} />
+        </article>
+      </section>
+
+      <section className="surface-card portfolio-card" aria-label="Portafolio de proyectos">
+        <div className="card-heading">
+          <div>
+            <p className="eyebrow">Portafolio</p>
+            <h2>Proyectos</h2>
+          </div>
+          <span className="status-chip status-neutral">{summary.total} total</span>
+        </div>
+        {projects.length === 0 ? (
+          <div className="dashboard-empty-note">
+            <strong>Aún no hay proyectos</strong>
+            <p>Registra proyectos en el módulo Proyectos para ver el portafolio y la inteligencia del sistema.</p>
+          </div>
+        ) : (
+          <div className="portfolio-table-wrap">
+            <table className="portfolio-table">
+              <thead>
+                <tr>
+                  <th>Proyecto</th>
+                  <th>Departamento</th>
+                  <th>Etapa</th>
+                  <th>Avance</th>
+                  <th>Presupuesto</th>
+                  <th>Ejecutado</th>
+                  <th>Disponible</th>
+                </tr>
+              </thead>
+              <tbody>
+                {projects.map((project) => (
+                  <tr key={project.id}>
+                    <td>
+                      <strong>{project.name}</strong>
+                      {project.code && <small>{project.code}</small>}
+                    </td>
+                    <td>{project.department}</td>
+                    <td>
+                      <span className={`stage-badge ${project.stageMeta.className}`}>{project.stageMeta.label}</span>
+                    </td>
+                    <td>
+                      <div className="portfolio-progress" style={{ '--value': project.progress } as CSSProperties}>
+                        <span className="portfolio-progress-fill" style={{ width: `${project.progress}%` }} />
+                        <em>{project.progress}%</em>
+                      </div>
+                    </td>
+                    <td>{formatCurrency(project.budget)}</td>
+                    <td>{formatCurrency(project.spent)}</td>
+                    <td>{formatCurrency(project.available)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
+
+      <IntelligencePanel intelligence={intelligence} />
 
       <p className="dashboard-user-note">Sesión de {userLabel}</p>
     </main>

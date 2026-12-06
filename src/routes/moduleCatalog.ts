@@ -1,3 +1,5 @@
+import { DEPARTMENT_NAMES } from '../domain/departments'
+
 export interface AppModule {
   id: string
   path: string
@@ -15,6 +17,8 @@ export interface ModuleField {
   label: string
   type: 'text' | 'email' | 'number' | 'date' | 'select' | 'textarea'
   options?: string[]
+  /** Por defecto true; false hace el campo opcional. */
+  required?: boolean
 }
 
 export interface ModuleForm {
@@ -213,7 +217,19 @@ export const moduleForms: Record<string, ModuleForm> = {
   projects: {
     recordName: 'proyecto',
     titleField: 'name',
-    fields: [text('name', 'Nombre del proyecto'), text('code', 'Código'), text('client', 'Cliente'), text('location', 'Ubicación'), amount('budget', 'Presupuesto (GTQ)'), amount('progress', 'Avance (%)')],
+    fields: [
+      text('name', 'Nombre del proyecto'),
+      text('code', 'Código'),
+      text('client', 'Cliente'),
+      text('location', 'Ubicación'),
+      amount('budget', 'Presupuesto (GTQ)'),
+      amount('progress', 'Avance (%)'),
+      { key: 'stage', label: 'Etapa', type: 'select', options: ['Planificación', 'En ejecución', 'Pausado', 'Finalizado'], required: false },
+      { key: 'department', label: 'Departamento', type: 'select', options: DEPARTMENT_NAMES, required: false },
+      { key: 'area', label: 'Área (m2)', type: 'number', required: false },
+      { key: 'startDate', label: 'Fecha de inicio', type: 'date', required: false },
+      { key: 'dueDate', label: 'Fecha de entrega', type: 'date', required: false },
+    ],
   },
   budgets: {
     recordName: 'partida APU',
