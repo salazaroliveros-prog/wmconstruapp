@@ -14,24 +14,50 @@ export interface InternalUser {
 }
 
 /**
+ * Clave de almacenamiento local para la sesión de respaldo cuando Firebase no está configurado.
+ */
+export const LOCAL_SESSION_KEY = 'wmconstruapp:session'
+
+/**
+ * Evento que notifica cambios de sesión en el modo local (misma pestaña).
+ */
+export const SESSION_CHANGE_EVENT = 'wmconstruapp:session-change'
+
+/**
  * Devuelve la sesión actual de Firebase Auth de forma síncrona.
- * Retorna null si no hay usuario autenticado o Firebase no está configurado.
+ * Cuando Firebase no está configurado, recupera la sesión de respaldo guardada en localStorage.
  */
 export const getInternalSession = (): InternalUser | null => {
   if (typeof window === 'undefined') return null
   try {
     const auth = getAuthInstance()
-    if (!auth) return null
-    const user = auth.currentUser
-    if (!user) return null
-    return {
-      uid: user.uid,
-      email: user.email || '',
-      displayName: user.displayName || user.email || '',
+    if (auth) {
+      const user = auth.currentUser
+      if (user) {
+        return {
+          uid: user.uid,
+          email: user.email || '',
+          displayName: user.displayName || user.email || '',
+        }
+      }
+    }
+  } catch {
+    // Firebase no disponible; se continúa con el respaldo local.
+  }
+
+  // Respaldo de almacenamiento local cuando Firebase no está configurado.
+  try {
+    const stored = localStorage.getItem(LOCAL_SESSION_KEY)
+    if (stored) {
+      const parsed = JSON.parse(stored)
+      if (parsed && typeof parsed.uid === 'string' && typeof parsed.email === 'string') {
+        return parsed as InternalUser
+      }
     }
   } catch {
     return null
   }
+  return null
 }
 
 /**
@@ -52,8 +78,25 @@ export const createInternalSession = async (
 
   const normalizedEmail = email.trim().toLowerCase()
   const auth = getAuthInstance()
+
+  // Firebase no configurado: crear sesión de respaldo en localStorage.
   if (!auth) {
-    throw new Error('Firebase no está configurado. No se puede autenticar.')
+    const user: InternalUser = {
+      uid: `local-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+      email: normalizedEmail,
+      displayName: normalizedEmail.split('@')[0],
+    }
+    try {
+      localStorage.setItem(LOCAL_SESSION_KEY, JSON.stringify(user))
+    } catch {
+      throw new Error('No se pudo guardar la sesión local. Revisa el almacenamiento del navegador.')
+    }
+    try {
+      window.dispatchEvent(new Event(SESSION_CHANGE_EVENT))
+    } catch {
+      // El entorno no permite enviar eventos; la sesión sigue válida.
+    }
+    return user
   }
 
   let userCredential: any
@@ -89,8 +132,19 @@ export const createInternalSession = async (
  */
 export const clearInternalSession = async (): Promise<void> => {
   const auth = getAuthInstance()
-  if (!auth) return
-  await signOut(auth)
+  if (auth) {
+    await signOut(auth)
+  }
+  try {
+    localStorage.removeItem(LOCAL_SESSION_KEY)
+  } catch {
+    // El almacenamiento local no está disponible; se ignora.
+  }
+  try {
+    window.dispatchEvent(new Event(SESSION_CHANGE_EVENT))
+  } catch {
+    // El entorno no permite enviar eventos.
+  }
 }
 
 /**
@@ -102,8 +156,11 @@ export const onInternalSessionChange = (
 ): (() => void) => {
   const auth = getAuthInstance()
   if (!auth) {
-    callback(null)
-    return () => {}
+    // Modo sin Firebase: notificar la sesión de respaldo actual y escuchar cambios locales.
+    callback(getInternalSession())
+    const handleChange = () => callback(getInternalSession())
+    window.addEventListener(SESSION_CHANGE_EVENT, handleChange)
+    return () => window.removeEventListener(SESSION_CHANGE_EVENT, handleChange)
   }
   const unsubscribe = onAuthStateChanged(auth, (firebaseUser: User | null) => {
     if (firebaseUser) {

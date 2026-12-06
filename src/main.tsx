@@ -13,10 +13,12 @@ root.render(
   </React.StrictMode>
 )
 
-// Register service worker for PWA functionality
+// Register service worker for PWA functionality under the app base path
+// (GitHub Pages project site: /wmconstruapp/).
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/service-worker.js').then((registration) => {
+    const swUrl = new URL('service-worker.js', document.baseURI).toString()
+    navigator.serviceWorker.register(swUrl).then((registration) => {
       console.log('Service Worker registered with scope:', registration.scope)
     }).catch((error) => {
       console.error('Service Worker registration failed:', error)

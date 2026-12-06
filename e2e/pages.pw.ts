@@ -33,7 +33,7 @@ test('login form supports keyboard focus and password managers', async ({ page }
   await expect(password).toHaveAttribute('autocomplete', 'current-password')
 })
 
-test('login valida credenciales localmente y conecta con Firebase cuando es necesario', async ({ page }) => {
+test('login valida credenciales localmente y abre la app sin Firebase', async ({ page }) => {
   let firebaseCalled = false
   await page.route('**/identitytoolkit.googleapis.com/**', (route) => {
     firebaseCalled = true
@@ -62,12 +62,33 @@ test('login valida credenciales localmente y conecta con Firebase cuando es nece
   await expect(page.getByRole('alert')).toHaveText(/al menos 6 caracteres/)
   expect(firebaseCalled).toBe(false)
 
-  // Credenciales con formato válido -> Firebase se llama
+  // Sin variables de Firebase configuradas no se contacta a Firebase;
+  // se crea una sesión local y se abre la aplicación.
   await page.getByLabel(/Contraseña/i).fill('contraseña-valida')
   await page.getByRole('button', { name: 'Ingresar' }).click()
 
-  // Firebase debe haberse llamado para la autenticación
-  expect(firebaseCalled).toBe(true)
-  // La app no debe presentar errores de página no capturados
-  expect(await page.locator('body').innerHTML()).toContain('wmconstruapp')
+  expect(firebaseCalled).toBe(false)
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/🏗️ wmconstruapp/)
+  await expect(page.getByRole('navigation', { name: 'Navegación principal' })).toBeVisible()
+})
+
+test('todos los módulos cargan tras iniciar sesión', async ({ page }) => {
+  await page.goto('/')
+  await page.getByLabel(/Correo electrónico/i).fill('persona@example.com')
+  await page.getByLabel(/Contraseña/i).fill('contraseña-valida')
+  await page.getByRole('button', { name: 'Ingresar' }).click()
+
+  const nav = page.getByRole('navigation', { name: 'Navegación principal' })
+  const links = nav.getByRole('link')
+
+  // Recorrer cada módulo del menú y validar que su vista abre con su título y estado vacío
+  const count = await links.count()
+  for (let i = 0; i < count; i++) {
+    const link = links.nth(i)
+    const label = await link.textContent()
+    if (!label || label === 'Cerrar Sesión') continue
+    await link.click()
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+    await expect(page.getByText(/Datos locales activos|Datos por integrar/)).toBeVisible()
+  }
 })

@@ -54,34 +54,54 @@ export const useLocalModuleRecords = (uid: string, moduleId: string) => {
     }
 
     const db = getDbInstance()
-    if (!db) {
-      setRecords([])
-      return
+    if (db) {
+      const docRef = doc(db, collectionName, key)
+
+      const unsubscribe = onSnapshot(docRef, (snapshot) => {
+        setRecords(parseSnapshot(snapshot))
+      })
+
+      return () => unsubscribe()
     }
 
-    const docRef = doc(db, collectionName, key)
+    // Firebase no configurado: respaldo de registros en localStorage del navegador.
+    const load = () => {
+      try {
+        const raw = localStorage.getItem(key)
+        setRecords(raw ? JSON.parse(raw) : [])
+      } catch {
+        setRecords([])
+      }
+    }
 
-    const unsubscribe = onSnapshot(docRef, (snapshot) => {
-      setRecords(parseSnapshot(snapshot))
-    })
+    load()
 
-    return () => unsubscribe()
+    const handleStorage = (event: StorageEvent) => {
+      if (event.key === key) load()
+    }
+    window.addEventListener('storage', handleStorage)
+
+    return () => window.removeEventListener('storage', handleStorage)
   }, [uid, moduleId, key])
 
   const save = useCallback((nextRecords: LocalModuleRecord[]): boolean => {
     try {
       const db = getDbInstance()
-      if (!db) return false
-      const docRef = doc(db, collectionName, key)
-      // setDoc es async; se ejecuta en segundo plano para mantener la firma síncrona original.
-      void setDoc(
-        docRef,
-        {
-          records: nextRecords,
-          updatedAt: new Date().toISOString(),
-        },
-        { merge: true }
-      )
+      if (db) {
+        const docRef = doc(db, collectionName, key)
+        // setDoc es async; se ejecuta en segundo plano para mantener la firma síncrona original.
+        void setDoc(
+          docRef,
+          {
+            records: nextRecords,
+            updatedAt: new Date().toISOString(),
+          },
+          { merge: true }
+        )
+        return true
+      }
+      localStorage.setItem(key, JSON.stringify(nextRecords))
+      setRecords(nextRecords)
       return true
     } catch {
       return false
@@ -91,10 +111,13 @@ export const useLocalModuleRecords = (uid: string, moduleId: string) => {
   const getSnapshot = useCallback(async (): Promise<LocalModuleRecord[]> => {
     try {
       const db = getDbInstance()
-      if (!db) return []
-      const docRef = doc(db, collectionName, key)
-      const snapshot = await getDoc(docRef)
-      return parseSnapshot(snapshot)
+      if (db) {
+        const docRef = doc(db, collectionName, key)
+        const snapshot = await getDoc(docRef)
+        return parseSnapshot(snapshot)
+      }
+      const raw = localStorage.getItem(key)
+      return raw ? JSON.parse(raw) : []
     } catch {
       return []
     }
