@@ -45,7 +45,7 @@ export default function AppNavigator() {
   return (
     <div className="app-shell">
       <nav className="primary-nav" aria-label="Navegación principal">
-        <div className="nav-brand" aria-label="Dise-os-wm">
+        <div className="nav-brand" aria-label="wmconstruapp">
           <span className="nav-mark" aria-hidden="true">W</span>
           <div><strong>Dise-os</strong><span>WM</span></div>
         </div>

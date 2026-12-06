@@ -1,4 +1,4 @@
-# Dise-os-wm
+# wmconstruapp
 
 Aplicación React con Vite, autenticación de Firebase y datos en Cloud Firestore.
 

@@ -27,7 +27,7 @@ const App: React.FC<AppProps> = ({ user, moduleId = 'dashboard' }) => {
           userLabel={user?.email || `UID: ${user?.uid ?? 'No autenticado'}`}
         />
         <footer id="contact" className="app-footer">
-          <p>Dise-os-wm | Gestión de proyectos de construcción</p>
+          <p>wmconstruapp | Gestión de proyectos de construcción</p>
           <p>¿Necesitas acceso? Contacta al administrador del proyecto.</p>
         </footer>
       </div>
@@ -39,7 +39,7 @@ const App: React.FC<AppProps> = ({ user, moduleId = 'dashboard' }) => {
       <header className="app-header">
         <div>
           <p className="header-kicker">Espacio de operaciones</p>
-          <h1 id="route-heading" tabIndex={-1}>🏗️ Dise-os-wm</h1>
+          <h1 id="route-heading" tabIndex={-1}>🏗️ wmconstruapp</h1>
           <p>Construction &amp; Project Management</p>
         </div>
         <div className="header-period" aria-label="Periodo actual">
@@ -57,7 +57,7 @@ const App: React.FC<AppProps> = ({ user, moduleId = 'dashboard' }) => {
             </div>
             <div className="hero-copy">
               <p className="eyebrow">Resumen ejecutivo</p>
-              <h2>Bienvenido a Dise-os-wm</h2>
+              <h2>Bienvenido a wmconstruapp</h2>
               <p>Tu herramienta integral para la gestión de proyectos de construcción.</p>
             </div>
             <div className="cta-buttons">

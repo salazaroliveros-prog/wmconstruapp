@@ -69,5 +69,5 @@ test('login valida credenciales localmente y conecta con Firebase cuando es nece
   // Firebase debe haberse llamado para la autenticación
   expect(firebaseCalled).toBe(true)
   // La app no debe presentar errores de página no capturados
-  expect(await page.locator('body').innerHTML()).toContain('Dise-os-wm')
+  expect(await page.locator('body').innerHTML()).toContain('wmconstruapp')
 })

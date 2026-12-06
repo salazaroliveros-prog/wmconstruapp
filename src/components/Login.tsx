@@ -30,7 +30,7 @@ export default function Login({ onLoginSuccess }: LoginProps) {
   return (
     <main className="login-page">
       <section className="login-container" aria-labelledby="login-heading">
-        <div className="login-brand" aria-label="Dise-os-wm">
+        <div className="login-brand" aria-label="wmconstruapp">
           <span className="login-mark" aria-hidden="true">WM</span>
           <p>Construction &amp; Project Management</p>
         </div>

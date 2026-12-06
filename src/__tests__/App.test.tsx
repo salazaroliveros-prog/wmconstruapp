@@ -16,7 +16,7 @@ vi.mock('../routes/localModuleStore', () => ({
   moduleStorageKey: (uid: string, moduleId: string) => `test:${uid}:${moduleId}`,
 }))
 
-describe('Dise-os-wm Application - UI Tests', () => {
+describe('wmconstruapp Application - UI Tests', () => {
   beforeEach(() => {
     // Ensure clean DOM state before each test
     document.body.innerHTML = ''
@@ -35,7 +35,7 @@ describe('Dise-os-wm Application - UI Tests', () => {
   it('should render the header with correct title', () => {
     render(<App user={null} />)
     const header = screen.getByRole('heading', { level: 1 })
-    expect(header).toHaveTextContent('🏗️ Dise-os-wm')
+    expect(header).toHaveTextContent('🏗️ wmconstruapp')
   })
 
   it('should render the description paragraph', () => {
@@ -63,7 +63,7 @@ describe('Dise-os-wm Application - UI Tests', () => {
 
   it('should have welcome section', () => {
     render(<App user={null} />)
-    const welcomeSection = screen.getByText('Bienvenido a Dise-os-wm')
+    const welcomeSection = screen.getByText('Bienvenido a wmconstruapp')
     expect(welcomeSection).toBeInTheDocument()
   })
 

@@ -1,5 +1,5 @@
 /*
- * Service Worker for Dise-os-wm PWA functionality
+ * Service Worker for wmconstruapp PWA functionality
  * Handles offline caching and push notifications
  */
 

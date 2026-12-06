@@ -1,6 +1,6 @@
 {
-  "name": "Dise-os-wm | Gestión de Proyectos",
-  "short_name": "Dise-os-wm",
+  "name": "wmconstruapp | Gestión de Proyectos",
+  "short_name": "wmconstruapp",
   "description": "Aplicación de gestión de proyectos de construcción",
   "start_url": "/wmconstruapp/",
   "display": "standalone",
