@@ -20,7 +20,7 @@ export interface LocalModuleRecord {
  * Se guarda un documento por combinación (uid, moduleId) que contiene el array de registros.
  */
 export const moduleStorageKey = (uid: string, moduleId: string) =>
-  `constructerp:firestore:v1:${encodeURIComponent(uid)}:${moduleId}`
+  `wmconstruapp:firestore:v1:${encodeURIComponent(uid)}:${moduleId}`
 
 const collectionName = 'moduleStates'
 
