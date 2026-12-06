@@ -1145,6 +1145,7 @@
   background: var(--glass-bg);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-highlight), var(--shadow-sm);
+  backdrop-filter: blur(var(--glass-blur)) saturate(140%);
   transition: transform 200ms var(--ease-fluid), box-shadow 200ms var(--ease-fluid);
 }
 
