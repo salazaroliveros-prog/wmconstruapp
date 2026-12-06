@@ -1638,6 +1638,196 @@
   }
 }
 
+/* ---------- Dashboard: métricas de negocio ---------- */
+.status-success {
+  color: var(--color-success);
+  background: color-mix(in srgb, var(--color-success) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-success) 34%, transparent);
+}
+
+.progress-track {
+  position: relative;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--color-bg-muted);
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+  margin: var(--space-2) 0 var(--space-3);
+}
+
+.progress-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--brand-gold-soft), var(--brand-gold) 60%, var(--brand-gold-strong));
+  box-shadow: 0 0 14px rgba(227, 168, 28, 0.5);
+  transition: width 600ms var(--ease-fluid);
+}
+
+.chart-note {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.86rem;
+}
+
+.pipeline-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.pipeline-stats > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-muted);
+  border: 1px solid var(--color-border);
+}
+
+.pipeline-stats span {
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-muted);
+}
+
+.pipeline-stats strong {
+  font-size: 1.1rem;
+  letter-spacing: -0.01em;
+}
+
+.alert-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.alert-list li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-muted);
+}
+
+.alert-list li > span {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-sm);
+  font-weight: 800;
+  flex: 0 0 auto;
+}
+
+.alert-list p {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  color: var(--color-text-muted);
+  font-size: 0.84rem;
+  flex: 1 1 auto;
+}
+
+.alert-list strong {
+  color: var(--color-text);
+  font-size: 1.05rem;
+}
+
+.alert-warning {
+  border-color: color-mix(in srgb, var(--color-warning) 40%, transparent) !important;
+  background: color-mix(in srgb, var(--color-warning) 12%, transparent) !important;
+}
+
+.alert-warning > span {
+  background: color-mix(in srgb, var(--color-warning) 20%, transparent);
+  color: var(--color-warning);
+}
+
+.alert-ok > span {
+  background: color-mix(in srgb, var(--color-success) 18%, transparent);
+  color: var(--color-success);
+}
+
+.activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.activity-list li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  transition: background 160ms var(--ease-fluid);
+}
+
+.activity-list li:hover {
+  background: var(--color-bg-muted);
+}
+
+.activity-avatar {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--color-accent-soft);
+  color: var(--color-accent-strong);
+  font-weight: 800;
+  font-size: 0.82rem;
+  flex: 0 0 auto;
+}
+
+.activity-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.activity-copy strong {
+  font-size: 0.92rem;
+  overflow-wrap: anywhere;
+}
+
+.activity-copy span {
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+}
+
+.activity-list time {
+  font-size: 0.76rem;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+
+.dashboard-user-note {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+@media (max-width: 560px) {
+  .pipeline-stats {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ---------- Impresión / Exportación con membrete ---------- */
 @media print {
   body {
