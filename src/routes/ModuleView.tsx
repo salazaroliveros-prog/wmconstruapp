@@ -5,6 +5,7 @@ import { useLocalModuleRecords, type LocalModuleRecord } from './localModuleStor
 import { buildGenericDocument } from '../domain/reports'
 import { downloadCsv } from '../lib/export'
 import { pushNotification } from '../lib/notifications'
+import { APPEARANCE_OPEN_EVENT } from '../lib/events'
 import ExportCenter from './ExportCenter'
 import Logo from '../components/Logo'
 
@@ -148,6 +149,25 @@ export default function ModuleView({ module, userId, userLabel }: ModuleViewProp
       )}
 
       {module.id === 'reports' && <ExportCenter userId={userId} />}
+
+      {module.id === 'settings' && (
+        <section className="settings-appearance">
+          <div className="settings-appearance-card glass">
+            <div>
+              <p className="eyebrow">Identidad visual</p>
+              <h2>Personalización Visual y Cristal</h2>
+              <p>Ajusta desenfoque, transparencia, paleta, tipografía y efectos en tiempo real.</p>
+            </div>
+            <button
+              type="button"
+              className="module-save-button"
+              onClick={() => window.dispatchEvent(new Event(APPEARANCE_OPEN_EVENT))}
+            >
+              Abrir personalización
+            </button>
+          </div>
+        </section>
+      )}
 
       <section className="module-capabilities" aria-labelledby="module-capabilities-title">
         <div className="module-section-heading">

@@ -552,3 +552,33 @@ body::after {
     display: none !important;
   }
 }
+
+/* ---------- Acceso desde Configuración (Ajustes del sistema) ---------- */
+.settings-appearance {
+  margin: var(--space-4) 0;
+}
+
+.settings-appearance-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  padding: var(--space-5);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  background: var(--glass-bg);
+  box-shadow: var(--glass-highlight), var(--shadow-sm);
+  backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+}
+
+.settings-appearance-card h2 {
+  margin: var(--space-1) 0;
+  font-size: 1.1rem;
+}
+
+.settings-appearance-card p {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
