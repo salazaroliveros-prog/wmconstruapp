@@ -75,9 +75,16 @@ export const useLocalModuleRecords = (uid: string, moduleId: string) => {
     const db = getDbInstance()
     if (db) {
       const docRef = doc(db, collectionName, key)
-      const unsubscribe = onSnapshot(docRef, (snapshot) => {
-        setRecords(parseSnapshot(snapshot))
-      })
+      const unsubscribe = onSnapshot(
+        docRef,
+        (snapshot) => {
+          setRecords(parseSnapshot(snapshot))
+        },
+        () => {
+          // Firestore rechazó la suscripción (reglas/red): usa el respaldo local.
+          setRecords(parseLocal(localStorage.getItem(key)))
+        },
+      )
       return () => unsubscribe()
     }
 
@@ -98,11 +105,20 @@ export const useLocalModuleRecords = (uid: string, moduleId: string) => {
       if (db) {
         const docRef = doc(db, collectionName, key)
         // setDoc es async; se ejecuta en segundo plano para mantener la firma síncrona.
+        // Si Firestore falla (permiso/red), se respalda en localStorage para no perder datos.
         void setDoc(
           docRef,
           { records: nextRecords, updatedAt: new Date().toISOString() },
           { merge: true },
-        )
+        ).catch(() => {
+          try {
+            localStorage.setItem(key, JSON.stringify(nextRecords))
+            setRecords(nextRecords)
+            window.dispatchEvent(new Event(RECORDS_CHANGE_EVENT))
+          } catch {
+            // Almacenamiento local no disponible; no hay respaldo posible.
+          }
+        })
         return true
       }
       localStorage.setItem(key, JSON.stringify(nextRecords))

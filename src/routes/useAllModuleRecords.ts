@@ -42,11 +42,24 @@ export const useAllModuleRecords = (uid: string): AllModuleRecords => {
       const unsubscribers = moduleIds.map((moduleId) => {
         const key = moduleStorageKey(uid, moduleId)
         const docRef = doc(db, 'moduleStates', key)
-        return onSnapshot(docRef, (snapshot) => {
-          const data = snapshot.data()
-          const records = Array.isArray(data?.records) ? (data!.records as LocalModuleRecord[]) : []
-          setAll((current) => ({ ...current, [moduleId]: records }))
-        })
+        return onSnapshot(
+          docRef,
+          (snapshot) => {
+            const data = snapshot.data()
+            const records = Array.isArray(data?.records) ? (data!.records as LocalModuleRecord[]) : []
+            setAll((current) => ({ ...current, [moduleId]: records }))
+          },
+          () => {
+            // Sin permiso/red para este módulo: usa el respaldo local disponible.
+            try {
+              const raw = localStorage.getItem(key)
+              const parsed = raw ? JSON.parse(raw) : []
+              setAll((current) => ({ ...current, [moduleId]: Array.isArray(parsed) ? parsed : [] }))
+            } catch {
+              setAll((current) => ({ ...current, [moduleId]: [] }))
+            }
+          },
+        )
       })
       return () => unsubscribers.forEach((unsubscribe) => unsubscribe())
     }
