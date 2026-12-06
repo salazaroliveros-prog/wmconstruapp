@@ -2164,3 +2164,10 @@
     print-color-adjust: exact;
   }
 }
+
+/* Badge de conexion remota en el header */
+.header-conn {
+  flex: 0 0 auto;
+  align-self: center;
+  white-space: nowrap;
+}
