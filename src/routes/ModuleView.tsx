@@ -7,6 +7,7 @@ import { downloadCsv } from '../lib/export'
 import { pushNotification } from '../lib/notifications'
 import { APPEARANCE_OPEN_EVENT } from '../lib/events'
 import ExportCenter from './ExportCenter'
+import AiWorkspace from '../components/AiWorkspace'
 import Logo from '../components/Logo'
 
 interface ModuleViewProps {
@@ -25,6 +26,22 @@ export default function ModuleView({ module, userId, userLabel }: ModuleViewProp
   const [editingId, setEditingId] = useState<string | null>(null)
   const [draft, setDraft] = useState<Record<string, string>>(form ? createRecordFields(form.fields) : {})
   const [saveError, setSaveError] = useState('')
+  const [loadedModuleId, setLoadedModuleId] = useState(module.id)
+
+  // Al cambiar de módulo, adapta el borrador durante el render (antes de pintar):
+  // conserva los valores de los campos compartidos con el nuevo formulario y
+  // agrega los campos nuevos como '' (evita `undefined` en campos numéricos).
+  if (loadedModuleId !== module.id) {
+    setLoadedModuleId(module.id)
+    setEditingId(null)
+    setSaveError('')
+    setQuery('')
+    setDraft((current) =>
+      form
+        ? Object.fromEntries(form.fields.map((field) => [field.key, current[field.key] ?? '']))
+        : {},
+    )
+  }
 
   const filteredRecords = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase()
@@ -45,7 +62,7 @@ export default function ModuleView({ module, userId, userLabel }: ModuleViewProp
     event.preventDefault()
     if (!form) return
 
-    const requiredMissing = form.fields.some((field) => draft[field.key]?.trim() === '')
+    const requiredMissing = form.fields.some((field) => field.required !== false && draft[field.key]?.trim() === '')
     if (requiredMissing) {
       setSaveError('Completa los campos requeridos antes de guardar.')
       return
@@ -149,6 +166,8 @@ export default function ModuleView({ module, userId, userLabel }: ModuleViewProp
       )}
 
       {module.id === 'reports' && <ExportCenter userId={userId} />}
+
+      {module.id === 'ai' && <AiWorkspace userId={userId} />}
 
       {module.id === 'settings' && (
         <section className="settings-appearance">
