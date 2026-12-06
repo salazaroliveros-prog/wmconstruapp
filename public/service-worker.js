@@ -4,8 +4,17 @@
  * Las rutas de los archivos en caché son relativas a la ubicación del service worker.
  */
 
-const CACHE_NAME = 'wmconstruapp-shell-v5';
-const SHELL_URLS = ['./', './index.html', './manifest.json'];
+const CACHE_NAME = 'wmconstruapp-shell-v6';
+const SHELL_URLS = [
+  './',
+  './index.html',
+  './manifest.json',
+  './icon-192.png',
+  './icon-512.png',
+  './apple-touch-icon.png',
+  './favicon-32.png',
+  './favicon-16.png',
+];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
