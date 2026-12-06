@@ -10,10 +10,13 @@ export default defineConfig({
     outDir: 'dist',
     assetsDir: 'assets',
     rollupOptions: {
+      // The HTML template lives in index.template.html so the repository root
+      // can hold the compiled index.html that legacy GitHub Pages serves.
+      input: 'index.template.html',
       output: {
         assetFileNames: 'assets/[name]-[hash][extname]',
         chunkFileNames: 'assets/[name]-[hash].js',
-        entryFileNames: 'assets/[name]-[hash].js',
+        entryFileNames: 'assets/index-[hash].js',
       },
     },
   },

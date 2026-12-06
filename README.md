@@ -25,5 +25,14 @@ Ejecuta `npm run validate` (typecheck + tests unitarios + stylelint + build) y
 ## GitHub Pages
 
 La app se sirve bajo la ruta base `/wmconstruapp/` (definida en `vite.config.mts`).
-El workflow `.github/workflows/deploy.yml` compila y publica el sitio desde la rama
-`main`. Si se usa Firebase, añade los secrets `VITE_FIREBASE_*` en el repositorio.
+
+GitHub Pages sirve la **raíz compilada** (modo legacy): el `index.html` de la raíz y la
+carpeta `assets/` son la build de producción. El template fuente de Vite vive en
+`index.template.html`.
+
+- `npm run build` → genera `dist/` (para preview/testing).
+- `npm run build:legacy` → además copia la build a la raíz (lo que publica Pages).
+
+Tras cambiar código, ejecuta `npm run build:legacy` y sube los archivos generados
+(`index.html`, `assets/`, `manifest.json`, `service-worker.js`). Si se usa Firebase,
+añade los secrets `VITE_FIREBASE_*` en el repositorio.
