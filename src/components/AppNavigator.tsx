@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { Routes, Route, Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import Login from './Login'
+import Logo from './Logo'
 import App from '../App'
 import { appModules } from '../routes/moduleCatalog'
 import {
@@ -46,7 +47,7 @@ export default function AppNavigator() {
     <div className="app-shell">
       <nav className="primary-nav" aria-label="Navegación principal">
         <div className="nav-brand" aria-label="wmconstruapp">
-          <span className="nav-mark" aria-hidden="true">W</span>
+          <Logo />
           <div><strong>Dise-os</strong><span>WM</span></div>
         </div>
         <ul>

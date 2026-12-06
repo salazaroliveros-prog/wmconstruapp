@@ -35,7 +35,7 @@ describe('wmconstruapp Application - UI Tests', () => {
   it('should render the header with correct title', () => {
     render(<App user={null} />)
     const header = screen.getByRole('heading', { level: 1 })
-    expect(header).toHaveTextContent('🏗️ wmconstruapp')
+    expect(header).toHaveTextContent('wmconstruapp')
   })
 
   it('should render the description paragraph', () => {

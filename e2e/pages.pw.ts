@@ -70,7 +70,7 @@ test('login valida credenciales localmente y abre la app sin Firebase', async ({
   await page.getByRole('button', { name: 'Crear cuenta' }).click()
 
   expect(firebaseCalled).toBe(false)
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/🏗️ wmconstruapp/)
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/wmconstruapp/)
   await expect(page.getByRole('navigation', { name: 'Navegación principal' })).toBeVisible()
 })
 

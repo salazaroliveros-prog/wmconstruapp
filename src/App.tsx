@@ -2,6 +2,7 @@ import React from 'react'
 import type { InternalUser } from './auth/internalAuth'
 import { appModules } from './routes/moduleCatalog'
 import ModuleView from './routes/ModuleView'
+import Logo from './components/Logo'
 import './App.css'
 
 // Main application component with internal local session and responsive design
@@ -37,10 +38,13 @@ const App: React.FC<AppProps> = ({ user, moduleId = 'dashboard' }) => {
   return (
     <div className="app-container">
       <header className="app-header">
-        <div>
-          <p className="header-kicker">Espacio de operaciones</p>
-          <h1 id="route-heading" tabIndex={-1}>🏗️ wmconstruapp</h1>
-          <p>Construction &amp; Project Management</p>
+        <div className="header-brand">
+          <Logo className="header-logo" />
+          <div>
+            <p className="header-kicker">Espacio de operaciones</p>
+            <h1 id="route-heading" tabIndex={-1}>wmconstruapp</h1>
+            <p>Construction &amp; Project Management</p>
+          </div>
         </div>
         <div className="header-period" aria-label="Periodo actual">
           <span>Periodo actual</span>
