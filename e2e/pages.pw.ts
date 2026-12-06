@@ -88,6 +88,11 @@ test('todos los módulos cargan tras iniciar sesión', async ({ page }) => {
   // Recorrer cada módulo del menú y validar que su vista abre con su título y estado vacío
   const count = await links.count()
   for (let i = 0; i < count; i++) {
+    // En móvil la navegación es un cajón: abrirlo antes de pulsar cada enlace.
+    const toggle = page.locator('.nav-toggle')
+    if ((await toggle.isVisible()) && (await toggle.getAttribute('aria-expanded')) !== 'true') {
+      await toggle.click()
+    }
     const link = links.nth(i)
     const label = await link.textContent()
     if (!label || label === 'Cerrar Sesión') continue
