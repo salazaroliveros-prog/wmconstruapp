@@ -2,7 +2,7 @@
   "name": "Dise-os-wm | Gestión de Proyectos",
   "short_name": "Dise-os-wm",
   "description": "Aplicación de gestión de proyectos de construcción",
-  "start_url": ".",
+  "start_url": "/wmconstruapp/",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#1976d2",
