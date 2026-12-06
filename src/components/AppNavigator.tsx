@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react'
 import { Routes, Route, Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import Login from './Login'
 import Logo from './Logo'
+import NotificationCenter from './NotificationCenter'
 import App from '../App'
 import { appModules } from '../routes/moduleCatalog'
 import {
@@ -40,11 +41,17 @@ export default function AppNavigator() {
   }
 
   if (!user) {
-    return <Login onLoginSuccess={() => navigate('/')} />
+    return (
+      <>
+        <Login onLoginSuccess={() => navigate('/')} />
+        <NotificationCenter />
+      </>
+    )
   }
 
   return (
     <div className="app-shell">
+      <NotificationCenter />
       <nav className="primary-nav" aria-label="Navegación principal">
         <div className="nav-brand" aria-label="wmconstruapp">
           <Logo />

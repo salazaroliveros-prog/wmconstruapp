@@ -1,4 +1,4 @@
-import { useMemo, type CSSProperties } from 'react'
+import { useEffect, useMemo, useRef, type CSSProperties } from 'react'
 import { appModules } from './moduleCatalog'
 import { useAllModuleRecords } from './useAllModuleRecords'
 import { computeDashboardMetrics } from '../domain/metrics'
@@ -10,6 +10,7 @@ import {
   formatRelative,
   initials,
 } from '../lib/format'
+import { pushNotification } from '../lib/notifications'
 
 interface DashboardProps {
   userId: string
@@ -24,6 +25,22 @@ export default function Dashboard({ userId, userLabel }: DashboardProps) {
   const byModule = useAllModuleRecords(userId)
   const metrics = useMemo(() => computeDashboardMetrics(byModule, moduleLabels), [byModule])
   const period = currentPeriodLabel()
+  const alertsNotified = useRef(false)
+
+  useEffect(() => {
+    if (alertsNotified.current) return
+    if (metrics.overdueTasks > 0 || metrics.lowStockItems > 0) {
+      alertsNotified.current = true
+      const parts: string[] = []
+      if (metrics.overdueTasks > 0) parts.push(`${metrics.overdueTasks} tarea(s) atrasada(s)`)
+      if (metrics.lowStockItems > 0) parts.push(`${metrics.lowStockItems} artículo(s) bajo mínimo`)
+      pushNotification({
+        type: 'warning',
+        title: 'Atención requerida',
+        message: parts.join(' · '),
+      })
+    }
+  }, [metrics.overdueTasks, metrics.lowStockItems])
 
   const executionRate = Math.round(metrics.executionRate)
   const progress = Math.round(metrics.avgProgress)

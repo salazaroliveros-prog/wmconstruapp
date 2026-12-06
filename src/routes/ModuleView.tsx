@@ -4,6 +4,7 @@ import { moduleForms } from './moduleCatalog'
 import { useLocalModuleRecords, type LocalModuleRecord } from './localModuleStore'
 import { buildGenericDocument } from '../domain/reports'
 import { downloadCsv } from '../lib/export'
+import { pushNotification } from '../lib/notifications'
 import ExportCenter from './ExportCenter'
 import Logo from '../components/Logo'
 
@@ -80,6 +81,11 @@ export default function ModuleView({ module, userId, userLabel }: ModuleViewProp
 
     setSaveError('')
     resetForm()
+    pushNotification({
+      type: 'success',
+      title: editingId ? 'Cambios guardados' : `${form.recordName} creado`,
+      message: `Se guardó en ${module.label}.`,
+    })
   }
 
   const startEditing = (record: LocalModuleRecord) => {
@@ -95,12 +101,18 @@ export default function ModuleView({ module, userId, userLabel }: ModuleViewProp
     }
     if (editingId === recordId) resetForm()
     setSaveError('')
+    pushNotification({
+      type: 'success',
+      title: `${form?.recordName ?? 'Registro'} eliminado`,
+      message: `Se eliminó de ${module.label}.`,
+    })
   }
 
   const handleExportCsv = () => {
     if (!form) return
     const doc = buildGenericDocument(records, form, `Informe de ${module.label}`)
     downloadCsv(`wmconstruapp-${module.id}`, doc.table.headers, doc.table.rows)
+    pushNotification({ type: 'success', title: 'CSV exportado', message: `${module.label} listo para descargar.` })
   }
 
   return (
