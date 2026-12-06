@@ -5,6 +5,7 @@ import ModuleView from './routes/ModuleView'
 import Dashboard from './routes/Dashboard'
 import Logo from './components/Logo'
 import { currentPeriodLabel } from './lib/format'
+import { isFirebaseConfigured } from './firebase'
 import './App.css'
 
 // Componente principal: sesión local interna, diseño responsive y dashboard
@@ -19,6 +20,7 @@ const App: React.FC<AppProps> = ({ user, moduleId = 'dashboard' }) => {
   const activeModule = appModules.find((module) => module.id === moduleId) ?? appModules[0]
   const period = currentPeriodLabel()
   const userLabel = user?.email || `UID: ${user?.uid ?? 'No autenticado'}`
+  const remoteReady = isFirebaseConfigured()
 
   if (moduleId !== 'dashboard') {
     return (
@@ -47,6 +49,9 @@ const App: React.FC<AppProps> = ({ user, moduleId = 'dashboard' }) => {
           <span>Periodo actual</span>
           <strong>{period}</strong>
         </div>
+        <span className={`status-chip header-conn ${remoteReady ? 'status-success' : 'status-neutral'}`}>
+          {remoteReady ? '☁ Nube conectada' : '◉ Modo local'}
+        </span>
       </header>
 
       <Dashboard userId={user?.uid ?? 'anonymous'} userLabel={userLabel} />

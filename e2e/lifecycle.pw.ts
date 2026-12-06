@@ -30,12 +30,46 @@ async function registerAndLogin(page: Page, email: string) {
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(/wmconstruapp/)
 }
 
+// Mapa label -> título del módulo (para esperar al contenido correcto y evitar
+// carreras de navegación: el <h1> genérico existe en el módulo anterior y el
+// siguiente, por lo que hay que esperar al título específico).
+const MODULE_TITLES: Record<string, string> = {
+  Inicio: 'Tablero de control',
+  Proyectos: 'Proyectos y firmas',
+  'Presupuestos APU': 'Presupuestos y APU',
+  Cotizaciones: 'Cotizaciones',
+  Cronograma: 'Cronograma e hitos',
+  Maquinaria: 'Maquinaria',
+  Personal: 'Personal y asistencia',
+  Planillas: 'Planillas Guatemala',
+  Gastos: 'Gastos y facturas',
+  'Facturas FEL': 'Facturación FEL',
+  Inventario: 'Inventario y compras',
+  Reportes: 'Reportes y actas',
+  'Asistente IA': 'Asistente técnico IA',
+  Correo: 'Correo y avisos',
+  Equipo: 'Equipo de la empresa',
+  Configuración: 'Configuración',
+}
+
 async function goModule(page: Page, label: string) {
   await page
     .getByRole('navigation', { name: 'Navegación principal' })
     .getByRole('link', { name: label, exact: true })
     .click()
-  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+  // Inicio renderiza el Dashboard (h1 "wmconstruapp" y .dashboard-grid).
+  if (label === 'Inicio') {
+    await expect(page.locator('.dashboard-grid')).toBeVisible()
+    return
+  }
+  const title = MODULE_TITLES[label]
+  if (title) {
+    await expect(page.getByRole('heading', { level: 1, name: title })).toBeVisible()
+  } else {
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+  }
+  // El formulario del módulo destino debe estar presente antes de interactuar.
+  await expect(page.locator('.module-page-header h1')).toBeVisible()
 }
 
 async function createRecord(

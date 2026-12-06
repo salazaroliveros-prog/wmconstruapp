@@ -6,6 +6,7 @@ import { buildGenericDocument } from '../domain/reports'
 import { downloadCsv } from '../lib/export'
 import { pushNotification } from '../lib/notifications'
 import { APPEARANCE_OPEN_EVENT } from '../lib/events'
+import { isFirebaseConfigured } from '../firebase'
 import ExportCenter from './ExportCenter'
 import AiWorkspace from '../components/AiWorkspace'
 import Logo from '../components/Logo'
@@ -21,6 +22,7 @@ const createRecordFields = (fields: ModuleField[]) =>
 
 export default function ModuleView({ module, userId, userLabel }: ModuleViewProps) {
   const form = moduleForms[module.id]
+  const remoteReady = isFirebaseConfigured()
   const { records, save } = useLocalModuleRecords(userId, module.id)
   const [query, setQuery] = useState('')
   const [editingId, setEditingId] = useState<string | null>(null)
@@ -154,7 +156,7 @@ export default function ModuleView({ module, userId, userLabel }: ModuleViewProp
           <h1 id="route-heading" tabIndex={-1}>{module.title}</h1>
           <p>{module.description}</p>
         </div>
-        <span className="module-state"><span aria-hidden="true" />{form ? 'Datos locales activos' : 'Datos por integrar'}</span>
+        <span className="module-state"><span aria-hidden="true" />{form ? (remoteReady ? 'Datos remotos activos' : 'Datos locales activos') : 'Datos por integrar'}</span>
       </header>
 
       {module.id === 'reports' && (
