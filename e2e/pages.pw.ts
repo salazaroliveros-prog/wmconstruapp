@@ -62,10 +62,12 @@ test('login valida credenciales localmente y abre la app sin Firebase', async ({
   await expect(page.getByRole('alert')).toHaveText(/al menos 6 caracteres/)
   expect(firebaseCalled).toBe(false)
 
-  // Sin variables de Firebase configuradas no se contacta a Firebase;
-  // se crea una sesión local y se abre la aplicación.
+  // Sin variables de Firebase configuradas no se contacta a Firebase.
+  // Se registra una cuenta local (contraseña hasheada) y se abre la aplicación.
+  await page.getByRole('button', { name: /crea una cuenta/i }).click()
+  await page.getByLabel(/Correo electrónico/i).fill('persona@example.com')
   await page.getByLabel(/Contraseña/i).fill('contraseña-valida')
-  await page.getByRole('button', { name: 'Ingresar' }).click()
+  await page.getByRole('button', { name: 'Crear cuenta' }).click()
 
   expect(firebaseCalled).toBe(false)
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(/🏗️ wmconstruapp/)
@@ -74,9 +76,11 @@ test('login valida credenciales localmente y abre la app sin Firebase', async ({
 
 test('todos los módulos cargan tras iniciar sesión', async ({ page }) => {
   await page.goto('/')
+  // Registrar la cuenta local antes de entrar.
+  await page.getByRole('button', { name: /crea una cuenta/i }).click()
   await page.getByLabel(/Correo electrónico/i).fill('persona@example.com')
   await page.getByLabel(/Contraseña/i).fill('contraseña-valida')
-  await page.getByRole('button', { name: 'Ingresar' }).click()
+  await page.getByRole('button', { name: 'Crear cuenta' }).click()
 
   const nav = page.getByRole('navigation', { name: 'Navegación principal' })
   const links = nav.getByRole('link')
