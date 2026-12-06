@@ -13,6 +13,7 @@ import {
   type InternalUser,
 } from '../auth/internalAuth'
 import { useTheme } from '../theme/ThemeContext'
+import { APPEARANCE_OPEN_EVENT } from '../lib/events'
 
 export default function AppNavigator() {
   const [user, setUser] = useState<InternalUser | null>(() => getInternalSession())
@@ -25,6 +26,12 @@ export default function AppNavigator() {
     const unsubscribe = onInternalSessionChange(setUser)
     return () => unsubscribe()
   }, [])
+  useEffect(() => {
+    const open = () => setAppearanceOpen(true)
+    window.addEventListener(APPEARANCE_OPEN_EVENT, open)
+    return () => window.removeEventListener(APPEARANCE_OPEN_EVENT, open)
+  }, [])
+
 
   useEffect(() => {
     document.getElementById(user ? 'route-heading' : 'login-heading')?.focus()

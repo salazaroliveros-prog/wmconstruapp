@@ -8,3 +8,6 @@ export const RECORDS_CHANGE_EVENT = 'wmconstruapp:records-change'
 
 /** Notifica cambios de sesión en modo local (misma pestaña). */
 export const SESSION_CHANGE_EVENT = 'wmconstruapp:session-change'
+
+/** Solicita abrir el panel de Personalización Visual y Cristal. */
+export const APPEARANCE_OPEN_EVENT = 'wmconstruapp:appearance-open'
