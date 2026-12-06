@@ -100,7 +100,7 @@ export default function ModuleView({ module, userId, userLabel }: ModuleViewProp
         <div className="report-letterhead">
           <Logo />
           <div className="letterhead-brand">
-            <strong>CONSTRUCTORA WM/M&amp;S</strong>
+            <strong>wmconstruapp</strong>
             <span>Informe de obra</span>
           </div>
           <div className="letterhead-meta">

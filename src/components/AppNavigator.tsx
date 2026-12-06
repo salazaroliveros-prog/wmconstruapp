@@ -48,7 +48,7 @@ export default function AppNavigator() {
       <nav className="primary-nav" aria-label="Navegación principal">
         <div className="nav-brand" aria-label="wmconstruapp">
           <Logo />
-          <div><strong>Dise-os</strong><span>WM</span></div>
+          <div><strong>wmconstruapp</strong><span>Gestión de proyectos</span></div>
         </div>
         <ul>
           {appModules.map((module) => (
@@ -58,10 +58,8 @@ export default function AppNavigator() {
               </Link>
             </li>
           ))}
-          <li>
-            <button onClick={handleLogout} className="btn-logout" aria-label="Cerrar Sesión">Cerrar Sesión</button>
-          </li>
         </ul>
+        <button onClick={handleLogout} className="btn-logout" aria-label="Cerrar Sesión">Cerrar Sesión</button>
       </nav>
       <main className="app-content">
         <button
