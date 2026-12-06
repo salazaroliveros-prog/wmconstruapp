@@ -4,7 +4,7 @@
  * Las rutas de los archivos en caché son relativas a la ubicación del service worker.
  */
 
-const CACHE_NAME = 'wmconstruapp-shell-v2';
+const CACHE_NAME = 'wmconstruapp-shell-v3';
 const SHELL_URLS = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', (event) => {
