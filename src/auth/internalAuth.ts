@@ -6,11 +6,19 @@ import {
   type User,
 } from 'firebase/auth'
 import { getAuthInstance } from '../firebase'
+import { hashWithSalt, randomSalt } from './hash'
 
 export interface InternalUser {
   uid: string
   email: string
   displayName: string
+}
+
+interface LocalAccount {
+  salt: string
+  hash: string
+  displayName: string
+  createdAt: string
 }
 
 /**
@@ -19,9 +27,44 @@ export interface InternalUser {
 export const LOCAL_SESSION_KEY = 'wmconstruapp:session'
 
 /**
+ * Clave de almacenamiento local para las cuentas registradas en modo local.
+ * Las contraseñas se guardan como hash con salt (nunca en texto plano).
+ */
+export const LOCAL_ACCOUNTS_KEY = 'wmconstruapp:accounts'
+
+/**
  * Evento que notifica cambios de sesión en el modo local (misma pestaña).
  */
 export const SESSION_CHANGE_EVENT = 'wmconstruapp:session-change'
+
+const readLocalAccounts = (): Record<string, LocalAccount> => {
+  try {
+    const raw = localStorage.getItem(LOCAL_ACCOUNTS_KEY)
+    if (!raw) return {}
+    const parsed = JSON.parse(raw)
+    return parsed && typeof parsed === 'object' ? parsed : {}
+  } catch {
+    return {}
+  }
+}
+
+const writeLocalAccounts = (accounts: Record<string, LocalAccount>): void => {
+  localStorage.setItem(LOCAL_ACCOUNTS_KEY, JSON.stringify(accounts))
+}
+
+const persistLocalSession = (user: InternalUser): InternalUser => {
+  try {
+    localStorage.setItem(LOCAL_SESSION_KEY, JSON.stringify(user))
+  } catch {
+    throw new Error('No se pudo guardar la sesión local. Revisa el almacenamiento del navegador.')
+  }
+  try {
+    window.dispatchEvent(new Event(SESSION_CHANGE_EVENT))
+  } catch {
+    // El entorno no permite enviar eventos; la sesión sigue válida.
+  }
+  return user
+}
 
 /**
  * Devuelve la sesión actual de Firebase Auth de forma síncrona.
@@ -61,70 +104,101 @@ export const getInternalSession = (): InternalUser | null => {
 }
 
 /**
- * Inicia sesión con correo y contraseña en Firebase Auth.
- * Si el usuario no existe, lo crea automáticamente (registro e inicio unificados).
+ * Registra una cuenta nueva.
+ * - Con Firebase: crea el usuario en Firebase Auth.
+ * - Sin Firebase: crea una cuenta local con contraseña hasheada (SHA-256 + salt).
+ * Inicia sesión automáticamente tras el registro.
+ */
+export const registerInternalAccount = async (
+  email: string,
+  password: string
+): Promise<InternalUser> => {
+  const normalizedEmail = normalizeEmail(email)
+  validateCredentials(normalizedEmail, password)
+
+  const auth = getAuthInstance()
+
+  if (auth) {
+    try {
+      const userCredential = await createUserWithEmailAndPassword(auth, normalizedEmail, password)
+      const user = userCredential.user
+      return {
+        uid: user.uid,
+        email: user.email || normalizedEmail,
+        displayName: user.displayName || normalizedEmail.split('@')[0],
+      }
+    } catch (error: any) {
+      throw new Error(getFirebaseErrorMessage(error))
+    }
+  }
+
+  // Modo local: almacenar cuenta con hash + salt.
+  const accounts = readLocalAccounts()
+  if (accounts[normalizedEmail]) {
+    throw new Error('Este correo ya está registrado. Inicia sesión.')
+  }
+  const salt = randomSalt()
+  const displayName = normalizedEmail.split('@')[0]
+  accounts[normalizedEmail] = {
+    salt,
+    hash: hashWithSalt(password, salt),
+    displayName,
+    createdAt: new Date().toISOString(),
+  }
+  try {
+    writeLocalAccounts(accounts)
+  } catch {
+    throw new Error('No se pudo guardar la cuenta. Revisa el almacenamiento del navegador.')
+  }
+  return persistLocalSession({
+    uid: `local-${normalizedEmail}`,
+    email: normalizedEmail,
+    displayName,
+  })
+}
+
+/**
+ * Inicia sesión con correo y contraseña.
+ * - Con Firebase: valida contra Firebase Auth.
+ * - Sin Firebase: valida contra las cuentas locales registradas (hash con salt).
  */
 export const createInternalSession = async (
   email: string,
   password: string
 ): Promise<InternalUser> => {
-  if (!email.trim() || !password.trim()) {
-    throw new Error('Correo y contraseña son requeridos.')
-  }
+  const normalizedEmail = normalizeEmail(email)
+  validateCredentials(normalizedEmail, password)
 
-  if (password.length < 6) {
-    throw new Error('La contraseña debe tener al menos 6 caracteres.')
-  }
-
-  const normalizedEmail = email.trim().toLowerCase()
   const auth = getAuthInstance()
 
-  // Firebase no configurado: crear sesión de respaldo en localStorage.
-  if (!auth) {
-    const user: InternalUser = {
-      uid: `local-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
-      email: normalizedEmail,
-      displayName: normalizedEmail.split('@')[0],
-    }
+  if (auth) {
     try {
-      localStorage.setItem(LOCAL_SESSION_KEY, JSON.stringify(user))
-    } catch {
-      throw new Error('No se pudo guardar la sesión local. Revisa el almacenamiento del navegador.')
-    }
-    try {
-      window.dispatchEvent(new Event(SESSION_CHANGE_EVENT))
-    } catch {
-      // El entorno no permite enviar eventos; la sesión sigue válida.
-    }
-    return user
-  }
-
-  let userCredential: any
-  try {
-    userCredential = await signInWithEmailAndPassword(auth, normalizedEmail, password)
-  } catch (error: any) {
-    // Si el usuario no existe, intentar crearlo
-    if (error?.code === 'auth/user-not-found') {
-      try {
-        userCredential = await createUserWithEmailAndPassword(
-          auth,
-          normalizedEmail,
-          password
-        )
-      } catch (createError: any) {
-        throw new Error(getFirebaseErrorMessage(createError))
+      const userCredential = await signInWithEmailAndPassword(auth, normalizedEmail, password)
+      const user = userCredential.user
+      return {
+        uid: user.uid,
+        email: user.email || normalizedEmail,
+        displayName: user.displayName || normalizedEmail.split('@')[0],
       }
-    } else {
+    } catch (error: any) {
       throw new Error(getFirebaseErrorMessage(error))
     }
   }
 
-  const user = userCredential.user
-  return {
-    uid: user.uid,
-    email: user.email || normalizedEmail,
-    displayName: user.displayName || normalizedEmail.split('@')[0],
+  // Modo local: validar credenciales contra la cuenta registrada.
+  const accounts = readLocalAccounts()
+  const account = accounts[normalizedEmail]
+  if (!account) {
+    throw new Error('No existe una cuenta con este correo. Crea una cuenta primero.')
   }
+  if (hashWithSalt(password, account.salt) !== account.hash) {
+    throw new Error('Correo o contraseña incorrectos.')
+  }
+  return persistLocalSession({
+    uid: `local-${normalizedEmail}`,
+    email: normalizedEmail,
+    displayName: account.displayName || normalizedEmail.split('@')[0],
+  })
 }
 
 /**
@@ -176,6 +250,17 @@ export const onInternalSessionChange = (
   return unsubscribe
 }
 
+const normalizeEmail = (email: string): string => email.trim().toLowerCase()
+
+const validateCredentials = (email: string, password: string): void => {
+  if (!email || !password.trim()) {
+    throw new Error('Correo y contraseña son requeridos.')
+  }
+  if (password.length < 6) {
+    throw new Error('La contraseña debe tener al menos 6 caracteres.')
+  }
+}
+
 const getFirebaseErrorMessage = (error: any): string => {
   switch (error?.code) {
     case 'auth/user-not-found':
@@ -197,4 +282,3 @@ const getFirebaseErrorMessage = (error: any): string => {
       return error?.message || 'No fue posible iniciar la sesión.'
   }
 }
-

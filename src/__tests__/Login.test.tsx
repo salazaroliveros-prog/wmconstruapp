@@ -19,6 +19,19 @@ vi.mock('../auth/internalAuth', () => ({
       displayName: 'test',
     }
   }),
+  registerInternalAccount: vi.fn(async (email: string, password: string) => {
+    if (!email.trim() || !password.trim()) {
+      throw new Error('Correo y contraseña son requeridos.')
+    }
+    if (password.length < 6) {
+      throw new Error('La contraseña debe tener al menos 6 caracteres.')
+    }
+    return {
+      uid: 'test-uid',
+      email,
+      displayName: email.split('@')[0],
+    }
+  }),
   clearInternalSession: vi.fn().mockResolvedValue(undefined),
   onInternalSessionChange: vi.fn(() => () => {}),
 }))
@@ -56,5 +69,21 @@ describe('Login', () => {
     await user.click(screen.getByRole('button', { name: 'Ingresar' }))
 
     expect(await screen.findByRole('alert')).toHaveTextContent('al menos 6 caracteres')
+  })
+
+  it('switches to registration mode and creates an account', async () => {
+    const onLoginSuccess = vi.fn()
+    const user = userEvent.setup()
+
+    render(<Login onLoginSuccess={onLoginSuccess} />)
+
+    await user.click(screen.getByRole('button', { name: /crea una cuenta/i }))
+    expect(screen.getByRole('heading', { name: /crea tu cuenta/i })).toBeInTheDocument()
+
+    await user.type(screen.getByLabelText(/correo electrónico/i), 'nuevo@example.com')
+    await user.type(screen.getByLabelText(/contraseña/i), 'segura123')
+    await user.click(screen.getByRole('button', { name: 'Crear cuenta' }))
+
+    expect(onLoginSuccess).toHaveBeenCalledOnce()
   })
 })
