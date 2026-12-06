@@ -62,7 +62,9 @@
   --space-8: 32px;
   --space-10: 40px;
 
-  --font-sans: "Manrope", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --font-sans: "Inter Variable", "Plus Jakarta Sans Variable", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --noise-opacity: 0;
   --ease-fluid: cubic-bezier(0.16, 1, 0.3, 1);
   --header-height: 76px;
 }
@@ -119,19 +121,13 @@ body {
   font-family: var(--font-sans);
   line-height: 1.55;
   color: var(--color-text);
-  background:
-    radial-gradient(1100px 620px at 12% -8%, rgba(227, 168, 28, 0.18), transparent 60%),
-    radial-gradient(900px 560px at 108% 4%, rgba(42, 58, 77, 0.28), transparent 62%),
-    linear-gradient(135deg, #eef1f6 0%, #f3efe6 46%, #e9eef4 100%);
+  background: var(--app-bg, radial-gradient(1100px 620px at 12% -8%, rgba(227, 168, 28, 0.18), transparent 60%), radial-gradient(900px 560px at 108% 4%, rgba(42, 58, 77, 0.28), transparent 62%), linear-gradient(135deg, #eef1f6 0%, #f3efe6 46%, #e9eef4 100%));
   background-attachment: fixed;
   transition: color 240ms var(--ease-fluid), background-color 240ms var(--ease-fluid);
 }
 
 :root[data-theme="dark"] body {
-  background:
-    radial-gradient(1000px 560px at 10% -10%, rgba(227, 168, 28, 0.16), transparent 60%),
-    radial-gradient(900px 620px at 110% 0%, rgba(42, 58, 77, 0.5), transparent 60%),
-    linear-gradient(135deg, #0b1016 0%, #0e1620 50%, #0a0e13 100%);
+  background: var(--app-bg, radial-gradient(1000px 560px at 10% -10%, rgba(227, 168, 28, 0.16), transparent 60%), radial-gradient(900px 620px at 110% 0%, rgba(42, 58, 77, 0.5), transparent 60%), linear-gradient(135deg, #0b1016 0%, #0e1620 50%, #0a0e13 100%));
 }
 
 button,

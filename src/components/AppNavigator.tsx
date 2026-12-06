@@ -3,6 +3,7 @@ import { Routes, Route, Link, Navigate, useLocation, useNavigate } from 'react-r
 import Login from './Login'
 import Logo from './Logo'
 import NotificationCenter from './NotificationCenter'
+import AppearancePanel from './AppearancePanel'
 import App from '../App'
 import { appModules } from '../routes/moduleCatalog'
 import {
@@ -11,20 +12,14 @@ import {
   onInternalSessionChange,
   type InternalUser,
 } from '../auth/internalAuth'
+import { useTheme } from '../theme/ThemeContext'
 
 export default function AppNavigator() {
   const [user, setUser] = useState<InternalUser | null>(() => getInternalSession())
   const location = useLocation()
   const navigate = useNavigate()
-  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
-    const stored = localStorage.getItem('theme')
-    return stored === 'dark' ? 'dark' : 'light'
-  })
-
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme
-    localStorage.setItem('theme', theme)
-  }, [theme])
+  const [appearanceOpen, setAppearanceOpen] = useState(false)
+  const { config, setPalette } = useTheme()
 
   useEffect(() => {
     const unsubscribe = onInternalSessionChange(setUser)
@@ -45,6 +40,7 @@ export default function AppNavigator() {
       <>
         <Login onLoginSuccess={() => navigate('/')} />
         <NotificationCenter />
+        <AppearancePanel open={appearanceOpen} onClose={() => setAppearanceOpen(false)} />
       </>
     )
   }
@@ -69,15 +65,26 @@ export default function AppNavigator() {
         <button onClick={handleLogout} className="btn-logout" aria-label="Cerrar Sesión">Cerrar Sesión</button>
       </nav>
       <main className="app-content">
-        <button
-          type="button"
-          className="theme-button"
-          aria-label={`Cambiar a modo ${theme === 'light' ? 'oscuro' : 'claro'}`}
-          onClick={() => setTheme((current) => current === 'light' ? 'dark' : 'light')}
-          title={`Modo ${theme === 'light' ? 'oscuro' : 'claro'}`}
-        >
-          {theme === 'light' ? 'Oscuro' : 'Claro'}
-        </button>
+        <div className="appearance-toolbar">
+          <button
+            type="button"
+            className="theme-button"
+            aria-label={`Cambiar a modo ${config.palette === 'light' ? 'oscuro' : 'claro'}`}
+            onClick={() => setPalette(config.palette === 'light' ? 'steel' : 'light')}
+            title={`Modo ${config.palette === 'light' ? 'oscuro' : 'claro'}`}
+          >
+            {config.palette === 'light' ? 'Oscuro' : 'Claro'}
+          </button>
+          <button
+            type="button"
+            className="appearance-button"
+            aria-label="Personalización Visual y Cristal"
+            onClick={() => setAppearanceOpen(true)}
+            title="Personalización Visual y Cristal"
+          >
+            🎨 Apariencia
+          </button>
+        </div>
         <Routes>
           {appModules.map((module) => (
             <Route
@@ -89,6 +96,7 @@ export default function AppNavigator() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
+      <AppearancePanel open={appearanceOpen} onClose={() => setAppearanceOpen(false)} />
     </div>
   )
 }
