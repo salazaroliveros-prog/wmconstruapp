@@ -11,7 +11,7 @@
     "typecheck": "tsc --noEmit",
     "lint:styles": "stylelint \"src/**/*.css\"",
     "validate": "npm run typecheck && npm test -- --run && npm run lint:styles && npm run build",
-    "test:e2e": "playwright test"
+    "test:e2e": "npx playwright install chromium && playwright test"
   },
   "keywords": [],
   "author": "",
