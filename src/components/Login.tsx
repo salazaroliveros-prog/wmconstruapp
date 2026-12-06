@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { createInternalSession, registerInternalAccount } from '../auth/internalAuth'
 import { isFirebaseConfigured } from '../firebase'
+import Logo from './Logo'
 import '../App.css'
 
 interface LoginProps {
@@ -47,7 +48,7 @@ export default function Login({ onLoginSuccess }: LoginProps) {
     <main className="login-page">
       <section className="login-container" aria-labelledby="login-heading">
         <div className="login-brand" aria-label="wmconstruapp">
-          <span className="login-mark" aria-hidden="true">WM</span>
+          <Logo />
           <p>Construction &amp; Project Management</p>
         </div>
 

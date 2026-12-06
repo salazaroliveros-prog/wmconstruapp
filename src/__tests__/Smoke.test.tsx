@@ -52,7 +52,7 @@ describe('wmconstruapp - smoke: sesión local, todos los módulos y CRUD', () =>
     await user.click(screen.getByRole('button', { name: 'Crear cuenta' }))
 
     // Dashboard abierto
-    expect(await screen.findByRole('heading', { level: 1 })).toHaveTextContent('🏗️ wmconstruapp')
+    expect(await screen.findByRole('heading', { level: 1 })).toHaveTextContent('wmconstruapp')
     expect(screen.getByText(/Usuario: persona@example.com/)).toBeInTheDocument()
 
     // --- Todos los módulos del menú abren su vista ---

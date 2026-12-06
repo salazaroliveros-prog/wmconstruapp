@@ -1,26 +1,58 @@
-/* Global design system: neutral surfaces, accessible focus and responsive tokens */
+/* ==========================================================================
+   wmconstruapp — Design system (glassmorphism, paleta del logotipo)
+   Dorado/ámbar del logo + azul marino. Base accesible y responsive.
+   ========================================================================== */
 :root {
   color-scheme: light;
-  --color-bg: #f4f6f8;
-  --color-bg-elevated: #fff;
-  --color-bg-muted: #edf1f4;
-  --color-text: #18212b;
-  --color-text-muted: #68737f;
-  --color-border: #dde4e8;
-  --color-primary: #167d73;
-  --color-primary-hover: #11665f;
-  --color-primary-soft: #e7f4f1;
-  --color-accent: #df8d42;
-  --color-accent-soft: #fff3e6;
-  --color-success: #16845b;
-  --color-warning: #b56819;
-  --color-danger: #c83a4b;
-  --color-danger-soft: #fff0f2;
-  --shadow-sm: 0 1px 2px rgba(24, 33, 43, 0.03), 0 10px 28px rgba(24, 33, 43, 0.06);
-  --shadow-md: 0 18px 48px rgba(24, 33, 43, 0.13);
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
+
+  /* Paleta de marca (extraída del logotipo) */
+  --brand-gold: #e3a81c;
+  --brand-gold-strong: #c88808;
+  --brand-gold-soft: #f2c94c;
+  --brand-navy: #1e2a38;
+  --brand-navy-2: #2a3a4d;
+  --brand-slate: #3c4a5a;
+
+  /* Superficies y texto (tema claro) */
+  --color-bg: #eef1f6;
+  --color-bg-elevated: rgba(255, 255, 255, 0.62);
+  --color-bg-muted: rgba(255, 255, 255, 0.4);
+  --color-text: #16202b;
+  --color-text-muted: #5b6675;
+  --color-border: rgba(30, 42, 56, 0.12);
+
+  /* Marca */
+  --color-primary: #1e2a38;
+  --color-primary-hover: #2a3a4d;
+  --color-primary-soft: rgba(227, 168, 28, 0.16);
+  --color-accent: #e3a81c;
+  --color-accent-strong: #c88808;
+  --color-accent-soft: rgba(227, 168, 28, 0.16);
+  --color-on-accent: #1e2a38;
+
+  /* Estado */
+  --color-success: #1f9d63;
+  --color-warning: #c88808;
+  --color-danger: #d6455a;
+  --color-danger-soft: rgba(214, 69, 90, 0.12);
+
+  /* Vidrio */
+  --glass-bg: rgba(255, 255, 255, 0.5);
+  --glass-bg-strong: rgba(255, 255, 255, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.65);
+  --glass-blur: 18px;
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+
+  /* Sombras */
+  --shadow-sm: 0 1px 2px rgba(16, 24, 34, 0.05), 0 8px 24px rgba(16, 24, 34, 0.07);
+  --shadow-md: 0 18px 48px rgba(16, 24, 34, 0.16);
+  --shadow-gold: 0 12px 32px rgba(200, 136, 8, 0.28);
+
+  /* Radios y espaciado */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 26px;
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -29,30 +61,43 @@
   --space-6: 24px;
   --space-8: 32px;
   --space-10: 40px;
-  --font-sans: "Manrope", "Avenir Next", "Segoe UI", sans-serif;
+
+  --font-sans: "Manrope", "Avenir Next", "Segoe UI", system-ui, sans-serif;
   --ease-fluid: cubic-bezier(0.16, 1, 0.3, 1);
-  --header-height: 72px;
+  --header-height: 76px;
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --color-bg: #101416;
-  --color-bg-elevated: #171c1e;
-  --color-bg-muted: #202729;
-  --color-text: #f4f4f5;
-  --color-text-muted: #a1a1aa;
-  --color-border: rgba(255, 255, 255, 0.10);
-  --color-primary: #58b8ad;
-  --color-primary-hover: #77c9c0;
-  --color-primary-soft: rgba(88, 184, 173, 0.14);
-  --color-accent: #e8a66b;
-  --color-accent-soft: rgba(232, 166, 107, 0.14);
-  --color-success: #45b989;
-  --color-warning: #dfa85b;
+
+  --color-bg: #0b1016;
+  --color-bg-elevated: rgba(30, 42, 56, 0.55);
+  --color-bg-muted: rgba(255, 255, 255, 0.04);
+  --color-text: #eef2f7;
+  --color-text-muted: #9fadc0;
+  --color-border: rgba(255, 255, 255, 0.1);
+
+  --color-primary: #e3a81c;
+  --color-primary-hover: #f0b429;
+  --color-primary-soft: rgba(227, 168, 28, 0.18);
+  --color-accent: #f0b429;
+  --color-accent-strong: #e3a81c;
+  --color-accent-soft: rgba(240, 180, 41, 0.18);
+  --color-on-accent: #1e2a38;
+
+  --color-success: #3ecf8e;
+  --color-warning: #f0b429;
   --color-danger: #ff7a86;
-  --color-danger-soft: rgba(255, 122, 134, 0.12);
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.24), 0 12px 32px rgba(0, 0, 0, 0.18);
-  --shadow-md: 0 20px 56px rgba(0, 0, 0, 0.34);
+  --color-danger-soft: rgba(255, 122, 134, 0.14);
+
+  --glass-bg: rgba(28, 38, 52, 0.55);
+  --glass-bg-strong: rgba(28, 38, 52, 0.78);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 28px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 22px 56px rgba(0, 0, 0, 0.5);
+  --shadow-gold: 0 12px 34px rgba(227, 168, 28, 0.32);
 }
 
 *,
@@ -72,12 +117,21 @@ body {
   min-height: 100vh;
   margin: 0;
   font-family: var(--font-sans);
-  line-height: 1.5;
+  line-height: 1.55;
   color: var(--color-text);
   background:
-    linear-gradient(rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.72)),
-    linear-gradient(135deg, #edf3f2 0%, #f7f4ef 48%, #eef1f5 100%);
+    radial-gradient(1100px 620px at 12% -8%, rgba(227, 168, 28, 0.18), transparent 60%),
+    radial-gradient(900px 560px at 108% 4%, rgba(42, 58, 77, 0.28), transparent 62%),
+    linear-gradient(135deg, #eef1f6 0%, #f3efe6 46%, #e9eef4 100%);
+  background-attachment: fixed;
   transition: color 240ms var(--ease-fluid), background-color 240ms var(--ease-fluid);
+}
+
+:root[data-theme="dark"] body {
+  background:
+    radial-gradient(1000px 560px at 10% -10%, rgba(227, 168, 28, 0.16), transparent 60%),
+    radial-gradient(900px 620px at 110% 0%, rgba(42, 58, 77, 0.5), transparent 60%),
+    linear-gradient(135deg, #0b1016 0%, #0e1620 50%, #0a0e13 100%);
 }
 
 button,
@@ -100,14 +154,22 @@ a:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible {
-  outline: 3px solid var(--color-primary-soft);
+  outline: 3px solid var(--color-accent);
   outline-offset: 2px;
-  border-color: var(--color-primary);
+  border-color: var(--color-accent);
 }
 
 ::selection {
-  color: #fff;
-  background: var(--color-primary);
+  color: var(--color-on-accent);
+  background: var(--color-accent);
+}
+
+/* Utilidades de vidrio compartidas */
+.glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-highlight), var(--shadow-sm);
+  backdrop-filter: blur(var(--glass-blur)) saturate(140%);
 }
 
 @media (prefers-reduced-motion: reduce) {

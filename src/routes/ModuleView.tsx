@@ -2,6 +2,7 @@ import { useMemo, useState, type FormEvent } from 'react'
 import type { AppModule, ModuleField } from './moduleCatalog'
 import { moduleForms } from './moduleCatalog'
 import { useLocalModuleRecords, type LocalModuleRecord } from './localModuleStore'
+import Logo from '../components/Logo'
 
 interface ModuleViewProps {
   module: AppModule
@@ -95,6 +96,19 @@ export default function ModuleView({ module, userId, userLabel }: ModuleViewProp
 
   return (
     <div className="module-page">
+      {module.id === 'reports' && (
+        <div className="report-letterhead">
+          <Logo />
+          <div className="letterhead-brand">
+            <strong>CONSTRUCTORA WM/M&amp;S</strong>
+            <span>Informe de obra</span>
+          </div>
+          <div className="letterhead-meta">
+            <strong>{userLabel}</strong>
+            {new Date().toLocaleDateString('es-GT')}
+          </div>
+        </div>
+      )}
       <header className="module-page-header">
         <div>
           <p className="header-kicker">{module.group} / Módulo</p>
@@ -103,6 +117,14 @@ export default function ModuleView({ module, userId, userLabel }: ModuleViewProp
         </div>
         <span className="module-state"><span aria-hidden="true" />{form ? 'Datos locales activos' : 'Datos por integrar'}</span>
       </header>
+
+      {module.id === 'reports' && (
+        <div className="report-actions">
+          <button type="button" className="module-save-button" onClick={() => window.print()}>
+            Imprimir / Exportar PDF
+          </button>
+        </div>
+      )}
 
       <section className="module-capabilities" aria-labelledby="module-capabilities-title">
         <div className="module-section-heading">
