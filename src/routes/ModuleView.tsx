@@ -2,6 +2,9 @@ import { useMemo, useState, type FormEvent } from 'react'
 import type { AppModule, ModuleField } from './moduleCatalog'
 import { moduleForms } from './moduleCatalog'
 import { useLocalModuleRecords, type LocalModuleRecord } from './localModuleStore'
+import { buildGenericDocument } from '../domain/reports'
+import { downloadCsv } from '../lib/export'
+import ExportCenter from './ExportCenter'
 import Logo from '../components/Logo'
 
 interface ModuleViewProps {
@@ -94,6 +97,12 @@ export default function ModuleView({ module, userId, userLabel }: ModuleViewProp
     setSaveError('')
   }
 
+  const handleExportCsv = () => {
+    if (!form) return
+    const doc = buildGenericDocument(records, form, `Informe de ${module.label}`)
+    downloadCsv(`wmconstruapp-${module.id}`, doc.table.headers, doc.table.rows)
+  }
+
   return (
     <div className="module-page">
       {module.id === 'reports' && (
@@ -126,6 +135,8 @@ export default function ModuleView({ module, userId, userLabel }: ModuleViewProp
         </div>
       )}
 
+      {module.id === 'reports' && <ExportCenter userId={userId} />}
+
       <section className="module-capabilities" aria-labelledby="module-capabilities-title">
         <div className="module-section-heading">
           <div>
@@ -152,7 +163,17 @@ export default function ModuleView({ module, userId, userLabel }: ModuleViewProp
               <p className="eyebrow">Datos locales</p>
               <h3 id="module-data-title">Gestión de {form.recordName}</h3>
             </div>
-            {editingId && <span className="module-editing">Editando registro</span>}
+            <div className="module-crud-tools">
+              {editingId && <span className="module-editing">Editando registro</span>}
+              <button
+                type="button"
+                className="btn-secondary module-export-button"
+                onClick={handleExportCsv}
+                disabled={records.length === 0}
+              >
+                Exportar CSV
+              </button>
+            </div>
           </div>
 
           <p className="module-sync-note">Este espacio se guarda únicamente en este navegador y usuario. Funciona sin servicios externos ni sincronización remota.</p>

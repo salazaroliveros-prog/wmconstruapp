@@ -1828,6 +1828,128 @@
   }
 }
 
+/* ---------- Centro de exportación ---------- */
+.module-crud-tools {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.module-export-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.export-center {
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-highlight), var(--shadow-sm);
+  backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+}
+
+.export-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+.export-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-highlight), var(--shadow-sm);
+  backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  transition: transform 200ms var(--ease-fluid), box-shadow 200ms var(--ease-fluid);
+}
+
+.export-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--glass-highlight), var(--shadow-md);
+}
+
+.export-card-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.export-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-md);
+  background: var(--color-accent-soft);
+  color: var(--color-accent-strong);
+  font-size: 1.2rem;
+  font-weight: 800;
+  flex: 0 0 auto;
+}
+
+.export-card-head h4 {
+  margin: 0;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+}
+
+.export-count {
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+}
+
+.export-desc {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.86rem;
+}
+
+.export-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: auto;
+}
+
+.export-actions .btn-secondary,
+.export-actions .module-save-button {
+  flex: 1 1 auto;
+  padding: var(--space-2) var(--space-4);
+  font-size: 0.84rem;
+}
+
+.export-footnote {
+  margin: var(--space-4) 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+}
+
+.export-footnote code {
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-muted);
+  border: 1px solid var(--color-border);
+  font-size: 0.78rem;
+}
+
+@media (min-width: 720px) {
+  .export-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .export-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 /* ---------- Impresión / Exportación con membrete ---------- */
 @media print {
   body {
