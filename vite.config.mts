@@ -3,7 +3,9 @@ import react from '@vitejs/plugin-react'
 
 export default defineConfig({
   plugins: [react()],
-  base: '/',
+  // GitHub Pages project site is served under /wmconstruapp/.
+  // Override with VITE_BASE_PATH when deploying to a different path.
+  base: process.env.VITE_BASE_PATH || '/wmconstruapp/',
   build: {
     outDir: 'dist',
     assetsDir: 'assets',

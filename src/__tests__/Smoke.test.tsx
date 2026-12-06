@@ -44,10 +44,12 @@ describe('wmconstruapp - smoke: sesión local, todos los módulos y CRUD', () =>
       </MemoryRouter>
     )
 
-    // --- Login con sesión de respaldo local (Firebase no configurado) ---
+    // --- Registro y sesión en modo local (Firebase no configurado) ---
+    // Crear la cuenta primero (el modo local exige cuentas registradas).
+    await user.click(screen.getByRole('button', { name: /crea una cuenta/i }))
     await user.type(screen.getByLabelText(/correo electrónico/i), 'persona@example.com')
     await user.type(screen.getByLabelText(/contraseña/i), 'clave-valida-123')
-    await user.click(screen.getByRole('button', { name: 'Ingresar' }))
+    await user.click(screen.getByRole('button', { name: 'Crear cuenta' }))
 
     // Dashboard abierto
     expect(await screen.findByRole('heading', { level: 1 })).toHaveTextContent('🏗️ wmconstruapp')
