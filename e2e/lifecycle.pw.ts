@@ -53,6 +53,11 @@ const MODULE_TITLES: Record<string, string> = {
 }
 
 async function goModule(page: Page, label: string) {
+  // En móvil la navegación es un cajón: abrirlo antes de pulsar el enlace.
+  const toggle = page.locator('.nav-toggle')
+  if ((await toggle.isVisible()) && (await toggle.getAttribute('aria-expanded')) !== 'true') {
+    await toggle.click()
+  }
   await page
     .getByRole('navigation', { name: 'Navegación principal' })
     .getByRole('link', { name: label, exact: true })

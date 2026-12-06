@@ -46,6 +46,25 @@ export default function Login({ onLoginSuccess }: LoginProps) {
 
   return (
     <main className="login-page">
+      <aside className="login-aside" aria-label="Presentación de wmconstruapp">
+        <div className="login-aside-inner">
+          <div className="login-aside-brand">
+            <Logo />
+            <strong>wmconstruapp</strong>
+          </div>
+          <h2>Construye con control total de tu obra</h2>
+          <p className="login-aside-lead">
+            Plataforma integral para la gestión de proyectos de construcción: presupuestos,
+            cronogramas, maquinaria, personal y finanzas en un solo lugar.
+          </p>
+          <ul className="login-highlights">
+            <li><span aria-hidden="true">📊</span> Tablero ejecutivo con gráficas interactivas</li>
+            <li><span aria-hidden="true">🤖</span> Asistente técnico con motor heurístico local</li>
+            <li><span aria-hidden="true">☁️</span> Sincronización remota y modo offline (PWA)</li>
+          </ul>
+        </div>
+      </aside>
+
       <section className="login-container" aria-labelledby="login-heading">
         <div className="login-brand" aria-label="wmconstruapp">
           <Logo />

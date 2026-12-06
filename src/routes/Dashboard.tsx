@@ -133,6 +133,28 @@ export default function Dashboard({ userId, userLabel }: DashboardProps) {
           </div>
         </article>
 
+        <article className="metric-card">
+          <div className="metric-heading">
+            <p>Cotizaciones</p>
+            <span className="metric-icon" aria-hidden="true">📝</span>
+          </div>
+          <strong className="metric-value">{metrics.hasProjects ? formatNumber(metrics.quotes.total) : '—'}</strong>
+          <div className="metric-footer">
+            <span className="metric-trend">{metrics.hasProjects ? `${formatNumber(metrics.quotes.approved)} aprobadas` : 'Sin cotizaciones'}</span>
+          </div>
+        </article>
+
+        <article className="metric-card">
+          <div className="metric-heading">
+            <p>Tareas atrasadas</p>
+            <span className="metric-icon" aria-hidden="true">⚠</span>
+          </div>
+          <strong className="metric-value">{metrics.hasProjects ? formatNumber(metrics.overdueTasks) : '—'}</strong>
+          <div className="metric-footer">
+            <span className="metric-trend">{metrics.hasProjects ? `${formatNumber(metrics.lowStockItems)} bajo mínimo` : 'Sin alertas'}</span>
+          </div>
+        </article>
+
         <article className="surface-card performance-card">
           <div className="card-heading">
             <div>
