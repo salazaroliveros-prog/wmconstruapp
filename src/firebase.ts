@@ -1,0 +1,98 @@
+import { initializeApp, type FirebaseApp } from 'firebase/app'
+import { getAuth, type Auth } from 'firebase/auth'
+import { getFirestore, type Firestore } from 'firebase/firestore'
+
+/**
+ * Variables de entorno requeridas para conectar con Firebase.
+ * Copia .env.example a .env.local y rellena los valores de tu proyecto Firebase.
+ */
+const requiredEnvKeys = [
+  'VITE_FIREBASE_API_KEY',
+  'VITE_FIREBASE_AUTH_DOMAIN',
+  'VITE_FIREBASE_PROJECT_ID',
+  'VITE_FIREBASE_STORAGE_BUCKET',
+  'VITE_FIREBASE_MESSAGING_SENDER_ID',
+  'VITE_FIREBASE_APP_ID',
+] as const
+
+const envValue = (key: string): string | undefined =>
+  import.meta.env[key] || undefined
+
+const isFirebaseConfigured = (): boolean =>
+  requiredEnvKeys.every((key) => {
+    const value = envValue(key)
+    return Boolean(
+      value &&
+        value.trim() !== '' &&
+        !value.toLowerCase().includes('tu_') &&
+        !value.toLowerCase().includes('tu-') &&
+        !value.toLowerCase().includes('placeholder')
+    )
+  })
+
+let app: FirebaseApp | null = null
+let auth: Auth | null = null
+let db: Firestore | null = null
+
+/**
+ * Inicializa la app de Firebase si aún no se ha inicializado.
+ * Lanza un error descriptivo si faltan las variables de entorno.
+ */
+export const initializeFirebase = (): { app: FirebaseApp; auth: Auth; db: Firestore } => {
+  if (!isFirebaseConfigured()) {
+    throw new Error(
+      'Firebase no está configurado. Copia .env.example a .env.local y rellena las variables VITE_FIREBASE_* ' +
+        'con los valores de tu proyecto Firebase (Console > Configuración del proyecto > Tus aplicaciones).'
+    )
+  }
+
+  if (!app) {
+    app = initializeApp({
+      apiKey: envValue('VITE_FIREBASE_API_KEY')!,
+      authDomain: envValue('VITE_FIREBASE_AUTH_DOMAIN')!,
+      projectId: envValue('VITE_FIREBASE_PROJECT_ID')!,
+      storageBucket: envValue('VITE_FIREBASE_STORAGE_BUCKET')!,
+      messagingSenderId: envValue('VITE_FIREBASE_MESSAGING_SENDER_ID')!,
+      appId: envValue('VITE_FIREBASE_APP_ID')!,
+      measurementId: envValue('VITE_FIREBASE_MEASUREMENT_ID') || undefined,
+    })
+    auth = getAuth(app)
+    db = getFirestore(app)
+  }
+
+  return { app: app!, auth: auth!, db: db! }
+}
+
+/**
+ * Devuelve la instancia de Auth, inicializando Firebase si es necesario.
+ * Retorna null si Firebase no está configurado (modo degradado sin Firebase).
+ */
+export const getAuthInstance = (): Auth | null => {
+  if (!auth) {
+    try {
+      const { auth: authInstance } = initializeFirebase()
+      auth = authInstance
+    } catch {
+      return null
+    }
+  }
+  return auth
+}
+
+/**
+ * Devuelve la instancia de Firestore, inicializando Firebase si es necesario.
+ * Retorna null si Firebase no está configurado (modo degradado sin Firebase).
+ */
+export const getDbInstance = (): Firestore | null => {
+  if (!db) {
+    try {
+      const { db: dbInstance } = initializeFirebase()
+      db = dbInstance
+    } catch {
+      return null
+    }
+  }
+  return db
+}
+
+export { isFirebaseConfigured }

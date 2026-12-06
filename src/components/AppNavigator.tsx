@@ -6,6 +6,7 @@ import { appModules } from '../routes/moduleCatalog'
 import {
   clearInternalSession,
   getInternalSession,
+  onInternalSessionChange,
   type InternalUser,
 } from '../auth/internalAuth'
 
@@ -24,17 +25,16 @@ export default function AppNavigator() {
   }, [theme])
 
   useEffect(() => {
-    const refreshSession = () => setUser(getInternalSession())
-    window.addEventListener('wm-internal-session-change', refreshSession)
-    return () => window.removeEventListener('wm-internal-session-change', refreshSession)
+    const unsubscribe = onInternalSessionChange(setUser)
+    return () => unsubscribe()
   }, [])
 
   useEffect(() => {
     document.getElementById(user ? 'route-heading' : 'login-heading')?.focus()
   }, [location.pathname, user])
 
-  const handleLogout = () => {
-    clearInternalSession()
+  const handleLogout = async () => {
+    await clearInternalSession()
     navigate('/')
   }
 

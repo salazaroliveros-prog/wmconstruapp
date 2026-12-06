@@ -10,6 +10,7 @@ const authState = vi.hoisted(() => ({ user: null as unknown }))
 vi.mock('../auth/internalAuth', () => ({
   getInternalSession: () => authState.user,
   clearInternalSession: vi.fn(),
+  onInternalSessionChange: vi.fn(() => () => {}),
 }))
 vi.mock('../components/Login', () => ({
   default: ({ onLoginSuccess }: { onLoginSuccess: () => void }) => (

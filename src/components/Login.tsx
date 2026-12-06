@@ -18,10 +18,10 @@ export default function Login({ onLoginSuccess }: LoginProps) {
     setError(null)
 
     try {
-      createInternalSession(email, password)
+      await createInternalSession(email, password)
       onLoginSuccess()
     } catch (error: unknown) {
-      setError(error instanceof Error ? error.message : 'No fue posible iniciar la sesión interna.')
+      setError(error instanceof Error ? error.message : 'No fue posible iniciar la sesión.')
     } finally {
       setLoading(false)
     }

@@ -1,4 +1,12 @@
-import { useSyncExternalStore } from 'react'
+import { useState, useEffect, useCallback } from 'react'
+import {
+  doc,
+  setDoc,
+  getDoc,
+  onSnapshot,
+  type DocumentSnapshot,
+} from 'firebase/firestore'
+import { getDbInstance } from '../firebase'
 
 export interface LocalModuleRecord {
   id: string
@@ -7,79 +15,96 @@ export interface LocalModuleRecord {
   fields: Record<string, string>
 }
 
-const subscribers = new Map<string, Set<() => void>>()
-const storageEventName = 'constructerp-local-module-change'
-
+/**
+ * Clave de documento en Firestore para un usuario y módulo dados.
+ * Se guarda un documento por combinación (uid, moduleId) que contiene el array de registros.
+ */
 export const moduleStorageKey = (uid: string, moduleId: string) =>
-  `constructerp:local:v1:${encodeURIComponent(uid)}:${moduleId}`
+  `constructerp:firestore:v1:${encodeURIComponent(uid)}:${moduleId}`
 
-const parseRecords = (serialized: string): LocalModuleRecord[] => {
-  try {
-    const parsed: unknown = JSON.parse(serialized)
-    if (!Array.isArray(parsed)) return []
+const collectionName = 'moduleStates'
 
-    return parsed.filter((record): record is LocalModuleRecord =>
-      typeof record?.id === 'string'
-      && typeof record?.createdAt === 'string'
-      && typeof record?.updatedAt === 'string'
-      && record.fields !== null
-      && typeof record.fields === 'object'
-      && !Array.isArray(record.fields)
-      && Object.values(record.fields).every((value) => typeof value === 'string')
-    )
-  } catch {
-    return []
-  }
-}
-
-const getSnapshot = (key: string) => {
-  if (typeof window === 'undefined') return '[]'
-  try {
-    return window.localStorage.getItem(key) ?? '[]'
-  } catch {
-    return '[]'
-  }
-}
-
-const subscribe = (key: string, listener: () => void) => {
-  const listeners = subscribers.get(key) ?? new Set<() => void>()
-  listeners.add(listener)
-  subscribers.set(key, listeners)
-
-  const handleStorage = (event: StorageEvent) => {
-    if (event.key === key || event.key === null) listener()
-  }
-  window.addEventListener('storage', handleStorage)
-
-  return () => {
-    listeners.delete(listener)
-    window.removeEventListener('storage', handleStorage)
-    if (listeners.size === 0) subscribers.delete(key)
-  }
-}
-
-export const saveModuleRecords = (key: string, records: LocalModuleRecord[]) => {
-  try {
-    window.localStorage.setItem(key, JSON.stringify(records))
-    subscribers.get(key)?.forEach((listener) => listener())
-    window.dispatchEvent(new CustomEvent(storageEventName, { detail: key }))
-    return true
-  } catch {
-    return false
-  }
-}
-
-export const useLocalModuleRecords = (uid: string, moduleId: string) => {
-  const key = moduleStorageKey(uid, moduleId)
-  const serialized = useSyncExternalStore(
-    (listener) => subscribe(key, listener),
-    () => getSnapshot(key),
-    () => '[]',
+const parseSnapshot = (snapshot: DocumentSnapshot | null): LocalModuleRecord[] => {
+  if (!snapshot?.exists()) return []
+  const data = snapshot.data()
+  if (!data || !Array.isArray(data.records)) return []
+  return data.records.filter((record: any): record is LocalModuleRecord =>
+    typeof record?.id === 'string' &&
+    typeof record?.createdAt === 'string' &&
+    typeof record?.updatedAt === 'string' &&
+    record.fields !== null &&
+    typeof record.fields === 'object' &&
+    !Array.isArray(record.fields) &&
+    Object.values(record.fields).every((value: any) => typeof value === 'string')
   )
+}
+
+/**
+ * Hook que lee y guarda los registros de un módulo en Firestore.
+ * Mantiene la misma firma que la versión localStorage para ser compatible con ModuleView.
+ */
+export const useLocalModuleRecords = (uid: string, moduleId: string) => {
+  const [records, setRecords] = useState<LocalModuleRecord[]>([])
+  const key = moduleStorageKey(uid, moduleId)
+
+  useEffect(() => {
+    if (!uid || !moduleId) {
+      setRecords([])
+      return
+    }
+
+    const db = getDbInstance()
+    if (!db) {
+      setRecords([])
+      return
+    }
+
+    const docRef = doc(db, collectionName, key)
+
+    const unsubscribe = onSnapshot(docRef, (snapshot) => {
+      setRecords(parseSnapshot(snapshot))
+    })
+
+    return () => unsubscribe()
+  }, [uid, moduleId, key])
+
+  const save = useCallback((nextRecords: LocalModuleRecord[]): boolean => {
+    try {
+      const db = getDbInstance()
+      if (!db) return false
+      const docRef = doc(db, collectionName, key)
+      // setDoc es async; se ejecuta en segundo plano para mantener la firma síncrona original.
+      void setDoc(
+        docRef,
+        {
+          records: nextRecords,
+          updatedAt: new Date().toISOString(),
+        },
+        { merge: true }
+      )
+      return true
+    } catch {
+      return false
+    }
+  }, [key])
+
+  const getSnapshot = useCallback(async (): Promise<LocalModuleRecord[]> => {
+    try {
+      const db = getDbInstance()
+      if (!db) return []
+      const docRef = doc(db, collectionName, key)
+      const snapshot = await getDoc(docRef)
+      return parseSnapshot(snapshot)
+    } catch {
+      return []
+    }
+  }, [key])
 
   return {
     key,
-    records: parseRecords(serialized),
-    save: (records: LocalModuleRecord[]) => saveModuleRecords(key, records),
+    records,
+    save,
+    getSnapshot,
   }
 }
+

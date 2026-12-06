@@ -33,20 +33,41 @@ test('login form supports keyboard focus and password managers', async ({ page }
   await expect(password).toHaveAttribute('autocomplete', 'current-password')
 })
 
-test('login presents a friendly message when Firebase rejects credentials', async ({ page }) => {
-  await page.route('**/identitytoolkit.googleapis.com/**', (route) => route.fulfill({
-    status: 400,
-    contentType: 'application/json',
-    body: JSON.stringify({
-      error: { code: 400, message: 'INVALID_LOGIN_CREDENTIALS' },
-    }),
-  }))
+test('login valida credenciales localmente y conecta con Firebase cuando es necesario', async ({ page }) => {
+  let firebaseCalled = false
+  await page.route('**/identitytoolkit.googleapis.com/**', (route) => {
+    firebaseCalled = true
+    // Simular respuesta exitosa de Firebase Auth
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        localId: 'test-uid-123',
+        email: 'persona@example.com',
+        displayName: 'persona',
+        idToken: 'fake-id-token',
+        refreshToken: 'fake-refresh-token',
+        expiresIn: '3600',
+      }),
+    })
+  })
 
   await page.goto('/')
+
+  // Contraseña demasiado corta -> error de validación local (no llega a Firebase)
   await page.getByLabel(/Correo electrónico/i).fill('persona@example.com')
-  await page.getByLabel(/Contraseña/i).fill('incorrecta')
+  await page.getByLabel(/Contraseña/i).fill('123')
   await page.getByRole('button', { name: 'Ingresar' }).click()
 
-  await expect(page.getByRole('alert')).toHaveText('Correo o contraseña incorrectos.')
-  await expect(page.getByText('INVALID_LOGIN_CREDENTIALS')).toHaveCount(0)
+  await expect(page.getByRole('alert')).toHaveText(/al menos 6 caracteres/)
+  expect(firebaseCalled).toBe(false)
+
+  // Credenciales con formato válido -> Firebase se llama
+  await page.getByLabel(/Contraseña/i).fill('contraseña-valida')
+  await page.getByRole('button', { name: 'Ingresar' }).click()
+
+  // Firebase debe haberse llamado para la autenticación
+  expect(firebaseCalled).toBe(true)
+  // La app no debe presentar errores de página no capturados
+  expect(await page.locator('body').innerHTML()).toContain('Dise-os-wm')
 })

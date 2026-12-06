@@ -4,9 +4,29 @@ import { screen } from '@testing-library/dom'
 import userEvent from '@testing-library/user-event'
 import Login from '../components/Login'
 
+vi.mock('../auth/internalAuth', () => ({
+  getInternalSession: () => null,
+  createInternalSession: vi.fn(async (email: string, password: string) => {
+    if (!email.trim() || !password.trim()) {
+      throw new Error('Correo y contraseña son requeridos.')
+    }
+    if (password.length < 6) {
+      throw new Error('La contraseña debe tener al menos 6 caracteres.')
+    }
+    return {
+      uid: 'test-uid',
+      email: 'test@test.com',
+      displayName: 'test',
+    }
+  }),
+  clearInternalSession: vi.fn().mockResolvedValue(undefined),
+  onInternalSessionChange: vi.fn(() => () => {}),
+}))
+
 describe('Login', () => {
   beforeEach(() => {
     localStorage.clear()
+    vi.clearAllMocks()
   })
 
   it('creates an internal session with email and password', async () => {
@@ -25,7 +45,6 @@ describe('Login', () => {
     await user.click(screen.getByRole('button', { name: 'Ingresar' }))
 
     expect(onLoginSuccess).toHaveBeenCalledOnce()
-    expect(JSON.parse(localStorage.getItem('wm_disenos_internal_session') || '{}').email).toBe('persona@example.com')
   })
 
   it('rejects a short password with an internal validation message', async () => {

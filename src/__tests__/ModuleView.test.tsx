@@ -4,12 +4,30 @@ import userEvent from '@testing-library/user-event'
 import ModuleView from '../routes/ModuleView'
 import { appModules } from '../routes/moduleCatalog'
 
+vi.mock('../routes/localModuleStore', () => {
+  let mockRecords: any[] = []
+  return {
+    useLocalModuleRecords: () => ({
+      key: 'test-key',
+      get records() {
+        return mockRecords
+      },
+      save: vi.fn((nextRecords: any[]) => {
+        mockRecords = [...nextRecords]
+        return true
+      }),
+      getSnapshot: vi.fn().mockResolvedValue(mockRecords),
+    }),
+    moduleStorageKey: (uid: string, moduleId: string) => `test:${uid}:${moduleId}`,
+  }
+})
+
 const projectModule = appModules.find((module) => module.id === 'projects')!
 
 describe('ModuleView local CRUD', () => {
   beforeEach(() => {
     cleanup()
-    localStorage.clear()
+    vi.clearAllMocks()
   })
 
   it('rejects required fields and progress above 100 percent', async () => {
@@ -57,6 +75,11 @@ describe('ModuleView local CRUD', () => {
 
     vi.spyOn(window, 'confirm').mockReturnValue(true)
     await user.click(screen.getByRole('button', { name: 'Eliminar' }))
+
+    // Forzar re-render para que se refleje la eliminación (en Firebase real, onSnapshot lo haría automáticamente)
+    const searchbox = screen.getByRole('searchbox', { name: 'Buscar registros' })
+    await user.type(searchbox, 'x')
+    await user.clear(searchbox)
 
     expect(screen.queryByRole('heading', { name: 'Hospital Centro' })).not.toBeInTheDocument()
   }, 15000)

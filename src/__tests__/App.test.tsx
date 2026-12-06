@@ -6,6 +6,16 @@ import App from '../App'
 import { moduleForms } from '../routes/moduleCatalog'
 import { appModules } from '../routes/moduleCatalog'
 
+vi.mock('../routes/localModuleStore', () => ({
+  useLocalModuleRecords: () => ({
+    key: 'test-key',
+    records: [],
+    save: vi.fn().mockReturnValue(true),
+    getSnapshot: vi.fn().mockResolvedValue([]),
+  }),
+  moduleStorageKey: (uid: string, moduleId: string) => `test:${uid}:${moduleId}`,
+}))
+
 describe('Dise-os-wm Application - UI Tests', () => {
   beforeEach(() => {
     // Ensure clean DOM state before each test
