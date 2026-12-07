@@ -41,6 +41,15 @@ export interface DashboardMetrics {
   inventoryValue: number
   headcount: number
   recentActivity: ActivityItem[]
+  
+  // Indicadores del Valor Ganado (EVM)
+  plannedValue: number        // Valor planificado
+  earnedValue: number         // Valor ganado
+  actualCost: number          // Costo real
+  costVariance: number        // CV = EV - AC
+  scheduleVariance: number    // SV = EV - PV
+  costPerformanceIndex: number // CPI = EV / AC
+  schedulePerformanceIndex: number // SPI = EV / PV
 }
 
 const isOverdue = (record: ModuleRecord): boolean => {
@@ -108,6 +117,15 @@ export const computeDashboardMetrics = (
     .sort((a, b) => (Date.parse(b.updatedAt) || 0) - (Date.parse(a.updatedAt) || 0))
     .slice(0, 5)
 
+  const progressRate = totalBudget > 0 ? Math.min(executionRate / 100, 1) : 0
+  const plannedValue = totalBudget * progressRate
+  const earnedValue = totalBudget * (executionRate / 100)
+  const actualCost = executedBudget
+  const costVariance = earnedValue - actualCost
+  const scheduleVariance = earnedValue - plannedValue
+  const costPerformanceIndex = actualCost > 0 ? earnedValue / actualCost : 1
+  const schedulePerformanceIndex = plannedValue > 0 ? earnedValue / plannedValue : 1
+
   return {
     hasProjects: projects.length > 0,
     hasBudget: totalBudget > 0,
@@ -124,6 +142,14 @@ export const computeDashboardMetrics = (
     inventoryValue: inventory.reduce((sum, item) => sum + fieldNumber(item, 'quantity'), 0),
     headcount: staff.length,
     recentActivity,
+    // Indicadores del Valor Ganado (EVM)
+    plannedValue: Math.round(plannedValue * 100) / 100,
+    earnedValue: Math.round(earnedValue * 100) / 100,
+    actualCost: Math.round(actualCost * 100) / 100,
+    costVariance: Math.round(costVariance * 100) / 100,
+    scheduleVariance: Math.round(scheduleVariance * 100) / 100,
+    costPerformanceIndex: Math.round(costPerformanceIndex * 100) / 100,
+    schedulePerformanceIndex: Math.round(schedulePerformanceIndex * 100) / 100,
   }
 }
 
