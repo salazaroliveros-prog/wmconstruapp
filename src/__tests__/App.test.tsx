@@ -16,6 +16,16 @@ vi.mock('../routes/localModuleStore', () => ({
   moduleStorageKey: (uid: string, moduleId: string) => `test:${uid}:${moduleId}`,
 }))
 
+vi.mock('../firebase', async () => {
+  const actual = await vi.importActual<typeof import('../firebase')>('../firebase')
+  return {
+    ...actual,
+    isFirebaseConfigured: () => false,
+    getAuthInstance: () => null,
+    getDbInstance: () => null,
+  }
+})
+
 describe('wmconstruapp Application - UI Tests', () => {
   beforeEach(() => {
     // Ensure clean DOM state before each test
@@ -55,7 +65,7 @@ describe('wmconstruapp Application - UI Tests', () => {
       const { unmount } = render(<App user={null} moduleId={module.id} />)
       expect(screen.getByRole('heading', { name: module.title })).toBeInTheDocument()
       expect(screen.getByRole('heading', { name: module.emptyTitle })).toBeInTheDocument()
-      expect(screen.getByText(moduleForms[module.id] ? 'Datos locales activos' : 'Datos por integrar')).toBeInTheDocument()
+      expect(screen.getByText(module.hasLocalForm ? 'Datos locales activos' : 'Datos por integrar')).toBeInTheDocument()
       unmount()
       cleanup()
     }

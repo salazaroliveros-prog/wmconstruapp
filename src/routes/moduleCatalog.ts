@@ -10,6 +10,8 @@ export interface AppModule {
   capabilities: string[]
   emptyTitle: string
   emptyDescription: string
+  /** Indica si el módulo tiene formulario CRUD local (true) o es solo vista/integración (false). */
+  hasLocalForm?: boolean
 }
 
 export interface ModuleField {
@@ -19,6 +21,10 @@ export interface ModuleField {
   options?: string[]
   /** Por defecto true; false hace el campo opcional. */
   required?: boolean
+  /** Valor mínimo para campos numéricos. */
+  min?: number
+  /** Valor máximo para campos numéricos. */
+  max?: number
 }
 
 export interface ModuleForm {
@@ -38,6 +44,7 @@ export const appModules: AppModule[] = [
     capabilities: ['Indicadores de obra', 'Avance físico y financiero', 'Hitos próximos'],
     emptyTitle: 'Aún no hay proyectos para resumir',
     emptyDescription: 'Cuando se conecten los proyectos, aquí aparecerán los indicadores consolidados.',
+    hasLocalForm: false,
   },
   {
     id: 'projects',
@@ -49,6 +56,7 @@ export const appModules: AppModule[] = [
     capabilities: ['Búsqueda por nombre, código y ubicación', 'Estado de cada obra', 'Firmas y trazabilidad'],
     emptyTitle: 'No hay proyectos en este espacio',
     emptyDescription: 'Los proyectos aparecerán aquí cuando se conecte el repositorio de datos de la empresa.',
+    hasLocalForm: true,
   },
   {
     id: 'budgets',
@@ -60,6 +68,7 @@ export const appModules: AppModule[] = [
     capabilities: ['Partidas y cantidades', 'Costos unitarios', 'Comparación aprobado vs. ejecutado'],
     emptyTitle: 'No hay presupuestos cargados',
     emptyDescription: 'Selecciona o crea un proyecto después de integrar el modelo de presupuestos.',
+    hasLocalForm: true,
   },
   {
     id: 'quotes',
@@ -71,6 +80,7 @@ export const appModules: AppModule[] = [
     capabilities: ['Cotizaciones por proyecto', 'Estados de aprobación', 'Comparación de ofertas'],
     emptyTitle: 'No hay cotizaciones registradas',
     emptyDescription: 'Las cotizaciones aparecerán aquí al conectar los datos comerciales.',
+    hasLocalForm: true,
   },
   {
     id: 'schedule',
@@ -82,6 +92,7 @@ export const appModules: AppModule[] = [
     capabilities: ['Vista de cronograma', 'Hitos por proyecto', 'Recordatorios de tareas'],
     emptyTitle: 'No hay cronogramas disponibles',
     emptyDescription: 'Vincula un proyecto para consultar sus tareas e hitos.',
+    hasLocalForm: true,
   },
   {
     id: 'machinery',
@@ -93,6 +104,7 @@ export const appModules: AppModule[] = [
     capabilities: ['Inventario de maquinaria', 'Estado y disponibilidad', 'Horómetros y uso'],
     emptyTitle: 'No hay maquinaria registrada',
     emptyDescription: 'La flota aparecerá aquí una vez integrado su modelo de datos.',
+    hasLocalForm: true,
   },
   {
     id: 'staff',
@@ -104,6 +116,7 @@ export const appModules: AppModule[] = [
     capabilities: ['Directorio de personal', 'Asistencia por proyecto', 'Permisos según rol'],
     emptyTitle: 'No hay personal cargado',
     emptyDescription: 'Los registros se mostrarán al conectar el espacio de trabajo de la empresa.',
+    hasLocalForm: true,
   },
   {
     id: 'payroll',
@@ -115,6 +128,7 @@ export const appModules: AppModule[] = [
     capabilities: ['Estimación de planilla', 'Tarifas laborales', 'Resumen de asistencia'],
     emptyTitle: 'No hay datos para calcular planillas',
     emptyDescription: 'Conecta empleados, asistencia y tarifas para habilitar las estimaciones.',
+    hasLocalForm: true,
   },
   {
     id: 'expenses',
@@ -126,6 +140,7 @@ export const appModules: AppModule[] = [
     capabilities: ['Gastos por proyecto', 'Flujo de aprobación', 'Ejecución presupuestaria'],
     emptyTitle: 'No hay gastos registrados',
     emptyDescription: 'Los movimientos aparecerán aquí cuando el esquema de gastos esté conectado.',
+    hasLocalForm: true,
   },
   {
     id: 'invoices',
@@ -137,6 +152,7 @@ export const appModules: AppModule[] = [
     capabilities: ['Listado de documentos', 'Emisión y consulta', 'Impresión de factura'],
     emptyTitle: 'No hay facturas FEL disponibles',
     emptyDescription: 'Los borradores se generan internamente; la emisión fiscal real no utiliza proveedores externos.',
+    hasLocalForm: true,
   },
   {
     id: 'inventory',
@@ -148,6 +164,7 @@ export const appModules: AppModule[] = [
     capabilities: ['Existencias por bodega', 'Proveedores y compras', 'Movimientos por proyecto'],
     emptyTitle: 'No hay artículos en inventario',
     emptyDescription: 'El inventario se habilitará al integrar el esquema de almacenes y compras.',
+    hasLocalForm: true,
   },
   {
     id: 'reports',
@@ -159,6 +176,7 @@ export const appModules: AppModule[] = [
     capabilities: ['Avance por proyecto', 'Resumen financiero', 'Visitas y documentación'],
     emptyTitle: 'No hay información suficiente para reportes',
     emptyDescription: 'Los reportes se generarán a partir de proyectos, gastos y avances conectados.',
+    hasLocalForm: true,
   },
   {
     id: 'ai',
@@ -170,6 +188,7 @@ export const appModules: AppModule[] = [
     capabilities: ['Consultas técnicas', 'Contexto del proyecto activo', 'Referencias normativas'],
     emptyTitle: 'El asistente requiere configuración del servicio',
     emptyDescription: 'El asistente opera mediante respuestas locales basadas en los datos y reglas internas disponibles.',
+    hasLocalForm: false,
   },
   {
     id: 'gmail',
@@ -181,6 +200,7 @@ export const appModules: AppModule[] = [
     capabilities: ['Autorización de Gmail', 'Avisos por proyecto', 'Bandeja de comunicaciones'],
     emptyTitle: 'Gmail no está autorizado',
     emptyDescription: 'Las comunicaciones se administran localmente; no se envían correos ni se requieren cuentas externas.',
+    hasLocalForm: false,
   },
   {
     id: 'team',
@@ -192,6 +212,7 @@ export const appModules: AppModule[] = [
     capabilities: ['Miembros de empresa', 'Invitaciones', 'Roles y permisos'],
     emptyTitle: 'No hay miembros adicionales',
     emptyDescription: 'La administración requiere integrar los espacios de trabajo y roles del origen.',
+    hasLocalForm: false,
   },
   {
     id: 'settings',
@@ -203,6 +224,7 @@ export const appModules: AppModule[] = [
     capabilities: ['Preferencias generales', 'Datos de empresa', 'Identidad visual'],
     emptyTitle: 'Configuración inicial',
     emptyDescription: 'Las preferencias se guardan internamente en este navegador y pueden exportarse sin servicios externos.',
+    hasLocalForm: false,
   },
 ]
 
@@ -234,7 +256,7 @@ export const moduleForms: Record<string, ModuleForm> = {
   budgets: {
     recordName: 'partida APU',
     titleField: 'concept',
-    fields: [text('project', 'Proyecto'), text('concept', 'Concepto'), text('unit', 'Unidad'), amount('quantity', 'Cantidad'), amount('materialCostPerUnit', 'Costo material/unid (GTQ)'), amount('laborCostPerUnit', 'Costo manoobra/unid (GTQ)'), amount('unitPrice', 'Precio unitario (GTQ)'), amount('wasteFactor', 'Factor desperdicio (%)'), status(['Borrador', 'Aprobado', 'Ejecutado'])],
+    fields: [text('project', 'Proyecto'), text('concept', 'Concepto'), text('unit', 'Unidad'), amount('quantity', 'Cantidad'), amount('materialCostPerUnit', 'Costo material/unid (GTQ)'), amount('laborCostPerUnit', 'Costo manoobra/unid (GTQ)'), amount('unitPrice', 'Precio unitario (GTQ)'), { key: 'wasteFactor', label: 'Factor desperdicio (%)', type: 'number', required: false, min: 0 }, status(['Borrador', 'Aprobado', 'Ejecutado'])],
   },
   quotes: {
     recordName: 'cotización',

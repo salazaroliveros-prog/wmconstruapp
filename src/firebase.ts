@@ -1,6 +1,6 @@
 import { initializeApp, type FirebaseApp } from 'firebase/app'
 import { getAuth, type Auth } from 'firebase/auth'
-import { getFirestore, type Firestore } from 'firebase/firestore'
+import { initializeFirestore, getFirestore, type Firestore, type FirestoreSettings } from 'firebase/firestore'
 
 /**
  * Variables de entorno requeridas para conectar con Firebase.
@@ -34,6 +34,13 @@ let app: FirebaseApp | null = null
 let auth: Auth | null = null
 let db: Firestore | null = null
 
+// Configuración de Firestore con reintentos exponenciales para errores transitorios
+const firestoreSettings: FirestoreSettings = {
+  cacheSizeBytes: 40 * 1024 * 1024, // 40 MB cache
+  // Configuración de reintentos automáticos (SDK v9+ usa gRPC con backoff exponencial nativo)
+  // Se pueden ajustar via variables de entorno si se necesita
+}
+
 /**
  * Inicializa la app de Firebase si aún no se ha inicializado.
  * Lanza un error descriptivo si faltan las variables de entorno.
@@ -57,7 +64,8 @@ export const initializeFirebase = (): { app: FirebaseApp; auth: Auth; db: Firest
       measurementId: envValue('VITE_FIREBASE_MEASUREMENT_ID') || undefined,
     })
     auth = getAuth(app)
-    db = getFirestore(app)
+    // Usar initializeFirestore para aplicar settings al crear la instancia
+    db = initializeFirestore(app, firestoreSettings)
   }
 
   return { app: app!, auth: auth!, db: db! }

@@ -631,6 +631,11 @@
     grid-row: auto;
   }
 
+  .dashboard-grid > *:nth-child(1) {
+    grid-column: span 12;
+    grid-row: auto;
+  }
+
   .metric-card,
   .metric-card-primary {
     grid-column: span 6;
