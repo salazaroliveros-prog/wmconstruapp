@@ -10,10 +10,12 @@ const requiredEnvKeys = [
   'VITE_FIREBASE_API_KEY',
   'VITE_FIREBASE_AUTH_DOMAIN',
   'VITE_FIREBASE_PROJECT_ID',
-  'VITE_FIREBASE_STORAGE_BUCKET',
   'VITE_FIREBASE_MESSAGING_SENDER_ID',
   'VITE_FIREBASE_APP_ID',
 ] as const
+
+// Opcional: Storage bucket (solo para planes Blaze con Firebase Storage habilitado)
+// const optionalEnvKeys = ['VITE_FIREBASE_STORAGE_BUCKET', 'VITE_FIREBASE_MEASUREMENT_ID'] as const
 
 const envValue = (key: string): string | undefined =>
   import.meta.env[key] || undefined
@@ -58,7 +60,8 @@ export const initializeFirebase = (): { app: FirebaseApp; auth: Auth; db: Firest
       apiKey: envValue('VITE_FIREBASE_API_KEY')!,
       authDomain: envValue('VITE_FIREBASE_AUTH_DOMAIN')!,
       projectId: envValue('VITE_FIREBASE_PROJECT_ID')!,
-      storageBucket: envValue('VITE_FIREBASE_STORAGE_BUCKET')!,
+      // storageBucket: opcional, solo para planes Blaze con Firebase Storage
+      // storageBucket: envValue('VITE_FIREBASE_STORAGE_BUCKET') || undefined,
       messagingSenderId: envValue('VITE_FIREBASE_MESSAGING_SENDER_ID')!,
       appId: envValue('VITE_FIREBASE_APP_ID')!,
       measurementId: envValue('VITE_FIREBASE_MEASUREMENT_ID') || undefined,
