@@ -1,8 +1,97 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import { VitePWA } from 'vite-plugin-pwa'
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [
+    react(),
+    VitePWA({
+      registerType: 'autoUpdate',
+      includeAssets: ['favicon-*.png', 'apple-touch-icon.png'],
+      manifest: {
+        id: '/wmconstruapp/',
+        name: 'wmconstruapp | Gestión de Proyectos',
+        short_name: 'wmconstruapp',
+        description: 'Aplicación de gestión de proyectos de construcción',
+        lang: 'es',
+        dir: 'ltr',
+        start_url: '/wmconstruapp/',
+        scope: '/wmconstruapp/',
+        display: 'standalone',
+        display_override: ['standalone', 'minimal-ui'],
+        background_color: '#0b1016',
+        theme_color: '#e3a81c',
+        orientation: 'portrait-primary',
+        categories: ['business', 'productivity'],
+        prefer_related_applications: false,
+        icons: [
+          {
+            src: '/wmconstruapp/icon-192.png',
+            sizes: '192x192',
+            type: 'image/png',
+            purpose: 'any',
+          },
+          {
+            src: '/wmconstruapp/icon-512.png',
+            sizes: '512x512',
+            type: 'image/png',
+            purpose: 'any',
+          },
+          {
+            src: '/wmconstruapp/icon-512.png',
+            sizes: '512x512',
+            type: 'image/png',
+            purpose: 'maskable',
+          },
+        ],
+      },
+      workbox: {
+        globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2,json,webmanifest}'],
+        runtimeCaching: [
+          {
+            urlPattern: /^https:\/\/firestore\.googleapis\.com\/.*/i,
+            handler: 'NetworkFirst',
+            options: {
+              cacheName: 'firestore-cache',
+              expiration: { maxEntries: 100, maxAgeSeconds: 60 * 60 * 24 }, // 24h
+              networkTimeoutSeconds: 10,
+            },
+          },
+          {
+            urlPattern: /^https:\/\/identitytoolkit\.googleapis\.com\/.*/i,
+            handler: 'NetworkFirst',
+            options: {
+              cacheName: 'auth-cache',
+              expiration: { maxEntries: 10, maxAgeSeconds: 60 * 60 * 24 }, // 24h
+              networkTimeoutSeconds: 10,
+            },
+          },
+          {
+            urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'google-fonts-cache',
+              expiration: { maxEntries: 20, maxAgeSeconds: 60 * 60 * 24 * 365 }, // 1 year
+            },
+          },
+          {
+            urlPattern: /^https:\/\/fonts\.gstatic\.com\/.*/i,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'gstatic-fonts-cache',
+              expiration: { maxEntries: 20, maxAgeSeconds: 60 * 60 * 24 * 365 }, // 1 year
+            },
+          },
+        ],
+        navigateFallback: '/wmconstruapp/index.html',
+        navigateFallbackDenylist: [/^\/api/, /^\/__/],
+      },
+      devOptions: {
+        enabled: true,
+        type: 'module',
+      },
+    }),
+  ],
   // GitHub Pages project site is served under /wmconstruapp/.
   // Override with VITE_BASE_PATH when deploying to a different path.
   base: process.env.VITE_BASE_PATH || '/wmconstruapp/',
