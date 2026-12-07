@@ -46,7 +46,7 @@ export const useAllModuleRecords = (uid: string): AllModuleRecords => {
           docRef,
           (snapshot) => {
             const data = snapshot.data()
-            const records = Array.isArray(data?.records) ? (data!.records as LocalModuleRecord[]) : []
+            const records = data && Array.isArray(data.records) ? (data.records as LocalModuleRecord[]) : []
             setAll((current) => ({ ...current, [moduleId]: records }))
           },
           () => {

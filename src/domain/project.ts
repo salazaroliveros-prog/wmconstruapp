@@ -91,7 +91,14 @@ const computeSpent = (projectName: string, budgets: ModuleRecord[], expenses: Mo
     .reduce((sum, record) => sum + fieldNumber(record, 'amount'), 0)
   const fromBudgets = budgets
     .filter((record) => normalize(fieldText(record, 'project')) === normalize(projectName))
-    .reduce((sum, record) => sum + fieldNumber(record, 'unitPrice'), 0)
+    .reduce((sum, record) => {
+      const quantity = fieldNumber(record, 'quantity') || 0
+      const unitPrice = fieldNumber(record, 'unitPrice') || 0
+      // Nuevo cálculo: quantity * unitPrice (ya corregido anteriormente)
+      // Añadimos factor de desperdicio si existe
+      const wasteFactor = fieldNumber(record, 'wasteFactor') / 100 || 0
+      return sum + quantity * unitPrice * (1 + wasteFactor)
+    }, 0)
   return fromExpenses + fromBudgets
 }
 

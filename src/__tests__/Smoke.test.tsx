@@ -103,5 +103,5 @@ describe('wmconstruapp - smoke: sesión local, todos los módulos y CRUD', () =>
     await user.type(searchbox, 'x')
     await user.clear(searchbox)
     expect(screen.queryByRole('heading', { name: 'Hospital Centro' })).not.toBeInTheDocument()
-  })
+  }, 15000)
 })

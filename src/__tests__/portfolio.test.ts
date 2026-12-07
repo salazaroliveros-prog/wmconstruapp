@@ -28,7 +28,7 @@ describe('domain/project - portafolio', () => {
         record('p2', { name: 'Escuela', code: 'ES-1', budget: '100000', progress: '100', department: 'Quetzaltenango' }),
       ],
       expenses: [record('e1', { project: 'Hospital', amount: '50000', date: '2026-02-01' })],
-      budgets: [record('b1', { project: 'Hospital', unitPrice: '20000' })],
+      budgets: [record('b1', { project: 'Hospital', unitPrice: '20000', quantity: '1' })],
     }
     const { projects, summary } = buildPortfolio(byModule)
 

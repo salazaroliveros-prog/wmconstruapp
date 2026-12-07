@@ -234,7 +234,7 @@ export const moduleForms: Record<string, ModuleForm> = {
   budgets: {
     recordName: 'partida APU',
     titleField: 'concept',
-    fields: [text('project', 'Proyecto'), text('concept', 'Concepto'), text('unit', 'Unidad'), amount('quantity', 'Cantidad'), amount('unitPrice', 'Precio unitario (GTQ)')],
+    fields: [text('project', 'Proyecto'), text('concept', 'Concepto'), text('unit', 'Unidad'), amount('quantity', 'Cantidad'), amount('materialCostPerUnit', 'Costo material/unid (GTQ)'), amount('laborCostPerUnit', 'Costo manoobra/unid (GTQ)'), amount('unitPrice', 'Precio unitario (GTQ)'), amount('wasteFactor', 'Factor desperdicio (%)'), status(['Borrador', 'Aprobado', 'Ejecutado'])],
   },
   quotes: {
     recordName: 'cotización',
@@ -249,7 +249,7 @@ export const moduleForms: Record<string, ModuleForm> = {
   machinery: {
     recordName: 'equipo',
     titleField: 'name',
-    fields: [text('name', 'Nombre del equipo'), text('identifier', 'Código o placa'), text('project', 'Proyecto asignado'), amount('hours', 'Horómetro'), status(['Disponible', 'En uso', 'Mantenimiento'])],
+    fields: [text('name', 'Nombre del equipo'), text('identifier', 'Código o placa'), text('project', 'Proyecto asignado'), amount('hours', 'Horómetro'), status(['Disponible', 'En uso', 'Mantenimiento']), amount('hourlyCost', 'Costo hora (GTQ)'), amount('fuelConsumption', 'Consumo combustible'), text('maintenanceSchedule', 'Próximo mantenimiento')],
   },
   staff: {
     recordName: 'persona',
@@ -259,7 +259,7 @@ export const moduleForms: Record<string, ModuleForm> = {
   payroll: {
     recordName: 'registro de planilla',
     titleField: 'employee',
-    fields: [text('employee', 'Persona o cuadrilla'), text('period', 'Periodo'), amount('gross', 'Monto bruto (GTQ)'), amount('deductions', 'Deducciones (GTQ)'), status(['Borrador', 'Revisada', 'Pagada'])],
+    fields: [text('employee', 'Persona o cuadrilla'), text('period', 'Periodo'), amount('gross', 'Monto bruto (GTQ)'), amount('deductions', 'Deducciones (GTQ)'), status(['Borrador', 'Revisada', 'Pagada']), text('daysWorked', 'Días trabajados'), text('daysAbsent', 'Días ausentes')],
   },
   expenses: {
     recordName: 'gasto',

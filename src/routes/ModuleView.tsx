@@ -1,4 +1,4 @@
-import { useMemo, useState, type FormEvent } from 'react'
+import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import type { AppModule, ModuleField } from './moduleCatalog'
 import { moduleForms } from './moduleCatalog'
 import { useLocalModuleRecords, type LocalModuleRecord } from './localModuleStore'
@@ -30,20 +30,21 @@ export default function ModuleView({ module, userId, userLabel }: ModuleViewProp
   const [saveError, setSaveError] = useState('')
   const [loadedModuleId, setLoadedModuleId] = useState(module.id)
 
-  // Al cambiar de módulo, adapta el borrador durante el render (antes de pintar):
+  // Al cambiar de módulo, adapta el borrador tras el render:
   // conserva los valores de los campos compartidos con el nuevo formulario y
   // agrega los campos nuevos como '' (evita `undefined` en campos numéricos).
-  if (loadedModuleId !== module.id) {
+  useEffect(() => {
     setLoadedModuleId(module.id)
     setEditingId(null)
     setSaveError('')
     setQuery('')
+    const currentForm = moduleForms[module.id]
     setDraft((current) =>
-      form
-        ? Object.fromEntries(form.fields.map((field) => [field.key, current[field.key] ?? '']))
+      currentForm
+        ? Object.fromEntries(currentForm.fields.map((field) => [field.key, current[field.key] ?? '']))
         : {},
     )
-  }
+  }, [module.id])
 
   const filteredRecords = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase()
