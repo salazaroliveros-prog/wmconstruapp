@@ -74,7 +74,10 @@ test('login valida credenciales localmente y abre la app sin Firebase', async ({
   await expect(page.getByRole('navigation', { name: 'Navegación principal' })).toBeVisible()
 })
 
-test.retry(2)('todos los módulos cargan tras iniciar sesión', async ({ page }) => {
+test.describe('Módulos cargan tras iniciar sesión', () => {
+  test.describe.configure({ retries: 2 })
+
+  test('todos los módulos cargan tras iniciar sesión', async ({ page }) => {
   await page.goto('/')
   // Registrar la cuenta local antes de entrar.
   await page.getByRole('button', { name: /crea una cuenta/i }).click()
@@ -102,4 +105,5 @@ test.retry(2)('todos los módulos cargan tras iniciar sesión', async ({ page })
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
     await expect(page.getByText(/Datos locales activos|Datos por integrar/)).toBeVisible()
   }
+})
 })
