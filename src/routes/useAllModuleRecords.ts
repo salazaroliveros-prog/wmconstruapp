@@ -4,11 +4,12 @@
  * - Sin Firebase: lee localStorage y escucha cambios (storage + evento interno).
  */
 import { useEffect, useState } from 'react'
-import { doc, onSnapshot } from 'firebase/firestore'
+import { doc, onSnapshot, getDoc } from 'firebase/firestore'
 import { getDbInstance } from '../firebase'
 import { moduleForms } from './moduleCatalog'
 import { moduleStorageKey, type LocalModuleRecord } from './localModuleStore'
 import { RECORDS_CHANGE_EVENT } from '../lib/events'
+import { withFirestoreRetry } from '../lib/retry'
 
 export type AllModuleRecords = Record<string, LocalModuleRecord[]>
 
@@ -39,18 +40,25 @@ export const useAllModuleRecords = (uid: string): AllModuleRecords => {
 
     const db = getDbInstance()
     if (db) {
-      const unsubscribers = moduleIds.map((moduleId) => {
-        const key = moduleStorageKey(uid, moduleId)
-        const docRef = doc(db, 'moduleStates', key)
-        return onSnapshot(
-          docRef,
-          (snapshot) => {
+      const unsubscribers: Array<() => void> = []
+      let mounted = true
+
+      const setupSubscriptions = async () => {
+        for (const moduleId of moduleIds) {
+          const key = moduleStorageKey(uid, moduleId)
+          const docRef = doc(db, 'moduleStates', key)
+
+          try {
+            // Usar getDoc con reintentos para la carga inicial
+            const snapshot = await withFirestoreRetry(() => getDoc(docRef) as Promise<import('firebase/firestore').DocumentSnapshot>)
+            if (!mounted) return
             const data = snapshot.data()
             const records = data && Array.isArray(data.records) ? (data.records as LocalModuleRecord[]) : []
             setAll((current) => ({ ...current, [moduleId]: records }))
-          },
-          () => {
-            // Sin permiso/red para este módulo: usa el respaldo local disponible.
+          } catch (error) {
+            if (!mounted) return
+            console.warn(`[useAllModuleRecords] Initial load failed for ${moduleId}:`, error)
+            // Fallback a localStorage
             try {
               const raw = localStorage.getItem(key)
               const parsed = raw ? JSON.parse(raw) : []
@@ -58,10 +66,40 @@ export const useAllModuleRecords = (uid: string): AllModuleRecords => {
             } catch {
               setAll((current) => ({ ...current, [moduleId]: [] }))
             }
-          },
-        )
-      })
-      return () => unsubscribers.forEach((unsubscribe) => unsubscribe())
+          }
+
+          // Suscripción en tiempo real
+          const unsubscribe = onSnapshot(
+            docRef,
+            (snapshot) => {
+              if (!mounted) return
+              const data = snapshot.data()
+              const records = data && Array.isArray(data.records) ? (data.records as LocalModuleRecord[]) : []
+              setAll((current) => ({ ...current, [moduleId]: records }))
+            },
+            (error) => {
+              if (!mounted) return
+              console.warn(`[useAllModuleRecords] Subscription error for ${moduleId}:`, error)
+              // Fallback a localStorage en error de suscripción
+              try {
+                const raw = localStorage.getItem(key)
+                const parsed = raw ? JSON.parse(raw) : []
+                setAll((current) => ({ ...current, [moduleId]: Array.isArray(parsed) ? parsed : [] }))
+              } catch {
+                setAll((current) => ({ ...current, [moduleId]: [] }))
+              }
+            },
+          )
+          unsubscribers.push(unsubscribe)
+        }
+      }
+
+      setupSubscriptions()
+
+      return () => {
+        mounted = false
+        unsubscribers.forEach((unsubscribe) => unsubscribe())
+      }
     }
 
     const refresh = () => setAll(readLocal(uid))

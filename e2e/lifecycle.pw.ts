@@ -110,9 +110,10 @@ async function editRecord(page: Page, titleText: string, changes: Record<string,
 }
 
 test.describe('Ciclo de vida de proyecto', () => {
+  test.describe.configure({ retries: 2 })
   test.setTimeout(120_000)
 
-  test.retry(2)('escenario 1: flujo completo hasta la finalización', async ({ page }) => {
+  test('escenario 1: flujo completo hasta la finalización', async ({ page }) => {
     await registerAndLogin(page, 'admin@constructora.com')
 
     // --- Configuración de la empresa ---

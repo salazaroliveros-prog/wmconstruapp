@@ -27,6 +27,24 @@ export interface FinancialAdvice {
 const sum = (records: ModuleRecord[], key: string): number =>
   records.reduce((total, record) => total + fieldNumber(record, key), 0)
 
+/** Calcula la tasa de quema mensual promedio basada en los últimos 6 meses de gastos. */
+const computeMonthlyBurnRate = (expenses: ModuleRecord[]): number => {
+  const now = Date.now()
+  const sixMonthsAgo = now - 180 * 24 * 60 * 60 * 1000
+  const recentExpenses = expenses.filter((record) => {
+    const raw = fieldText(record, 'date')
+    const time = new Date(raw).getTime()
+    return !Number.isNaN(time) && time >= sixMonthsAgo
+  })
+  if (recentExpenses.length === 0) return 0
+  const total = recentExpenses.reduce((sum, record) => sum + fieldNumber(record, 'amount'), 0)
+  // Estimar meses cubiertos por los datos (mínimo 1, máximo 6)
+  const dates = recentExpenses.map((r) => new Date(fieldText(r, 'date')).getTime()).filter((t) => !Number.isNaN(t))
+  if (dates.length === 0) return total
+  const monthSpan = Math.max(1, Math.min(6, (Math.max(...dates) - Math.min(...dates)) / (30 * 24 * 60 * 60 * 1000) + 1))
+  return total / monthSpan
+}
+
 /** Agrupa ingresos (FEL) y gastos por mes (YYYY-MM) para el gráfico de flujo. */
 export const buildCashFlow = (invoices: ModuleRecord[], expenses: ModuleRecord[]): CashFlowPoint[] => {
   const buckets = new Map<string, CashFlowPoint>()
@@ -51,7 +69,8 @@ export const financialAdvisor = (
   const expense = sum(expenses, 'amount')
   const net = income - expense
   const available = portfolio.summary.totalAvailable
-  const burnRate = expense
+  const monthlyBurnRate = computeMonthlyBurnRate(expenses)
+  const burnRate = monthlyBurnRate > 0 ? monthlyBurnRate : (expense > 0 ? expense / 6 : 0)
   const runwayMonths = burnRate > 0 ? Math.round((available / burnRate) * 10) / 10 : 0
   const suggestions: Insight[] = []
 

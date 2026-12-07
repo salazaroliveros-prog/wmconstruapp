@@ -10,6 +10,16 @@ import AppNavigator from '../components/AppNavigator'
  * inicia sesión en modo local, valida que todos los módulos abren y
  * hace CRUD completo en el módulo de Proyectos.
  */
+vi.mock('../firebase', async () => {
+  const actual = await vi.importActual<typeof import('../firebase')>('../firebase')
+  return {
+    ...actual,
+    isFirebaseConfigured: () => false,
+    getAuthInstance: () => null,
+    getDbInstance: () => null,
+  }
+})
+
 describe('wmconstruapp - smoke: sesión local, todos los módulos y CRUD', () => {
   const modulosCRUD = [
     'Proyectos',

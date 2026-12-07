@@ -61,7 +61,7 @@ export default function ModuleView({ module, userId, userLabel }: ModuleViewProp
     setDraft(form ? createRecordFields(form.fields) : {})
   }
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (!form) return
 
@@ -95,8 +95,9 @@ export default function ModuleView({ module, userId, userLabel }: ModuleViewProp
       ? records.map((record) => record.id === editingId ? nextRecord : record)
       : [nextRecord, ...records]
 
-    if (!save(nextRecords)) {
-      setSaveError('No se pudo guardar en este navegador. Revisa el almacenamiento disponible.')
+    const saved = await save(nextRecords)
+    if (!saved) {
+      setSaveError('No se pudo guardar. Revisa el almacenamiento disponible.')
       return
     }
 
@@ -115,9 +116,10 @@ export default function ModuleView({ module, userId, userLabel }: ModuleViewProp
     setSaveError('')
   }
 
-  const deleteRecord = (recordId: string) => {
-    if (!save(records.filter((record) => record.id !== recordId))) {
-      setSaveError('No se pudo eliminar el registro en este navegador.')
+  const deleteRecord = async (recordId: string) => {
+    const saved = await save(records.filter((record) => record.id !== recordId))
+    if (!saved) {
+      setSaveError('No se pudo eliminar el registro. Revisa el almacenamiento disponible.')
       return
     }
     if (editingId === recordId) resetForm()
@@ -157,7 +159,7 @@ export default function ModuleView({ module, userId, userLabel }: ModuleViewProp
           <h1 id="route-heading" tabIndex={-1}>{module.title}</h1>
           <p>{module.description}</p>
         </div>
-        <span className="module-state"><span aria-hidden="true" />{form ? (remoteReady ? 'Datos remotos activos' : 'Datos locales activos') : 'Datos por integrar'}</span>
+        <span className="module-state"><span aria-hidden="true" />{module.hasLocalForm ? (remoteReady ? 'Datos remotos activos' : 'Datos locales activos') : 'Datos por integrar'}</span>
       </header>
 
       {module.id === 'reports' && (
@@ -204,13 +206,13 @@ export default function ModuleView({ module, userId, userLabel }: ModuleViewProp
             <li key={capability}>
               <span className="capability-index">{String(index + 1).padStart(2, '0')}</span>
               <span>{capability}</span>
-              <span className="capability-state">{form ? 'Disponible localmente' : 'Pendiente de integración'}</span>
+              <span className="capability-state">{module.hasLocalForm ? 'Disponible localmente' : 'Pendiente de integración'}</span>
             </li>
           ))}
         </ul>
       </section>
 
-      {form ? (
+      {module.hasLocalForm ? (
         <section className="module-crud" aria-labelledby="module-data-title">
           <div className="module-crud-heading">
             <div>

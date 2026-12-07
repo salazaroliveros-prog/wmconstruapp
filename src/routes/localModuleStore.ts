@@ -9,6 +9,7 @@ import {
 import { getDbInstance } from '../firebase'
 import type { ModuleRecord } from '../domain/records'
 import { RECORDS_CHANGE_EVENT } from '../lib/events'
+import { withFirestoreRetry } from '../lib/retry'
 
 export type LocalModuleRecord = ModuleRecord
 
@@ -58,6 +59,17 @@ const parseLocal = (raw: string | null): LocalModuleRecord[] => {
   }
 }
 
+const writeToLocalStorage = (key: string, nextRecords: LocalModuleRecord[], setRecords: React.Dispatch<React.SetStateAction<LocalModuleRecord[]>>): boolean => {
+  try {
+    localStorage.setItem(key, JSON.stringify(nextRecords))
+    setRecords(nextRecords)
+    window.dispatchEvent(new Event(RECORDS_CHANGE_EVENT))
+    return true
+  } catch {
+    return false
+  }
+}
+
 /**
  * Hook que lee y guarda los registros de un módulo (Firestore o localStorage).
  * Mantiene la firma compatible con ModuleView.
@@ -80,8 +92,9 @@ export const useLocalModuleRecords = (uid: string, moduleId: string) => {
         (snapshot) => {
           setRecords(parseSnapshot(snapshot))
         },
-        () => {
+        (error) => {
           // Firestore rechazó la suscripción (reglas/red): usa el respaldo local.
+          console.warn('[useLocalModuleRecords] Firestore subscription error, falling back to localStorage:', error)
           setRecords(parseLocal(localStorage.getItem(key)))
         },
       )
@@ -99,39 +112,27 @@ export const useLocalModuleRecords = (uid: string, moduleId: string) => {
     return () => window.removeEventListener('storage', handleStorage)
   }, [uid, moduleId, key])
 
-  const save = useCallback((nextRecords: LocalModuleRecord[]): boolean => {
-    try {
-      const db = getDbInstance()
-      if (db) {
-        const docRef = doc(db, collectionName, key)
-        // setDoc es async; se ejecuta en segundo plano para mantener la firma síncrona.
-        // Si Firestore falla (permiso/red), se respalda en localStorage para no perder datos.
-        void setDoc(
-          docRef,
-          { records: nextRecords, updatedAt: new Date().toISOString() },
-          { merge: true },
-        ).catch(() => {
-          try {
-            localStorage.setItem(key, JSON.stringify(nextRecords))
-            setRecords(nextRecords)
-            window.dispatchEvent(new Event(RECORDS_CHANGE_EVENT))
-          } catch {
-            // Almacenamiento local no disponible; no hay respaldo posible.
-          }
-        })
-        return true
-      }
-      localStorage.setItem(key, JSON.stringify(nextRecords))
-      setRecords(nextRecords)
+  const save = useCallback(async (nextRecords: LocalModuleRecord[]): Promise<boolean> => {
+    const db = getDbInstance()
+    if (db) {
       try {
+        const docRef = doc(db, collectionName, key)
+        await withFirestoreRetry(() =>
+          setDoc(
+            docRef,
+            { records: nextRecords, updatedAt: new Date().toISOString() },
+            { merge: true },
+          )
+        )
+        setRecords(nextRecords)
         window.dispatchEvent(new Event(RECORDS_CHANGE_EVENT))
-      } catch {
-        // El entorno no permite eventos; el estado local ya se actualizó.
+        return true
+      } catch (error) {
+        console.warn('[useLocalModuleRecords] Firestore write failed after retries, falling back to localStorage:', error)
+        return writeToLocalStorage(key, nextRecords, setRecords)
       }
-      return true
-    } catch {
-      return false
     }
+    return writeToLocalStorage(key, nextRecords, setRecords)
   }, [key])
 
   const getSnapshot = useCallback(async (): Promise<LocalModuleRecord[]> => {
