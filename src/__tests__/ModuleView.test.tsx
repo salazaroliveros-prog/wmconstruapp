@@ -37,12 +37,12 @@ describe('ModuleView local CRUD', () => {
     await user.click(screen.getByRole('button', { name: 'Crear proyecto' }))
     expect(screen.getByRole('alert')).toHaveTextContent('Completa los campos requeridos')
 
-    await user.type(screen.getByLabelText('Nombre del proyecto'), 'Hospital Central')
-    await user.type(screen.getByLabelText('Código'), 'HC-001')
-    await user.type(screen.getByLabelText('Cliente'), 'Municipalidad')
-    await user.type(screen.getByLabelText('Ubicación'), 'Zona 1')
-    await user.type(screen.getByLabelText('Presupuesto (GTQ)'), '250000')
-    await user.type(screen.getByLabelText('Avance (%)'), '101')
+    await user.type(screen.getByLabelText(/Nombre del proyecto/i), 'Hospital Central')
+    await user.type(screen.getByLabelText(/Código/i), 'HC-001')
+    await user.type(screen.getByLabelText(/Cliente/i), 'Municipalidad')
+    await user.type(screen.getByLabelText(/Ubicación/i), 'Zona 1')
+    await user.type(screen.getByLabelText(/Presupuesto/i), '250000')
+    await user.type(screen.getByLabelText(/Avance/i), '101')
     await user.click(screen.getByRole('button', { name: 'Crear proyecto' }))
 
     expect(screen.getByRole('alert')).toHaveTextContent('avance máximo es 100%')
@@ -52,21 +52,21 @@ describe('ModuleView local CRUD', () => {
     const user = userEvent.setup()
     render(<ModuleView module={projectModule} userId="test-user" userLabel="persona@example.com" />)
 
-    await user.type(screen.getByLabelText('Nombre del proyecto'), 'Hospital Central')
-    await user.type(screen.getByLabelText('Código'), 'HC-001')
-    await user.type(screen.getByLabelText('Cliente'), 'Municipalidad')
-    await user.type(screen.getByLabelText('Ubicación'), 'Zona 1')
-    await user.type(screen.getByLabelText('Presupuesto (GTQ)'), '250000')
-    await user.type(screen.getByLabelText('Avance (%)'), '35')
+    await user.type(screen.getByLabelText(/Nombre del proyecto/i), 'Hospital Central')
+    await user.type(screen.getByLabelText(/Código/i), 'HC-001')
+    await user.type(screen.getByLabelText(/Cliente/i), 'Municipalidad')
+    await user.type(screen.getByLabelText(/Ubicación/i), 'Zona 1')
+    await user.type(screen.getByLabelText(/Presupuesto/i), '250000')
+    await user.type(screen.getByLabelText(/Avance/i), '35')
     await user.click(screen.getByRole('button', { name: 'Crear proyecto' }))
 
     expect(await screen.findByRole('heading', { name: 'Hospital Central' })).toBeInTheDocument()
 
-    await user.type(screen.getByRole('searchbox', { name: 'Buscar registros' }), 'Hospital')
+    await user.type(screen.getByRole('searchbox', { name: 'Buscar proyectos' }), 'Hospital')
     expect(screen.getByRole('heading', { name: 'Hospital Central' })).toBeInTheDocument()
 
     await user.click(screen.getByRole('button', { name: 'Editar' }))
-    const nameInput = screen.getByLabelText('Nombre del proyecto')
+    const nameInput = screen.getByLabelText(/Nombre del proyecto/i)
     await user.clear(nameInput)
     await user.type(nameInput, 'Hospital Centro')
     await user.click(screen.getByRole('button', { name: 'Guardar cambios' }))
@@ -77,7 +77,7 @@ describe('ModuleView local CRUD', () => {
     await user.click(screen.getByRole('button', { name: 'Eliminar' }))
 
     // Forzar re-render para que se refleje la eliminación (en Firebase real, onSnapshot lo haría automáticamente)
-    const searchbox = screen.getByRole('searchbox', { name: 'Buscar registros' })
+    const searchbox = screen.getByRole('searchbox', { name: 'Buscar proyectos' })
     await user.type(searchbox, 'x')
     await user.clear(searchbox)
 

@@ -3,6 +3,7 @@ import React from 'react'
 interface LogoProps {
   className?: string
   alt?: string
+  style?: React.CSSProperties
 }
 
 /**
@@ -11,6 +12,6 @@ interface LogoProps {
  */
 export const LOGO_URL = `${import.meta.env.BASE_URL}logo.jpg`
 
-export default function Logo({ className, alt = 'wmconstruapp' }: LogoProps) {
-  return <img className={className} src={LOGO_URL} alt={alt} draggable={false} />
+export default function Logo({ className, alt = 'wmconstruapp', style }: LogoProps) {
+  return <img className={className} src={LOGO_URL} alt={alt} draggable={false} style={style} />
 }

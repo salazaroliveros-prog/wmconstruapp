@@ -61,20 +61,24 @@ describe('wmconstruapp - smoke: sesión local, todos los módulos y CRUD', () =>
     await user.type(screen.getByLabelText(/contraseña/i), 'clave-valida-123')
     await user.click(screen.getByRole('button', { name: 'Crear cuenta' }))
 
-    // Dashboard abierto
-    expect(await screen.findByRole('heading', { level: 1 })).toHaveTextContent('wmconstruapp')
+    // Dashboard abierto - check sidebar brand for app title
+    const sidebar = screen.getByLabelText('Barra lateral')
+    expect(within(sidebar).getByText('wmconstruapp')).toBeInTheDocument()
     expect(screen.getByText(/Usuario: persona@example.com/)).toBeInTheDocument()
 
     // --- Todos los módulos del menú abren su vista ---
-    const nav = screen.getByRole('navigation', { name: 'Navegación principal' })
+    const nav = within(sidebar).getByRole('navigation', { name: 'Navegación principal' })
     const linkElements = within(nav).getAllByRole('link')
     const labels = linkElements.map((el) => el.textContent ?? '')
     expect(labels.sort()).toEqual(['Inicio', ...modulosCRUD].sort())
 
     for (const label of labels) {
-      await user.click(screen.getByRole('link', { name: label }))
-      expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument()
-      if (label !== 'Inicio') {
+      await user.click(within(nav).getByRole('link', { name: label }))
+      // Dashboard has h2 "Bienvenido a wmconstruapp", other modules have h1 with module title
+      if (label === 'Inicio') {
+        expect(screen.getByRole('heading', { name: 'Bienvenido a wmconstruapp' })).toBeInTheDocument()
+      } else {
+        expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument()
         expect(
           screen.getByText(/Datos locales activos|Datos por integrar/)
         ).toBeInTheDocument()
@@ -84,23 +88,23 @@ describe('wmconstruapp - smoke: sesión local, todos los módulos y CRUD', () =>
     // --- CRUD completo en el módulo Proyectos ---
     await user.click(screen.getByRole('link', { name: 'Proyectos' }))
 
-    await user.type(screen.getByLabelText('Nombre del proyecto'), 'Hospital Central')
-    await user.type(screen.getByLabelText('Código'), 'HC-001')
-    await user.type(screen.getByLabelText('Cliente'), 'Municipalidad')
-    await user.type(screen.getByLabelText('Ubicación'), 'Zona 1')
-    await user.type(screen.getByLabelText('Presupuesto (GTQ)'), '250000')
-    await user.type(screen.getByLabelText('Avance (%)'), '35')
+    await user.type(screen.getByLabelText(/Nombre del proyecto/i), 'Hospital Central')
+    await user.type(screen.getByLabelText(/Código/i), 'HC-001')
+    await user.type(screen.getByLabelText(/Cliente/i), 'Municipalidad')
+    await user.type(screen.getByLabelText(/Ubicación/i), 'Zona 1')
+    await user.type(screen.getByLabelText(/Presupuesto/i), '250000')
+    await user.type(screen.getByLabelText(/Avance/i), '35')
     await user.click(screen.getByRole('button', { name: 'Crear proyecto' }))
 
     expect(await screen.findByRole('heading', { name: 'Hospital Central' })).toBeInTheDocument()
 
     // Búsqueda
-    await user.type(screen.getByRole('searchbox', { name: 'Buscar registros' }), 'Hospital')
+    await user.type(screen.getByRole('searchbox', { name: 'Buscar proyectos' }), 'Hospital')
     expect(screen.getByRole('heading', { name: 'Hospital Central' })).toBeInTheDocument()
 
     // Edición
     await user.click(screen.getByRole('button', { name: 'Editar' }))
-    const nombreInput = screen.getByLabelText('Nombre del proyecto')
+    const nombreInput = screen.getByLabelText(/Nombre del proyecto/i)
     await user.clear(nombreInput)
     await user.type(nombreInput, 'Hospital Centro')
     await user.click(screen.getByRole('button', { name: 'Guardar cambios' }))
@@ -109,7 +113,7 @@ describe('wmconstruapp - smoke: sesión local, todos los módulos y CRUD', () =>
     // Eliminación
     vi.spyOn(window, 'confirm').mockReturnValue(true)
     await user.click(screen.getByRole('button', { name: 'Eliminar' }))
-    const searchbox = screen.getByRole('searchbox', { name: 'Buscar registros' })
+    const searchbox = screen.getByRole('searchbox', { name: 'Buscar proyectos' })
     await user.type(searchbox, 'x')
     await user.clear(searchbox)
     expect(screen.queryByRole('heading', { name: 'Hospital Centro' })).not.toBeInTheDocument()

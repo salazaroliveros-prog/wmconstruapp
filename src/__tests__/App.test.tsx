@@ -1,9 +1,8 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { cleanup, render } from '@testing-library/react'
-import { screen } from '@testing-library/dom'
+import { screen, within } from '@testing-library/dom'
 import userEvent from '@testing-library/user-event'
 import App from '../App'
-import { moduleForms } from '../routes/moduleCatalog'
 import { appModules } from '../routes/moduleCatalog'
 
 vi.mock('../routes/localModuleStore', () => ({
@@ -28,30 +27,31 @@ vi.mock('../firebase', async () => {
 
 describe('wmconstruapp Application - UI Tests', () => {
   beforeEach(() => {
-    // Ensure clean DOM state before each test
     document.body.innerHTML = ''
-    // Add viewport meta tag for tests
     const metaViewport = document.createElement('meta')
     metaViewport.name = 'viewport'
     metaViewport.content = 'width=device-width, initial-scale=1.0'
     document.head.appendChild(metaViewport)
-    // Add theme color meta tag for tests
     const metaThemeColor = document.createElement('meta')
     metaThemeColor.name = 'theme-color'
-    metaThemeColor.content = '#1976d2'
+    metaThemeColor.content = '#1e2a38'
     document.head.appendChild(metaThemeColor)
   })
 
-  it('should render the header with correct title', () => {
+  it('should render the header with correct title in sidebar brand', () => {
     render(<App user={null} />)
-    const header = screen.getByRole('heading', { level: 1 })
-    expect(header).toHaveTextContent('wmconstruapp')
+    const sidebar = screen.getByRole('navigation', { name: 'Navegación principal' })
+    expect(sidebar).toBeInTheDocument()
+    const brandTitle = within(sidebar).getByText('wmconstruapp')
+    expect(brandTitle).toBeInTheDocument()
   })
 
-  it('should render the description paragraph', () => {
+  it('should render the sidebar navigation with modules', () => {
     render(<App user={null} />)
-    const paragraph = screen.getByText('Construction & Project Management')
-    expect(paragraph).toBeInTheDocument()
+    const nav = screen.getByRole('navigation', { name: 'Navegación principal' })
+    expect(nav).toBeInTheDocument()
+    // Check first module (Dashboard) is active
+    expect(screen.getByRole('link', { name: 'Tablero de control' })).toBeInTheDocument()
   })
 
   it('should render a module-specific page with an honest empty state', () => {
@@ -71,7 +71,7 @@ describe('wmconstruapp Application - UI Tests', () => {
     }
   })
 
-  it('should have welcome section', () => {
+  it('should have welcome section in dashboard hero', () => {
     render(<App user={null} />)
     const welcomeSection = screen.getByText('Bienvenido a wmconstruapp')
     expect(welcomeSection).toBeInTheDocument()
@@ -79,24 +79,25 @@ describe('wmconstruapp Application - UI Tests', () => {
 
   it('should not present unconnected sample project or financial metrics as real data', () => {
     render(<App user={null} />)
-    expect(screen.getByText('Sin proyectos conectados')).toBeInTheDocument()
-    expect(screen.getByText('Sin presupuesto conectado')).toBeInTheDocument()
+    // New dashboard shows metrics with — for no data
+    expect(screen.getByText(/Operación activa|Datos por integrar/)).toBeInTheDocument()
+    // No hardcoded sample data should appear
     expect(screen.queryByText('Edificio Norte')).not.toBeInTheDocument()
     expect(screen.queryByText('Centro Comercial')).not.toBeInTheDocument()
     expect(screen.queryByText('284K')).not.toBeInTheDocument()
     expect(screen.queryByText('74%')).not.toBeInTheDocument()
   })
 
-  it('should have primary button', () => {
+  it('should have primary button in hero', () => {
     render(<App user={null} />)
-    const primaryBtn = screen.getByText('Explorar Características')
+    const primaryBtn = screen.getByRole('link', { name: 'Explorar Características' })
     expect(primaryBtn).toBeInTheDocument()
     expect(primaryBtn).toHaveAttribute('href', '#features')
   })
 
-  it('should have secondary button', () => {
+  it('should have secondary button in hero', () => {
     render(<App user={null} />)
-    const secondaryBtn = screen.getByText('Contacto')
+    const secondaryBtn = screen.getByRole('link', { name: 'Contacto' })
     expect(secondaryBtn).toBeInTheDocument()
     expect(secondaryBtn).toHaveAttribute('href', '#contact')
   })
@@ -104,13 +105,18 @@ describe('wmconstruapp Application - UI Tests', () => {
   it('should expose real feature and contact anchors', () => {
     const { container } = render(<App user={null} />)
     expect(container.querySelector('#features')).toBeInTheDocument()
-    expect(container.querySelector('#contact')).not.toBe(screen.getByText('Contacto'))
+    expect(container.querySelector('#contact')).toBeInTheDocument()
   })
 
   it('should be accessible with focus styles', async () => {
     render(<App user={null} />)
-    const primaryBtn = screen.getByText('Explorar Características')
-    await userEvent.setup().tab()
-    expect(primaryBtn).toHaveFocus()
+    const user = userEvent.setup()
+    // First tab focuses the sidebar navigation (first link)
+    await user.tab()
+    const firstNavLink = screen.getByRole('link', { name: 'Tablero de control' })
+    expect(firstNavLink).toHaveFocus()
+    // Tab again to next nav link
+    await user.tab()
+    expect(screen.getByRole('link', { name: 'Proyectos y firmas' })).toHaveFocus()
   })
 })
