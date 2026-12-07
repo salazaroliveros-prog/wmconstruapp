@@ -97,6 +97,8 @@ test('todos los módulos cargan tras iniciar sesión', async ({ page }) => {
     const label = await link.textContent()
     if (!label || label === 'Cerrar Sesión') continue
     await link.click()
+    await page.waitForLoadState("networkidle")
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible()
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
     await expect(page.getByText(/Datos locales activos|Datos por integrar/)).toBeVisible()
   }

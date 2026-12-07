@@ -68,6 +68,14 @@ jobs:
           EOF
       - name: Build for deployment (with Firebase)
         run: npm run build
+      # Despliegue de reglas de Firestore al proyecto remoto
+      # Requiere secret FIREBASE_TOKEN en Settings → Secrets → Actions
+      # Genera el token en: Firebase Console > Project Settings > General > Actions
+      - name: Deploy Firestore rules
+        if: env.FIREBASE_TOKEN != ''
+        run: firebase deploy --only firestore:rules
+        env:
+          FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:

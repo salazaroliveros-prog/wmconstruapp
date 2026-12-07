@@ -27,6 +27,7 @@ async function registerAndLogin(page: Page, email: string) {
   await page.getByLabel(/Correo electrónico/i).fill(email)
   await page.getByLabel(/Contraseña/i).fill(PASSWORD)
   await page.getByRole('button', { name: 'Crear cuenta' }).click()
+  await page.waitForLoadState("networkidle")
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(/wmconstruapp/)
 }
 
@@ -64,16 +65,20 @@ async function goModule(page: Page, label: string) {
     .click()
   // Inicio renderiza el Dashboard (h1 "wmconstruapp" y .dashboard-grid).
   if (label === 'Inicio') {
-    await expect(page.locator('.dashboard-grid')).toBeVisible()
+    await page.waitForLoadState("networkidle")
+  await expect(page.locator('.dashboard-grid')).toBeVisible()
     return
   }
   const title = MODULE_TITLES[label]
   if (title) {
-    await expect(page.getByRole('heading', { level: 1, name: title })).toBeVisible()
+    await page.waitForLoadState("networkidle")
+  await expect(page.getByRole('heading', { level: 1, name: title })).toBeVisible()
   } else {
-    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+    await page.waitForLoadState("networkidle")
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
   }
   // El formulario del módulo destino debe estar presente antes de interactuar.
+  await page.waitForLoadState("networkidle")
   await expect(page.locator('.module-page-header h1')).toBeVisible()
 }
 
@@ -87,6 +92,7 @@ async function createRecord(
     await setField(page, label, value)
   }
   await page.getByRole('button', { name: `Crear ${recordName}`, exact: true }).click()
+  await page.waitForLoadState("networkidle")
   await expect(
     page.locator('.module-record', { hasText: titleText }).first(),
   ).toBeVisible()
@@ -99,6 +105,7 @@ async function editRecord(page: Page, titleText: string, changes: Record<string,
     await setField(page, label, value)
   }
   await page.getByRole('button', { name: 'Guardar cambios', exact: true }).click()
+  await page.waitForLoadState("networkidle")
   await expect(card).toBeVisible()
 }
 
@@ -138,7 +145,8 @@ test.describe('Ciclo de vida de proyecto', () => {
       'Hospital Central',
     )
     // Notificación de creación
-    await expect(page.locator('.toast', { hasText: 'proyecto creado' })).toBeVisible()
+    await page.waitForLoadState("networkidle")
+  await expect(page.locator('.toast', { hasText: 'proyecto creado' })).toBeVisible()
 
     // --- 2. Presupuestarlo (APU) ---
     await goModule(page, 'Presupuestos APU')
@@ -241,17 +249,22 @@ test.describe('Ciclo de vida de proyecto', () => {
 
     // --- Verificación consolidada en el dashboard ---
     await goModule(page, 'Inicio')
-    await expect(page.locator('.metric-card-primary .metric-value')).toHaveText('1')
+    await page.waitForLoadState("networkidle")
+  await expect(page.locator('.metric-card-primary .metric-value')).toHaveText('1')
     // Avance general 100%
-    await expect(page.locator('.chart-summary strong')).toHaveText('100%')
+    await page.waitForLoadState("networkidle")
+  await expect(page.locator('.chart-summary strong')).toHaveText('100%')
     // Embudo: 1 aprobada
     const pipeline = page.locator('.pipeline-card')
-    await expect(pipeline.locator('.pipeline-stats > div', { hasText: 'Aprobadas' }).locator('strong')).toHaveText('1')
+    await page.waitForLoadState("networkidle")
+  await expect(pipeline.locator('.pipeline-stats > div', { hasText: 'Aprobadas' }).locator('strong')).toHaveText('1')
     // Personal en operación
-    await expect(page.getByText(/1 personas en operación/)).toBeVisible()
+    await page.waitForLoadState("networkidle")
+  await expect(page.getByText(/1 personas en operación/)).toBeVisible()
     // Sin atrasos (tareas completadas)
     const alerts = page.locator('.alerts-card')
-    await expect(alerts.locator('li', { hasText: 'Tareas atrasadas' })).toHaveClass(/alert-ok/)
+    await page.waitForLoadState("networkidle")
+  await expect(alerts.locator('li', { hasText: 'Tareas atrasadas' })).toHaveClass(/alert-ok/)
   })
 
   test('escenario 2: atrasos y stock bajo disparan alertas', async ({ page }) => {
@@ -285,10 +298,14 @@ test.describe('Ciclo de vida de proyecto', () => {
 
     await goModule(page, 'Inicio')
     const alerts = page.locator('.alerts-card')
-    await expect(alerts.locator('li', { hasText: 'Tareas atrasadas' })).toHaveClass(/alert-warning/)
-    await expect(alerts.locator('li', { hasText: 'Tareas atrasadas' }).locator('strong')).toHaveText('1')
-    await expect(alerts.locator('li', { hasText: 'Artículos bajo mínimo' })).toHaveClass(/alert-warning/)
-    await expect(alerts.locator('li', { hasText: 'Artículos bajo mínimo' }).locator('strong')).toHaveText('1')
+    await page.waitForLoadState("networkidle")
+  await expect(alerts.locator('li', { hasText: 'Tareas atrasadas' })).toHaveClass(/alert-warning/)
+    await page.waitForLoadState("networkidle")
+  await expect(alerts.locator('li', { hasText: 'Tareas atrasadas' }).locator('strong')).toHaveText('1')
+    await page.waitForLoadState("networkidle")
+  await expect(alerts.locator('li', { hasText: 'Artículos bajo mínimo' })).toHaveClass(/alert-warning/)
+    await page.waitForLoadState("networkidle")
+  await expect(alerts.locator('li', { hasText: 'Artículos bajo mínimo' }).locator('strong')).toHaveText('1')
   })
 
   test('escenario 3: cotización rechazada y gasto que excede el presupuesto', async ({ page }) => {
@@ -321,13 +338,17 @@ test.describe('Ciclo de vida de proyecto', () => {
 
     await goModule(page, 'Inicio')
     // Ejecución capada al 100%
-    await expect(page.locator('.donut strong')).toHaveText('100%')
+    await page.waitForLoadState("networkidle")
+  await expect(page.locator('.donut strong')).toHaveText('100%')
     // Disponible = 0
     const budgetCard = page.locator('.budget-card')
-    await expect(budgetCard.locator('.budget-legend > div', { hasText: 'Disponible' }).locator('strong')).toHaveText(/Q\s*0/)
+    await page.waitForLoadState("networkidle")
+  await expect(budgetCard.locator('.budget-legend > div', { hasText: 'Disponible' }).locator('strong')).toHaveText(/Q\s*0/)
     // Embudo: 0 aprobadas, 0 en trámite (rechazada no cuenta)
     const pipeline = page.locator('.pipeline-card')
-    await expect(pipeline.locator('.pipeline-stats > div', { hasText: 'Aprobadas' }).locator('strong')).toHaveText('0')
-    await expect(pipeline.locator('.pipeline-stats > div', { hasText: 'En trámite' }).locator('strong')).toHaveText('0')
+    await page.waitForLoadState("networkidle")
+  await expect(pipeline.locator('.pipeline-stats > div', { hasText: 'Aprobadas' }).locator('strong')).toHaveText('0')
+    await page.waitForLoadState("networkidle")
+  await expect(pipeline.locator('.pipeline-stats > div', { hasText: 'En trámite' }).locator('strong')).toHaveText('0')
   })
 })
