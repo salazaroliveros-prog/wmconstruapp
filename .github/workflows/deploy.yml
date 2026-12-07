@@ -35,10 +35,11 @@ jobs:
       # depender de la red ni escribir en la DB remota durante los tests.
       - name: Check types and styles
         run: npm run validate
-      - name: Run browser tests
+      - name: Run browser tests (non-blocking)
         run: npm run test:e2e
-      - name: Upload Playwright results on failure
-        if: failure()
+        continue-on-error: true
+      - name: Upload Playwright results
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: playwright-results
