@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { useAllModuleRecords } from './useAllModuleRecords'
 import { exportCategories } from '../domain/exportCatalog'
 import { downloadCsv, downloadJson, printDocument } from '../lib/export'
-import { createBackup, downloadBackup, pickBackupFile, restoreFromFile } from '../lib/backup'
+import { createBackup, downloadBackup, pickBackupFile, parseBackupFile, restoreFromFile } from '../lib/backup'
 import { formatNumber } from '../lib/format'
 import { pushNotification } from '../lib/notifications'
 
@@ -75,7 +75,8 @@ export default function ExportCenter({ userId }: ExportCenterProps) {
   const handleRestore = async () => {
     setRestoring(true)
     try {
-      const backup = await pickBackupFile()
+      const backupFile = await pickBackupFile()
+      const backup = await parseBackupFile(backupFile)
       await restoreFromFile(userId, backup, { mode: 'local' })
       // Trigger reload
       window.dispatchEvent(new Event('wmconstruapp:records-change'))

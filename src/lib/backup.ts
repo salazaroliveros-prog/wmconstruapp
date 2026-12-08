@@ -26,7 +26,7 @@ interface BackupFile {
 }
 
 /** Lee todos los registros de un usuario desde localStorage. */
-export const readAllLocal = (userId: string): BackupFile['modules'] => {
+export const readAllLocal = (userId: string): BackupFile => {
   const modules: Record<string, LocalModuleRecord[]> = {}
   let totalRecords = 0
   let modulesCount = 0

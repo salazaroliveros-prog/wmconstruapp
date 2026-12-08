@@ -209,144 +209,150 @@ export default function ModuleView({ module, userId, userLabel }: ModuleViewProp
 
   const moduleIcon = MODULE_ICONS[module.id] || '📋'
 
-  const renderRecordCards = () => (
-    <div className="module-record-grid">
-      {filteredRecords.map((record) => {
-        const sparkline = recordSparklines[record.id]
-        const isHovered = hoveredRecord === record.id
+  const renderRecordCards = () => {
+    if (!form) return null
+    return (
+      <div className="module-record-grid">
+        {filteredRecords.map((record) => {
+          const sparkline = recordSparklines[record.id]
+          const isHovered = hoveredRecord === record.id
 
-        return (
-          <article
-            key={record.id}
-            className="module-record glass-hover"
-            onMouseEnter={() => setHoveredRecord(record.id)}
-            onMouseLeave={() => setHoveredRecord(null)}
-          >
-            <div className="module-record-heading">
-              <div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-1)', marginBottom: '2px' }}>
-                  <span aria-hidden="true" style={{ fontSize: 'var(--text-sm)' }}>{moduleIcon}</span>
-                  <p style={{ margin: 0, fontSize: 'var(--text-xs)', color: 'var(--color-text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em', fontWeight: 600 }}>{form.recordName}</p>
-                </div>
-                <h4 style={{ margin: 0, fontSize: 'var(--text-base)', fontWeight: 700, lineHeight: 'var(--leading-tight)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                  {titleField ? record.fields[titleField] || 'Sin nombre' : 'Registro'}
-                </h4>
-              </div>
-              <span style={{ flexShrink: 0, padding: '1px var(--space-2)', borderRadius: '999px', fontSize: 'var(--text-xs)', fontWeight: 600, background: 'var(--color-bg-muted)', color: 'var(--color-text-muted)' }}>{record.fields.status || 'Local'}</span>
-            </div>
-
-            {sparkline && (
-              <div style={{ height: 24, marginBottom: 'var(--space-1)', opacity: isHovered ? 1 : 0.5, transition: 'opacity var(--duration-fast) var(--ease-fluid)' }}>
-                <Sparkline
-                  data={sparkline}
-                  color="var(--color-accent)"
-                  height={24}
-                  showArea={true}
-                  showPoints={isHovered}
-                />
-              </div>
-            )}
-
-            <dl style={{ display: 'grid', gridTemplateColumns: `repeat(auto-fit, minmax(${density === 'compact' ? '90px' : '110px'}, 1fr))`, gap: 'var(--space-1) var(--space-2)', margin: 0 }}>
-              {form.fields.map((field) => (
-                <div key={field.key} style={{ display: 'flex', flexDirection: 'column', gap: '1px' }}>
-                  <dt style={{ fontSize: 'var(--text-xs)', color: 'var(--color-text-subtle)', fontWeight: 500 }}>{field.label}</dt>
-                  <dd style={{ margin: 0, fontSize: 'var(--text-sm)', fontWeight: 500, color: 'var(--color-text)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{record.fields[field.key] || '—'}</dd>
-                </div>
-              ))}
-            </dl>
-            <div className="module-record-actions">
-              <button type="button" onClick={() => startEditing(record)}>Editar</button>
-              <button
-                type="button"
-                className="module-delete-button"
-                onClick={() => { if (window.confirm(`¿Eliminar este ${form.recordName}?`)) deleteRecord(record.id) }}
-              >Eliminar</button>
-            </div>
-          </article>
-        )
-      })}
-    </div>
-  )
-
-  const renderRecordTable = () => (
-    <div style={{ overflowX: 'auto', borderRadius: 'var(--radius-lg)', border: '1px solid var(--glass-border)', background: 'var(--glass-granular), var(--glass-bg)' }}>
-      <table className="module-records-table">
-        <thead>
-          <tr style={{ position: 'sticky', top: 0, zIndex: 1, background: 'var(--color-bg-elevated)' }}>
-            {form.fields.map((field) => (
-              <th
-                key={field.key}
-                onClick={() => handleSort(field.key)}
-                style={{
-                  padding: density === 'compact' ? 'var(--space-1) var(--space-2)' : 'var(--space-2) var(--space-3)',
-                  textAlign: 'left',
-                  borderBottom: '1px solid var(--color-border)',
-                  fontSize: 'var(--text-xs)',
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.06em',
-                  color: 'var(--color-text-muted)',
-                  fontWeight: 600,
-                  cursor: 'pointer',
-                  userSelect: 'none',
-                  whiteSpace: 'nowrap',
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-1)' }}>
-                  <span aria-hidden="true" style={{ fontSize: 'var(--text-xs)' }}>{FIELD_ICONS[field.type] || '📝'}</span>
-                  {field.label}
-                  {sortConfig?.key === field.key && (
-                    <span style={{ fontSize: '0.7em', color: 'var(--color-accent)' }}>
-                      {sortConfig.dir === 'asc' ? '▲' : '▼'}
-                    </span>
-                  )}
-                </div>
-              </th>
-            ))}
-            <th style={{ padding: density === 'compact' ? 'var(--space-1) var(--space-2)' : 'var(--space-2) var(--space-3)', textAlign: 'center', borderBottom: '1px solid var(--color-border)', fontSize: 'var(--text-xs)', textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--color-text-muted)', fontWeight: 600, whiteSpace: 'nowrap' }}>Acciones</th>
-          </tr>
-        </thead>
-        <tbody>
-          {filteredRecords.map((record, rowIndex) => (
-            <tr
+          return (
+            <article
               key={record.id}
-              style={{
-                transition: 'background var(--duration-fast) var(--ease-fluid)',
-                background: rowIndex % 2 === 0 ? 'transparent' : 'var(--color-bg-muted)',
-              }}
+              className="module-record glass-hover"
+              onMouseEnter={() => setHoveredRecord(record.id)}
+              onMouseLeave={() => setHoveredRecord(null)}
             >
+              <div className="module-record-heading">
+                <div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-1)', marginBottom: '2px' }}>
+                    <span aria-hidden="true" style={{ fontSize: 'var(--text-sm)' }}>{moduleIcon}</span>
+                    <p style={{ margin: 0, fontSize: 'var(--text-xs)', color: 'var(--color-text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em', fontWeight: 600 }}>{form.recordName}</p>
+                  </div>
+                  <h4 style={{ margin: 0, fontSize: 'var(--text-base)', fontWeight: 700, lineHeight: 'var(--leading-tight)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                    {titleField ? record.fields[titleField] || 'Sin nombre' : 'Registro'}
+                  </h4>
+                </div>
+                <span style={{ flexShrink: 0, padding: '1px var(--space-2)', borderRadius: '999px', fontSize: 'var(--text-xs)', fontWeight: 600, background: 'var(--color-bg-muted)', color: 'var(--color-text-muted)' }}>{record.fields.status || 'Local'}</span>
+              </div>
+
+              {sparkline && (
+                <div style={{ height: 24, marginBottom: 'var(--space-1)', opacity: isHovered ? 1 : 0.5, transition: 'opacity var(--duration-fast) var(--ease-fluid)' }}>
+                  <Sparkline
+                    data={sparkline}
+                    color="var(--color-accent)"
+                    height={24}
+                    showArea={true}
+                    showPoints={isHovered}
+                  />
+                </div>
+              )}
+
+              <dl style={{ display: 'grid', gridTemplateColumns: `repeat(auto-fit, minmax(${density === 'compact' ? '90px' : '110px'}, 1fr))`, gap: 'var(--space-1) var(--space-2)', margin: 0 }}>
+                {form.fields.map((field) => (
+                  <div key={field.key} style={{ display: 'flex', flexDirection: 'column', gap: '1px' }}>
+                    <dt style={{ fontSize: 'var(--text-xs)', color: 'var(--color-text-subtle)', fontWeight: 500 }}>{field.label}</dt>
+                    <dd style={{ margin: 0, fontSize: 'var(--text-sm)', fontWeight: 500, color: 'var(--color-text)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{record.fields[field.key] || '—'}</dd>
+                  </div>
+                ))}
+              </dl>
+              <div className="module-record-actions">
+                <button type="button" onClick={() => startEditing(record)}>Editar</button>
+                <button
+                  type="button"
+                  className="module-delete-button"
+                  onClick={() => { if (window.confirm(`¿Eliminar este ${form.recordName}?`)) deleteRecord(record.id) }}
+                >Eliminar</button>
+              </div>
+            </article>
+          )
+        })}
+      </div>
+    )
+  }
+
+  const renderRecordTable = () => {
+    if (!form) return null
+    return (
+      <div style={{ overflowX: 'auto', borderRadius: 'var(--radius-lg)', border: '1px solid var(--glass-border)', background: 'var(--glass-granular), var(--glass-bg)' }}>
+        <table className="module-records-table">
+          <thead>
+            <tr style={{ position: 'sticky', top: 0, zIndex: 1, background: 'var(--color-bg-elevated)' }}>
               {form.fields.map((field) => (
-                <td
+                <th
                   key={field.key}
+                  onClick={() => handleSort(field.key)}
                   style={{
                     padding: density === 'compact' ? 'var(--space-1) var(--space-2)' : 'var(--space-2) var(--space-3)',
+                    textAlign: 'left',
                     borderBottom: '1px solid var(--color-border)',
+                    fontSize: 'var(--text-xs)',
+                    textTransform: 'uppercase',
+                    letterSpacing: '0.06em',
+                    color: 'var(--color-text-muted)',
+                    fontWeight: 600,
+                    cursor: 'pointer',
+                    userSelect: 'none',
                     whiteSpace: 'nowrap',
-                    overflow: 'hidden',
-                    textOverflow: 'ellipsis',
-                    maxWidth: 200,
                   }}
                 >
-                  {record.fields[field.key] || '—'}
-                </td>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-1)' }}>
+                    <span aria-hidden="true" style={{ fontSize: 'var(--text-xs)' }}>{FIELD_ICONS[field.type] || '📝'}</span>
+                    {field.label}
+                    {sortConfig?.key === field.key && (
+                      <span style={{ fontSize: '0.7em', color: 'var(--color-accent)' }}>
+                        {sortConfig.dir === 'asc' ? '▲' : '▼'}
+                      </span>
+                    )}
+                  </div>
+                </th>
               ))}
-              <td style={{ padding: density === 'compact' ? 'var(--space-1) var(--space-2)' : 'var(--space-2) var(--space-3)', textAlign: 'center', borderBottom: '1px solid var(--color-border)' }}>
-                <div style={{ display: 'flex', gap: 'var(--space-1)', justifyContent: 'center' }}>
-                  <button type="button" onClick={() => startEditing(record)} style={{ padding: 'var(--space-1) var(--space-2)', borderRadius: 'var(--radius-sm)', border: '1px solid var(--glass-border)', background: 'var(--glass-granular), var(--glass-bg)', color: 'var(--color-text)', fontSize: 'var(--text-xs)', fontWeight: 600, cursor: 'pointer' }}>Editar</button>
-                  <button
-                    type="button"
-                    className="module-delete-button"
-                    onClick={() => { if (window.confirm(`¿Eliminar este ${form.recordName}?`)) deleteRecord(record.id) }}
-                    style={{ padding: 'var(--space-1) var(--space-2)', borderRadius: 'var(--radius-sm)', border: '1px solid var(--color-danger-soft)', background: 'var(--glass-granular), var(--glass-bg)', color: 'var(--color-danger)', fontSize: 'var(--text-xs)', fontWeight: 600, cursor: 'pointer' }}
-                  >Eliminar</button>
-                </div>
-              </td>
+              <th style={{ padding: density === 'compact' ? 'var(--space-1) var(--space-2)' : 'var(--space-2) var(--space-3)', textAlign: 'center', borderBottom: '1px solid var(--color-border)', fontSize: 'var(--text-xs)', textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--color-text-muted)', fontWeight: 600, whiteSpace: 'nowrap' }}>Acciones</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  )
+          </thead>
+          <tbody>
+            {filteredRecords.map((record, rowIndex) => (
+              <tr
+                key={record.id}
+                style={{
+                  transition: 'background var(--duration-fast) var(--ease-fluid)',
+                  background: rowIndex % 2 === 0 ? 'transparent' : 'var(--color-bg-muted)',
+                }}
+              >
+                {form.fields.map((field) => (
+                  <td
+                    key={field.key}
+                    style={{
+                      padding: density === 'compact' ? 'var(--space-1) var(--space-2)' : 'var(--space-2) var(--space-3)',
+                      borderBottom: '1px solid var(--color-border)',
+                      whiteSpace: 'nowrap',
+                      overflow: 'hidden',
+                      textOverflow: 'ellipsis',
+                      maxWidth: 200,
+                    }}
+                  >
+                    {record.fields[field.key] || '—'}
+                  </td>
+                ))}
+                <td style={{ padding: density === 'compact' ? 'var(--space-1) var(--space-2)' : 'var(--space-2) var(--space-3)', textAlign: 'center', borderBottom: '1px solid var(--color-border)' }}>
+                  <div style={{ display: 'flex', gap: 'var(--space-1)', justifyContent: 'center' }}>
+                    <button type="button" onClick={() => startEditing(record)} style={{ padding: 'var(--space-1) var(--space-2)', borderRadius: 'var(--radius-sm)', border: '1px solid var(--glass-border)', background: 'var(--glass-granular), var(--glass-bg)', color: 'var(--color-text)', fontSize: 'var(--text-xs)', fontWeight: 600, cursor: 'pointer' }}>Editar</button>
+                    <button
+                      type="button"
+                      className="module-delete-button"
+                      onClick={() => { if (window.confirm(`¿Eliminar este ${form.recordName}?`)) deleteRecord(record.id) }}
+                      style={{ padding: 'var(--space-1) var(--space-2)', borderRadius: 'var(--radius-sm)', border: '1px solid var(--color-danger-soft)', background: 'var(--glass-granular), var(--glass-bg)', color: 'var(--color-danger)', fontSize: 'var(--text-xs)', fontWeight: 600, cursor: 'pointer' }}
+                    >Eliminar</button>
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    )
+  }
 
   return (
     <div className="module-page">

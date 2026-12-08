@@ -1,7 +1,9 @@
 import { useMemo, useState } from 'react'
 import { DEPARTMENT_NAMES } from '../domain/departments'
 import { estimateProject } from '../ai/estimator'
-import { SEVERITY_LABEL, type Insight, type Intelligence, type ProjectEVM, type MarketPriceDatabase, type SupervisorAdvice, type ProjectBudgetVariance } from '../ai'
+import { SEVERITY_LABEL, type Insight, type Intelligence, type MarketPriceDatabase } from '../ai'
+import type { ProjectEVM } from '../ai/advisor'
+import type { SupervisorAdvice, ProjectBudgetVariance } from '../ai/supervisor'
 import { formatCurrency, formatPercent } from '../lib/format'
 
 interface IntelligencePanelProps {

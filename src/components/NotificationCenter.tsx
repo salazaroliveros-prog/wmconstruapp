@@ -12,6 +12,7 @@ import {
   removeFromHistory,
   type AppNotification,
   type NotificationCategory,
+  type NotificationAction,
 } from '../lib/notifications'
 import { registerServiceWorker, watchInstallPrompt, applyUpdate } from '../lib/pwa'
 import { useNavigate } from 'react-router-dom'
@@ -43,7 +44,7 @@ function HistoryList({
   onMarkRead: (id: string) => void
   onMarkAllRead: () => void
   onNavigate: (url: string | undefined, id: string) => void
-  onActionClick: (action: AppNotification['actions'][0], id: string) => void
+  onActionClick: (action: NotificationAction | undefined, id: string) => void
   userId: string
 }) {
   const categories: Array<NotificationCategory | 'all'> = ['all', 'budget', 'schedule', 'quotes', 'inventory', 'payroll', 'ai', 'system', 'general']
@@ -310,7 +311,7 @@ export default function NotificationCenter() {
     if (userId) markAllAsRead(userId)
   }, [userId])
 
-  const handleActionClick = useCallback((action: AppNotification['actions'][0], notificationId: string) => {
+  const handleActionClick = useCallback((action: NotificationAction | undefined, notificationId: string) => {
     if (action?.onClick) action.onClick()
     if (userId) markAsRead(userId, notificationId)
     dismiss(notificationId)

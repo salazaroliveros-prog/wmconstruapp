@@ -6,7 +6,8 @@
 import type { ModuleRecord } from '../domain/records'
 import { fieldNumber, fieldText, recordStatus } from '../domain/records'
 import type { Portfolio, ProjectView } from '../domain/project'
-import type { Insight, ProjectEVM } from './types'
+import type { Insight } from './types'
+import type { ProjectEVM } from './advisor'
 import { formatCurrency } from '../lib/format'
 
 export interface SupervisorAdvice {
