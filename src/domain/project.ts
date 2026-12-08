@@ -84,18 +84,29 @@ export const deriveStage = (record: ModuleRecord): ProjectStage => {
   return 'planning'
 }
 
-/** Gasto asociado a un proyecto (gastos + partidas APU que lo referencian). */
+/** Presupuesto total de un proyecto: suma de partidas APU aprobadas. */
+const computeBudget = (projectName: string, budgets: ModuleRecord[]): number =>
+  budgets
+    .filter((record) => normalize(fieldText(record, 'project')) === normalize(projectName))
+    .filter((record) => fieldText(record, 'status') === 'Aprobado')
+    .reduce((sum, record) => {
+      const quantity = fieldNumber(record, 'quantity') || 0
+      const unitPrice = fieldNumber(record, 'unitPrice') || 0
+      const wasteFactor = fieldNumber(record, 'wasteFactor') / 100 || 0
+      return sum + quantity * unitPrice * (1 + wasteFactor)
+    }, 0)
+
+/** Gasto asociado a un proyecto (gastos + partidas APU ejecutadas que lo referencian). */
 const computeSpent = (projectName: string, budgets: ModuleRecord[], expenses: ModuleRecord[]): number => {
   const fromExpenses = expenses
     .filter((record) => normalize(fieldText(record, 'project')) === normalize(projectName))
     .reduce((sum, record) => sum + fieldNumber(record, 'amount'), 0)
   const fromBudgets = budgets
     .filter((record) => normalize(fieldText(record, 'project')) === normalize(projectName))
+    .filter((record) => fieldText(record, 'status') === 'Ejecutado')
     .reduce((sum, record) => {
       const quantity = fieldNumber(record, 'quantity') || 0
       const unitPrice = fieldNumber(record, 'unitPrice') || 0
-      // Nuevo cálculo: quantity * unitPrice (ya corregido anteriormente)
-      // Añadimos factor de desperdicio si existe
       const wasteFactor = fieldNumber(record, 'wasteFactor') / 100 || 0
       return sum + quantity * unitPrice * (1 + wasteFactor)
     }, 0)
@@ -108,7 +119,7 @@ export const buildProjectView = (
   expenses: ModuleRecord[],
 ): ProjectView => {
   const name = fieldText(record, 'name') || 'Sin nombre'
-  const budget = fieldNumber(record, 'budget')
+  const budget = computeBudget(name, budgets)
   const spent = computeSpent(name, budgets, expenses)
   const available = Math.max(budget - spent, 0)
   const progress = Math.min(fieldNumber(record, 'progress'), 100)
