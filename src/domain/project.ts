@@ -72,7 +72,7 @@ const STAGE_FROM_LABEL: Record<string, ProjectStage> = {
   completado: 'completed',
 }
 
-const normalize = (value: string): string => value.trim().toLowerCase()
+export const normalize = (value: string): string => value.trim().toLowerCase()
 
 /** Deduce la etapa: explícita (campo `stage`) o heurística por avance. */
 export const deriveStage = (record: ModuleRecord): ProjectStage => {
