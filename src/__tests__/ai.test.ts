@@ -55,8 +55,9 @@ describe('ai/advisor - flujo de efectivo y sugerencias', () => {
     const portfolio = buildPortfolio({
       projects: [record('p1', { name: 'A', budget: '100000', progress: '10' })],
       expenses: [record('e1', { project: 'A', amount: '95000' })],
+      budgets: [record('b1', { project: 'A', unitPrice: '100000', quantity: '1', status: 'Aprobado' })],
     })
-    const advice = financialAdvisor(portfolio, [], [])
+    const advice = financialAdvisor(portfolio, [], [], portfolio.budgets ?? [])
     expect(advice.suggestions.some((item) => item.severity === 'critical')).toBe(true)
   })
 })

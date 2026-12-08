@@ -11,14 +11,25 @@ vi.mock('../auth/internalAuth', () => ({
   getInternalSession: () => authState.user,
   clearInternalSession: vi.fn(),
   onInternalSessionChange: vi.fn(() => () => {}),
+  createInternalSession: vi.fn().mockResolvedValue(undefined),
+  registerInternalAccount: vi.fn().mockResolvedValue(undefined),
 }))
 vi.mock('../components/Login', () => ({
   default: ({ onLoginSuccess }: { onLoginSuccess: () => void }) => (
     <main><h1 id="login-heading">Inicio de sesión</h1><button onClick={onLoginSuccess}>Entrar</button></main>
   ),
 }))
-vi.mock('../App', () => ({
-  default: () => <main><h1 id="route-heading">Panel</h1></main>,
+vi.mock('../routes/localModuleStore', () => ({
+  useLocalModuleRecords: () => ({
+    key: 'test-key',
+    records: [],
+    save: vi.fn().mockReturnValue(true),
+    getSnapshot: vi.fn().mockResolvedValue([]),
+  }),
+  moduleStorageKey: (uid: string, moduleId: string) => `test:${uid}:${moduleId}`,
+}))
+vi.mock('../firebase', () => ({
+  isFirebaseConfigured: () => false,
 }))
 
 describe('AppNavigator', () => {

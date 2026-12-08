@@ -2,7 +2,6 @@ import React, { useState } from 'react'
 import { createInternalSession, registerInternalAccount } from '../auth/internalAuth'
 import { isFirebaseConfigured } from '../firebase'
 import Logo from './Logo'
-import '../App.css'
 
 interface LoginProps {
   onLoginSuccess: () => void

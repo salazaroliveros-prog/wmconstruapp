@@ -24,11 +24,14 @@ describe('domain/project - portafolio', () => {
   it('construye el portafolio con totales y gasto por proyecto', () => {
     const byModule = {
       projects: [
-        record('p1', { name: 'Hospital', code: 'HC-1', budget: '250000', progress: '35', stage: 'En ejecución', department: 'Guatemala' }),
-        record('p2', { name: 'Escuela', code: 'ES-1', budget: '100000', progress: '100', department: 'Quetzaltenango' }),
+        record('p1', { name: 'Hospital', code: 'HC-1', progress: '35', stage: 'En ejecución', department: 'Guatemala' }),
+        record('p2', { name: 'Escuela', code: 'ES-1', progress: '100', department: 'Quetzaltenango' }),
       ],
       expenses: [record('e1', { project: 'Hospital', amount: '50000', date: '2026-02-01' })],
-      budgets: [record('b1', { project: 'Hospital', unitPrice: '20000', quantity: '1' })],
+      budgets: [
+        record('b1', { project: 'Hospital', unitPrice: '20000', quantity: '1', status: 'Aprobado' }),
+        record('b2', { project: 'Escuela', unitPrice: '100000', quantity: '1', status: 'Aprobado' }),
+      ],
     }
     const { projects, summary } = buildPortfolio(byModule)
 
@@ -36,13 +39,17 @@ describe('domain/project - portafolio', () => {
     expect(summary.total).toBe(2)
     expect(summary.execution).toBe(1)
     expect(summary.completed).toBe(1)
-    expect(summary.totalBudget).toBe(350000)
-    expect(summary.totalSpent).toBe(70000)
-    expect(summary.totalAvailable).toBe(280000)
+    // totalBudget ahora viene de partidas APU aprobadas: 20000 + 100000 = 120000
+    expect(summary.totalBudget).toBe(120000)
+    // spent: 50000 (expense) + 0 (no APU ejecutadas) = 50000
+    expect(summary.totalSpent).toBe(50000)
+    expect(summary.totalAvailable).toBe(70000)
 
     const hospital = projects.find((project) => project.id === 'p1')
-    expect(hospital?.spent).toBe(70000)
-    expect(hospital?.available).toBe(180000)
+    // Hospital: budget=20000, spent=50000 (expense), available=0
+    expect(hospital?.budget).toBe(20000)
+    expect(hospital?.spent).toBe(50000)
+    expect(hospital?.available).toBe(0)
     expect(hospital?.stageMeta.label).toBe(STAGES.execution.label)
   })
 

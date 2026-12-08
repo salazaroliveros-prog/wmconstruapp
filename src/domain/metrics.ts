@@ -4,7 +4,7 @@
  * (proyectos, presupuesto, ejecución, avance, embudo comercial, alertas).
  */
 import type { ModuleRecord } from './records'
-import { fieldNumber, recordStatus, recordTitle } from './records'
+import { fieldNumber, fieldText, recordStatus, recordTitle } from './records'
 import { avgField, countByStatus, sumField } from './selectors'
 
 export type RecordsByModule = Record<string, ModuleRecord[]>
@@ -86,16 +86,29 @@ export const computeDashboardMetrics = (
   const staff = byModule.staff ?? []
   const invoices = byModule.invoices ?? []
 
-  const totalBudget = projects.reduce((sum, project) => sum + fieldNumber(project, 'budget'), 0)
-  /** Costo ejecutado de partidas APU: cantidad × precio unitario × (1 + factor desperdicio). */
-  const budgetExecuted = budgets.reduce((sum, record) => {
-    const quantity = fieldNumber(record, 'quantity') || 0
-    const unitPrice = fieldNumber(record, 'unitPrice') || 0
-    const wasteFactor = fieldNumber(record, 'wasteFactor') || 0
-    return sum + quantity * unitPrice * (1 + wasteFactor / 100)
-  }, 0)
+  // Presupuesto total = suma de partidas APU aprobadas de todos los proyectos
+  const totalBudget = budgets
+    .filter((b) => fieldText(b, 'status') === 'Aprobado')
+    .reduce((sum, record) => {
+      const quantity = fieldNumber(record, 'quantity') || 0
+      const unitPrice = fieldNumber(record, 'unitPrice') || 0
+      const wasteFactor = fieldNumber(record, 'wasteFactor') / 100 || 0
+      return sum + quantity * unitPrice * (1 + wasteFactor)
+    }, 0)
+
+  // Ejecutado = gastos + facturas + partidas APU ejecutadas
   const executedBudget =
-    sumField(expenses, 'amount') + sumField(invoices, 'amount') + budgetExecuted
+    sumField(expenses, 'amount') +
+    sumField(invoices, 'amount') +
+    budgets
+      .filter((b) => fieldText(b, 'status') === 'Ejecutado')
+      .reduce((sum, record) => {
+        const quantity = fieldNumber(record, 'quantity') || 0
+        const unitPrice = fieldNumber(record, 'unitPrice') || 0
+        const wasteFactor = fieldNumber(record, 'wasteFactor') / 100 || 0
+        return sum + quantity * unitPrice * (1 + wasteFactor)
+      }, 0)
+
   const availableBudget = Math.max(totalBudget - executedBudget, 0)
   const executionRate = totalBudget > 0 ? Math.min((executedBudget / totalBudget) * 100, 100) : 0
 

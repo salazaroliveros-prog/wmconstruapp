@@ -182,36 +182,76 @@ export default function Dashboard({ userId, userLabel }: DashboardProps) {
           </div>
         </article>
 
-        {/* KPIs principales — 6 tarjetas compactas con sparklines */}
-        {kpis.map((kpi, index) => (
-          <article
-            key={kpi.key}
-            className={`metric-card ${kpi.variant === 'primary' ? 'metric-card-primary' : ''} glass-hover`}
-            style={{ gridColumn: 'span 3', animationDelay: `${index * 30}ms` }}
-            onMouseEnter={() => setHoveredKpi(kpi.key)}
-            onMouseLeave={() => setHoveredKpi(null)}
-          >
-            <div className="metric-heading" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--space-2)' }}>
-              <p style={{ margin: 0, fontSize: 'var(--text-xs)', color: 'var(--color-text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em', fontWeight: 600 }}>{kpi.label}</p>
-              <span className="metric-icon" aria-hidden="true" style={{ fontSize: 'var(--text-lg)', opacity: 0.7, transition: 'transform var(--duration-base) var(--ease-fluid)' }}>{kpi.icon}</span>
-            </div>
-            <strong className="metric-value" style={{ fontSize: 'var(--text-2xl)', fontWeight: 800, color: kpi.trendColor === 'danger' ? 'var(--color-danger)' : kpi.trendColor === 'success' ? 'var(--color-success)' : kpi.trendColor === 'warning' ? 'var(--color-warning)' : 'var(--color-text)', lineHeight: 'var(--leading-tight)', transition: 'color var(--duration-base) var(--ease-fluid)' }}>{kpi.value}</strong>
-            {kpi.sparkline && kpi.sparkline.length > 0 && (
-              <div style={{ height: 28, margin: 'var(--space-1) 0', opacity: hoveredKpi === kpi.key ? 1 : 0.6, transition: 'opacity var(--duration-fast) var(--ease-fluid)' }}>
-                <Sparkline
-                  data={kpi.sparkline}
-                  color={kpi.trendColor === 'danger' ? 'var(--color-danger)' : kpi.trendColor === 'success' ? 'var(--color-success)' : 'var(--color-accent)'}
-                  height={28}
-                  showArea={true}
-                  showPoints={hoveredKpi === kpi.key}
-                />
-              </div>
-            )}
-            <div className="metric-footer" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 'auto', paddingTop: 'var(--space-1)' }}>
-              <span className="metric-trend" style={{ fontSize: 'var(--text-xs)', color: kpi.trendColor === 'danger' ? 'var(--color-danger)' : kpi.trendColor === 'success' ? 'var(--color-success)' : kpi.trendColor === 'warning' ? 'var(--color-warning)' : 'var(--color-text-subtle)' }}>{kpi.trend}</span>
-            </div>
-          </article>
-        ))}
+        <article className="metric-card metric-card-primary">
+          <div className="metric-heading">
+            <p>Proyectos activos</p>
+            <span className="metric-icon" aria-hidden="true">↗</span>
+          </div>
+          <strong className="metric-value">{metrics.hasProjects ? formatNumber(metrics.activeProjects) : '—'}</strong>
+          <div className="metric-footer">
+            <span className="metric-trend">
+              {metrics.hasProjects ? `${metrics.headcount} personas en operación` : 'Sin proyectos conectados'}
+            </span>
+          </div>
+        </article>
+
+        <article className="metric-card">
+          <div className="metric-heading">
+            <p>Presupuesto en ejecución</p>
+            <span className="metric-icon" aria-hidden="true">$</span>
+          </div>
+          <strong className="metric-value">{metrics.hasBudget ? formatCurrency(metrics.totalBudget) : '—'}</strong>
+          <div className="metric-footer">
+            <span className="metric-trend">
+              {metrics.hasBudget ? `${formatPercent(executionRate)} ejecutado` : 'Sin presupuesto conectado'}
+            </span>
+          </div>
+        </article>
+
+        <article className="metric-card">
+          <div className="metric-heading">
+            <p>Disponible</p>
+            <span className="metric-icon" aria-hidden="true">◈</span>
+          </div>
+          <strong className="metric-value">{metrics.hasBudget ? formatCurrency(metrics.availableBudget) : '—'}</strong>
+          <div className="metric-footer">
+            <span className="metric-trend">{metrics.hasBudget ? `${formatCurrency(metrics.executedBudget)} ejecutado` : 'Sin datos'}</span>
+          </div>
+        </article>
+
+        <article className="metric-card">
+          <div className="metric-heading">
+            <p>Flujo neto</p>
+            <span className="metric-icon" aria-hidden="true">⇅</span>
+          </div>
+          <strong className="metric-value">{metrics.hasProjects ? formatCurrency(intelligence.advisor.net) : '—'}</strong>
+          <div className="metric-footer">
+            <span className="metric-trend">{metrics.hasProjects ? `Ingresos ${formatCurrency(intelligence.advisor.income)}` : 'Sin movimientos'}</span>
+          </div>
+        </article>
+
+        <article className="metric-card">
+          <div className="metric-heading">
+            <p>Cotizaciones</p>
+            <span className="metric-icon" aria-hidden="true">📝</span>
+          </div>
+          <strong className="metric-value">{metrics.hasProjects ? formatNumber(metrics.quotes.total) : '—'}</strong>
+          <div className="metric-footer">
+            <span className="metric-trend">{metrics.hasProjects ? `${formatNumber(metrics.quotes.approved)} aprobadas` : 'Sin cotizaciones'}</span>
+          </div>
+        </article>
+
+        <article className="metric-card">
+          <div className="metric-heading">
+            <p>Tareas atrasadas</p>
+            <span className="metric-icon" aria-hidden="true">⚠</span>
+          </div>
+          <strong className="metric-value">{metrics.hasProjects ? formatNumber(metrics.overdueTasks) : '—'}</strong>
+          <div className="metric-footer">
+            <span className="metric-trend">{metrics.hasProjects ? `${formatNumber(metrics.lowStockItems)} bajo mínimo` : 'Sin alertas'}</span>
+          </div>
+        </article>
+
 
         {/* Performance card — inline donut + progress + mini donuts */}
         <article className="surface-card performance-card glass-hover" style={{ gridColumn: 'span 6', display: 'flex', flexDirection: 'column', gap: 'var(--space-3)' }}>

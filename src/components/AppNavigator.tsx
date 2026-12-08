@@ -1,11 +1,14 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import { Routes, Route, Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import Login from './Login'
 import Logo from './Logo'
 import NotificationCenter from './NotificationCenter'
 import AppearancePanel from './AppearancePanel'
-import App from '../App'
+import ModuleView from '../routes/ModuleView'
+import Dashboard from '../routes/Dashboard'
 import { appModules } from '../routes/moduleCatalog'
+import { currentPeriodLabel } from '../lib/format'
+import { isFirebaseConfigured } from '../firebase'
 import {
   clearInternalSession,
   getInternalSession,
@@ -46,6 +49,10 @@ export default function AppNavigator() {
     await clearInternalSession()
     navigate('/')
   }
+
+  const remoteReady = isFirebaseConfigured()
+  const period = currentPeriodLabel()
+  const userLabel = user?.email || `UID: ${user?.uid ?? 'No autenticado'}`
 
   if (!user) {
     return (
@@ -135,7 +142,7 @@ export default function AppNavigator() {
               <Route
                 key={module.id}
                 path={module.path}
-                element={<App user={user} moduleId={module.id} shell={false} />}
+                element={<App user={user} moduleId={module.id} />}
               />
             ))}
             <Route path="*" element={<Navigate to="/" replace />} />
