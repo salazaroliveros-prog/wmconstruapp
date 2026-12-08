@@ -274,10 +274,10 @@ export default function NotificationCenter() {
   // Cargar userId desde sesión interna
   useEffect(() => {
     try {
-      const session = localStorage.getItem('wmconstruapp:internalAuth')
+      const session = localStorage.getItem('wmconstruapp:session')
       if (session) {
         const parsed = JSON.parse(session)
-        if (parsed?.user?.uid) setUserId(parsed.user.uid)
+        if (parsed?.uid) setUserId(parsed.uid)
       }
     } catch {}
   }, [])

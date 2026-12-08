@@ -184,8 +184,10 @@ export default function ModuleView({ module, userId, userLabel }: ModuleViewProp
       const numericFields = form.fields.filter(f => f.type === 'number')
       if (numericFields.length > 0) {
         const values = numericFields.map(f => Number(record.fields[f.key]) || 0)
+        const total = values.reduce((a, b) => a + b, 0)
+        // Sparkline determinista basada en el valor real del registro (sin datos aleatorios).
         sparklines[record.id] = Array.from({ length: 8 }, (_, i) =>
-          values.reduce((a, b) => a + b, 0) * (0.7 + Math.random() * 0.6)
+          total * (0.5 + 0.5 * (i / 7))
         )
       }
     })

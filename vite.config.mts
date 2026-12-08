@@ -2,6 +2,8 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 
+const basePath = process.env.VITE_BASE_PATH || '/'
+
 export default defineConfig({
   plugins: [
     react(),
@@ -9,14 +11,14 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon-*.png', 'apple-touch-icon.png'],
       manifest: {
-        id: '/',
+        id: basePath,
         name: 'wmconstruapp | Gestión de Proyectos',
         short_name: 'wmconstruapp',
         description: 'Aplicación de gestión de proyectos de construcción',
         lang: 'es',
         dir: 'ltr',
-        start_url: './',
-        scope: './',
+        start_url: basePath === '/' ? './' : basePath,
+        scope: basePath === '/' ? './' : basePath,
         display: 'standalone',
         display_override: ['standalone', 'minimal-ui'],
         background_color: '#0b1016',
@@ -53,6 +55,7 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2,json,webmanifest}'],
+        globIgnores: ['**/logo.png'],
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/firestore\.googleapis\.com\/.*/i,

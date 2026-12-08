@@ -83,9 +83,9 @@ export interface PrintDocumentOptions {
 
 const logoUrl = (): string => {
   try {
-    return new URL(`${import.meta.env.BASE_URL}logo.jpg`, document.baseURI).href
+    return new URL(`${import.meta.env.BASE_URL}logo.png`, document.baseURI).href
   } catch {
-    return 'logo.jpg'
+    return 'logo.png'
   }
 }
 

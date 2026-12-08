@@ -139,11 +139,11 @@ export default function AppNavigator() {
         <main className="app-content">
           <Routes>
             {appModules.map((module) => (
-              <Route
-                key={module.id}
-                path={module.path}
-                element={<App user={user} moduleId={module.id} />}
-              />
+                <Route
+                  key={module.id}
+                  path={module.path}
+                  element={<ModuleView module={module} userId={user.uid} userLabel={user.email} />}
+                />
             ))}
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>

@@ -311,7 +311,7 @@ export const moduleForms: Record<string, ModuleForm> = {
   payroll: {
     recordName: 'registro de planilla',
     titleField: 'employee',
-    fields: [text('employee', 'Persona o cuadrilla'), text('period', 'Periodo'), amount('gross', 'Monto bruto (GTQ)'), amount('deductions', 'Deducciones (GTQ)'), status(['Borrador', 'Revisada', 'Pagada']), text('daysWorked', 'Días trabajados'), text('daysAbsent', 'Días ausentes')],
+    fields: [text('employee', 'Persona o cuadrilla'), text('period', 'Periodo'), amount('gross', 'Monto bruto (GTQ)'), amount('deductions', 'Deducciones (GTQ)'), status(['Borrador', 'Revisada', 'Pagada']), amount('daysWorked', 'Días trabajados'), amount('daysAbsent', 'Días ausentes')],
   },
   expenses: {
     recordName: 'gasto',

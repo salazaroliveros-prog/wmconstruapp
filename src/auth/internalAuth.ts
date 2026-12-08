@@ -7,6 +7,7 @@ import {
 } from 'firebase/auth'
 import { getAuthInstance } from '../firebase'
 import { hashWithSalt, randomSalt } from './hash'
+import { SESSION_CHANGE_EVENT } from '../lib/events'
 
 export interface InternalUser {
   uid: string
@@ -34,8 +35,8 @@ export const LOCAL_ACCOUNTS_KEY = 'wmconstruapp:accounts'
 
 /**
  * Evento que notifica cambios de sesión en el modo local (misma pestaña).
+ * Definido en ../lib/events.ts para evitar duplicidad.
  */
-export const SESSION_CHANGE_EVENT = 'wmconstruapp:session-change'
 
 const readLocalAccounts = (): Record<string, LocalAccount> => {
   try {
