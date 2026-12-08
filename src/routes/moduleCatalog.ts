@@ -1,5 +1,35 @@
 import { DEPARTMENT_NAMES } from '../domain/departments'
 
+/** Icono representativo por módulo (usado en tarjetas, vistas vacías, encabezados). */
+export const MODULE_ICONS: Record<string, string> = {
+  projects: '🏗️',
+  budgets: '📊',
+  quotes: '📋',
+  schedule: '📅',
+  machinery: '🚜',
+  staff: '👷',
+  payroll: '💵',
+  expenses: '💸',
+  invoices: '🧾',
+  inventory: '📦',
+  reports: '📄',
+  ai: '🤖',
+  gmail: '📧',
+  team: '👥',
+  settings: '⚙️',
+  dashboard: '🏠',
+}
+
+/** Icono por tipo de campo de formulario (usado en encabezados de tabla, etiquetas). */
+export const FIELD_ICONS: Record<string, string> = {
+  text: '📝',
+  email: '📧',
+  number: '🔢',
+  date: '📅',
+  select: '📋',
+  textarea: '📄',
+}
+
 export interface AppModule {
   id: string
   path: string

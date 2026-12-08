@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, type FormEvent, type ChangeEvent } from 'react'
-import type { AppModule, ModuleField } from './moduleCatalog'
-import { moduleForms } from './moduleCatalog'
+import type { AppModule, ModuleField, ModuleForm } from './moduleCatalog'
+import { moduleForms, MODULE_ICONS, FIELD_ICONS } from './moduleCatalog'
 import { useLocalModuleRecords, type LocalModuleRecord } from './localModuleStore'
 import { buildGenericDocument } from '../domain/reports'
 import { downloadCsv } from '../lib/export'
@@ -24,37 +24,8 @@ const createRecordFields = (fields: ModuleField[]) =>
 const isEmptyValue = (value: unknown): boolean =>
   value === undefined || value === null || (typeof value === 'string' && value.trim() === '')
 
-// Iconos por módulo para tarjetas de registro
-const MODULE_ICONS: Record<string, string> = {
-  projects: '🏗️',
-  budgets: '📊',
-  quotes: '📋',
-  schedule: '📅',
-  machinery: '🚜',
-  staff: '👷',
-  payroll: '💵',
-  expenses: '💸',
-  invoices: '🧾',
-  inventory: '📦',
-  reports: '📄',
-  ai: '🤖',
-  gmail: '📧',
-  team: '👥',
-  settings: '⚙️',
-}
-
-// Iconos por tipo de campo
-const FIELD_ICONS: Record<string, string> = {
-  text: '📝',
-  email: '📧',
-  number: '🔢',
-  date: '📅',
-  select: '📋',
-  textarea: '📄',
-}
-
 export default function ModuleView({ module, userId, userLabel }: ModuleViewProps) {
-  const form = moduleForms[module.id]
+  const form = moduleForms[module.id] as ModuleForm | undefined
   const remoteReady = isFirebaseConfigured()
   const { records, save } = useLocalModuleRecords(userId, module.id)
   const [query, setQuery] = useState('')
@@ -66,7 +37,6 @@ export default function ModuleView({ module, userId, userLabel }: ModuleViewProp
   const [viewMode, setViewMode] = useState<'cards' | 'table'>('cards')
   const [hoveredRecord, setHoveredRecord] = useState<string | null>(null)
 
-  // Al cambiar de módulo, adapta el borrador
   useEffect(() => {
     setEditingId(null)
     setSaveError('')
@@ -206,17 +176,15 @@ export default function ModuleView({ module, userId, userLabel }: ModuleViewProp
         : 'Datos locales activos'
       : 'Datos por integrar'
 
-  // Generar datos de sparkline para módulos con datos numéricos
   const recordSparklines = useMemo(() => {
     const sparklines: Record<string, number[]> = {}
     if (!form) return sparklines
-    
+
     filteredRecords.forEach((record) => {
       const numericFields = form.fields.filter(f => f.type === 'number')
       if (numericFields.length > 0) {
         const values = numericFields.map(f => Number(record.fields[f.key]) || 0)
-        // Crear una serie temporal simulada basada en los valores actuales
-        sparklines[record.id] = Array.from({ length: 8 }, (_, i) => 
+        sparklines[record.id] = Array.from({ length: 8 }, (_, i) =>
           values.reduce((a, b) => a + b, 0) * (0.7 + Math.random() * 0.6)
         )
       }
@@ -224,10 +192,9 @@ export default function ModuleView({ module, userId, userLabel }: ModuleViewProp
     return sparklines
   }, [filteredRecords, form])
 
-  // Datos para mini gráficas por módulo
   const moduleChartData = useMemo(() => {
     if (!form || records.length === 0) return null
-    
+
     const numericFields = form.fields.filter(f => f.type === 'number')
     if (numericFields.length === 0) return null
 
@@ -238,24 +205,25 @@ export default function ModuleView({ module, userId, userLabel }: ModuleViewProp
     }))
   }, [records, form])
 
+  const moduleIcon = MODULE_ICONS[module.id] || '📋'
+
   const renderRecordCards = () => (
-    <div className="module-record-grid" style={{ display: 'grid', gridTemplateColumns: `repeat(auto-fill, minmax(${density === 'compact' ? '200px' : '240px'}, 1fr))`, gap: 'var(--space-2)' }}>
+    <div className="module-record-grid">
       {filteredRecords.map((record) => {
         const sparkline = recordSparklines[record.id]
         const isHovered = hoveredRecord === record.id
-        
+
         return (
           <article
             key={record.id}
             className="module-record glass-hover"
-            style={{ padding: density === 'compact' ? 'var(--space-2)' : 'var(--space-3)' }}
             onMouseEnter={() => setHoveredRecord(record.id)}
             onMouseLeave={() => setHoveredRecord(null)}
           >
-            <div className="module-record-heading" style={{ marginBottom: density === 'compact' ? 'var(--space-1)' : 'var(--space-2)' }}>
-              <div style={{ flex: 1, minWidth: 0 }}>
+            <div className="module-record-heading">
+              <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-1)', marginBottom: '2px' }}>
-                  <span aria-hidden="true" style={{ fontSize: 'var(--text-sm)' }}>{MODULE_ICONS[module.id] || '📋'}</span>
+                  <span aria-hidden="true" style={{ fontSize: 'var(--text-sm)' }}>{moduleIcon}</span>
                   <p style={{ margin: 0, fontSize: 'var(--text-xs)', color: 'var(--color-text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em', fontWeight: 600 }}>{form.recordName}</p>
                 </div>
                 <h4 style={{ margin: 0, fontSize: 'var(--text-base)', fontWeight: 700, lineHeight: 'var(--leading-tight)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
@@ -264,7 +232,7 @@ export default function ModuleView({ module, userId, userLabel }: ModuleViewProp
               </div>
               <span style={{ flexShrink: 0, padding: '1px var(--space-2)', borderRadius: '999px', fontSize: 'var(--text-xs)', fontWeight: 600, background: 'var(--color-bg-muted)', color: 'var(--color-text-muted)' }}>{record.fields.status || 'Local'}</span>
             </div>
-            
+
             {sparkline && (
               <div style={{ height: 24, marginBottom: 'var(--space-1)', opacity: isHovered ? 1 : 0.5, transition: 'opacity var(--duration-fast) var(--ease-fluid)' }}>
                 <Sparkline
@@ -276,7 +244,7 @@ export default function ModuleView({ module, userId, userLabel }: ModuleViewProp
                 />
               </div>
             )}
-            
+
             <dl style={{ display: 'grid', gridTemplateColumns: `repeat(auto-fit, minmax(${density === 'compact' ? '90px' : '110px'}, 1fr))`, gap: 'var(--space-1) var(--space-2)', margin: 0 }}>
               {form.fields.map((field) => (
                 <div key={field.key} style={{ display: 'flex', flexDirection: 'column', gap: '1px' }}>
@@ -285,13 +253,12 @@ export default function ModuleView({ module, userId, userLabel }: ModuleViewProp
                 </div>
               ))}
             </dl>
-            <div className="module-record-actions" style={{ display: 'flex', gap: 'var(--space-1)', marginTop: density === 'compact' ? 'var(--space-1)' : 'var(--space-2)', paddingTop: density === 'compact' ? 'var(--space-1)' : 'var(--space-2)', borderTop: '1px solid var(--color-border)' }}>
-              <button type="button" onClick={() => startEditing(record)} style={{ flex: 1, padding: 'var(--space-1) var(--space-2)', borderRadius: 'var(--radius-sm)', border: '1px solid var(--glass-border)', background: 'var(--glass-granular), var(--glass-bg)', color: 'var(--color-text)', fontSize: 'var(--text-xs)', fontWeight: 600, cursor: 'pointer', transition: 'border-color var(--duration-fast) var(--ease-fluid), background var(--duration-fast) var(--ease-fluid)' }}>Editar</button>
+            <div className="module-record-actions">
+              <button type="button" onClick={() => startEditing(record)}>Editar</button>
               <button
                 type="button"
                 className="module-delete-button"
                 onClick={() => { if (window.confirm(`¿Eliminar este ${form.recordName}?`)) deleteRecord(record.id) }}
-                style={{ flex: 1, padding: 'var(--space-1) var(--space-2)', borderRadius: 'var(--radius-sm)', border: '1px solid var(--color-danger-soft)', background: 'var(--glass-granular), var(--glass-bg)', color: 'var(--color-danger)', fontSize: 'var(--text-xs)', fontWeight: 600, cursor: 'pointer', transition: 'border-color var(--duration-fast) var(--ease-fluid), background var(--duration-fast) var(--ease-fluid)' }}
               >Eliminar</button>
             </div>
           </article>
@@ -302,12 +269,13 @@ export default function ModuleView({ module, userId, userLabel }: ModuleViewProp
 
   const renderRecordTable = () => (
     <div style={{ overflowX: 'auto', borderRadius: 'var(--radius-lg)', border: '1px solid var(--glass-border)', background: 'var(--glass-granular), var(--glass-bg)' }}>
-      <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: density === 'compact' ? 'var(--text-xs)' : 'var(--text-sm)' }}>
+      <table className="module-records-table">
         <thead>
           <tr style={{ position: 'sticky', top: 0, zIndex: 1, background: 'var(--color-bg-elevated)' }}>
             {form.fields.map((field) => (
               <th
                 key={field.key}
+                onClick={() => handleSort(field.key)}
                 style={{
                   padding: density === 'compact' ? 'var(--space-1) var(--space-2)' : 'var(--space-2) var(--space-3)',
                   textAlign: 'left',
@@ -321,7 +289,6 @@ export default function ModuleView({ module, userId, userLabel }: ModuleViewProp
                   userSelect: 'none',
                   whiteSpace: 'nowrap',
                 }}
-                onClick={() => handleSort(field.key)}
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-1)' }}>
                   <span aria-hidden="true" style={{ fontSize: 'var(--text-xs)' }}>{FIELD_ICONS[field.type] || '📝'}</span>
@@ -397,10 +364,10 @@ export default function ModuleView({ module, userId, userLabel }: ModuleViewProp
         </div>
       )}
 
-      <header className="module-page-header glass-subtle" style={{ marginBottom: 'var(--space-4)' }}>
+      <header className="module-page-header glass-subtle">
         <div style={{ flex: 1, minWidth: 0 }}>
-          <p className="eyebrow" style={{ margin: '0 0 var(--space-1)' }}>{module.group} / Módulo</p>
-          <h1 id="route-heading" tabIndex={-1} style={{ fontSize: 'var(--text-2xl)', margin: '0 0 var(--space-1)', fontWeight: 800 }}>{module.title}</h1>
+          <p className="eyebrow">{module.group} / Módulo</p>
+          <h1 id="route-heading" tabIndex={-1}>{module.title}</h1>
           <p style={{ margin: 0, fontSize: 'var(--text-sm)', color: 'var(--color-text-muted)', lineHeight: 'var(--leading-relaxed)' }}>{module.description}</p>
         </div>
         <span className="module-state status-chip status-neutral" style={{ whiteSpace: 'nowrap' }}>
@@ -421,7 +388,7 @@ export default function ModuleView({ module, userId, userLabel }: ModuleViewProp
       {module.id === 'ai' && <AiWorkspace userId={userId} />}
 
       {module.id === 'settings' && (
-        <section className="settings-appearance" style={{ marginBottom: 'var(--space-4)' }}>
+        <section className="settings-appearance">
           <div className="settings-appearance-card glass">
             <div>
               <p className="eyebrow">Identidad visual</p>
@@ -439,21 +406,21 @@ export default function ModuleView({ module, userId, userLabel }: ModuleViewProp
         </section>
       )}
 
-      {module.hasLocalForm ? (
+      {module.hasLocalForm && form ? (
         <section className="module-crud glass" aria-labelledby="module-data-title">
-          <div className="module-crud-heading" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--space-3)', flexWrap: 'wrap', marginBottom: 'var(--space-3)' }}>
+          <div className="module-crud-heading">
             <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)' }}>
-              <span aria-hidden="true" style={{ fontSize: 'var(--text-xl)' }}>{MODULE_ICONS[module.id] || '📋'}</span>
+              <span aria-hidden="true" style={{ fontSize: 'var(--text-xl)' }}>{moduleIcon}</span>
               <div>
-                <p className="eyebrow" style={{ margin: '0 0 var(--space-1)' }}>Datos</p>
+                <p className="eyebrow">Datos</p>
                 <h3 id="module-data-title" style={{ margin: 0, fontSize: 'var(--text-lg)', fontWeight: 700 }}>Gestión de {form.recordName}</h3>
               </div>
             </div>
-            <div className="module-crud-tools" style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)', flexWrap: 'wrap' }}>
+            <div className="module-crud-tools">
               {editingId && <span className="module-editing status-chip status-warning" style={{ fontSize: 'var(--text-xs)' }}>Editando</span>}
               <button
                 type="button"
-                className="btn-secondary"
+                className="btn-secondary module-export-button"
                 onClick={handleExportCsv}
                 disabled={records.length === 0}
                 style={{ fontSize: 'var(--text-xs)', padding: 'var(--space-1) var(--space-3)' }}
@@ -487,11 +454,8 @@ export default function ModuleView({ module, userId, userLabel }: ModuleViewProp
             </div>
           </div>
 
-          <p className="module-sync-note" style={{ margin: '0 0 var(--space-3)', fontSize: 'var(--text-xs)', color: 'var(--color-text-subtle)', lineHeight: 'var(--leading-snug)' }}>
-            Este espacio se guarda únicamente en este navegador y usuario. Funciona sin servicios externos ni sincronización remota.
-          </p>
+          <p className="module-sync-note">Este espacio se guarda únicamente en este navegador y usuario. Funciona sin servicios externos ni sincronización remota.</p>
 
-          {/* Mini gráfico de resumen del módulo */}
           {moduleChartData && (
             <div className="module-summary-chart glass-subtle" style={{ marginBottom: 'var(--space-3)', padding: 'var(--space-3)', borderRadius: 'var(--radius-md)', border: '1px solid var(--glass-border)', background: 'var(--glass-granular), var(--glass-bg)' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 'var(--space-2)' }}>
@@ -508,7 +472,6 @@ export default function ModuleView({ module, userId, userLabel }: ModuleViewProp
             </div>
           )}
 
-          {/* Formulario compacto y sticky */}
           <form className="module-form" onSubmit={handleSubmit} noValidate>
             <div className="module-form-grid" style={{ gridTemplateColumns: density === 'compact' ? 'repeat(3, 1fr)' : 'repeat(2, 1fr)' }}>
               {form.fields.map((field) => {
@@ -580,9 +543,9 @@ export default function ModuleView({ module, userId, userLabel }: ModuleViewProp
               })}
             </div>
 
-            {saveError && <p className="module-save-error" role="alert" style={{ margin: 'var(--space-2) 0 0', padding: 'var(--space-2) var(--space-3)', borderRadius: 'var(--radius-sm)', background: 'var(--color-danger-soft)', color: 'var(--color-danger)', border: '1px solid var(--color-danger)', fontSize: 'var(--text-sm)' }}>{saveError}</p>}
+            {saveError && <p className="module-save-error" role="alert">{saveError}</p>}
 
-            <div className="module-form-actions" style={{ display: 'flex', gap: 'var(--space-2)', marginTop: 'var(--space-2)', flexWrap: 'wrap' }}>
+            <div className="module-form-actions">
               <button type="submit" className="btn-primary" style={{ padding: 'var(--space-2) var(--space-4)', fontSize: 'var(--text-sm)' }}>
                 {editingId ? 'Guardar cambios' : `Crear ${form.recordName}`}
               </button>
@@ -590,7 +553,6 @@ export default function ModuleView({ module, userId, userLabel }: ModuleViewProp
             </div>
           </form>
 
-          {/* Registros — grid denso con vista de tarjetas o tabla */}
           <div className="module-records" style={{ marginTop: 'var(--space-4)' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)', marginBottom: 'var(--space-3)', flexWrap: 'wrap' }}>
               <label className="module-search" style={{ flex: 1, minWidth: 200, display: 'flex', flexDirection: 'column', gap: 'var(--space-1)' }}>
@@ -617,7 +579,7 @@ export default function ModuleView({ module, userId, userLabel }: ModuleViewProp
 
             {filteredRecords.length === 0 ? (
               <div className="module-empty-records glass-subtle" style={{ padding: 'var(--space-6)', textAlign: 'center' }}>
-                <span aria-hidden="true" style={{ display: 'inline-flex', width: 48, height: 48, borderRadius: '50%', background: 'var(--color-accent-soft)', color: 'var(--color-accent-strong)', fontSize: 'var(--text-xl)', marginBottom: 'var(--space-3)' }}>{MODULE_ICONS[module.id] || module.label.slice(0, 1)}</span>
+                <span aria-hidden="true" style={{ display: 'inline-flex', width: 48, height: 48, borderRadius: '50%', background: 'var(--color-accent-soft)', color: 'var(--color-accent-strong)', fontSize: 'var(--text-xl)', marginBottom: 'var(--space-3)' }}>{moduleIcon}</span>
                 <h4 style={{ margin: '0 0 var(--space-1)', fontSize: 'var(--text-lg)', fontWeight: 700 }}>{module.emptyTitle}</h4>
                 <p style={{ margin: 0, color: 'var(--color-text-muted)', fontSize: 'var(--text-sm)' }}>{query ? 'No hay coincidencias con tu búsqueda.' : module.emptyDescription}</p>
               </div>
@@ -630,7 +592,7 @@ export default function ModuleView({ module, userId, userLabel }: ModuleViewProp
         </section>
       ) : (
         <section className="module-empty glass-subtle" aria-labelledby="module-empty-title" style={{ padding: 'var(--space-6)', textAlign: 'center' }}>
-          <span className="module-empty-mark" aria-hidden="true" style={{ display: 'inline-flex', width: 56, height: 56, borderRadius: '50%', background: 'var(--color-accent-soft)', color: 'var(--color-accent-strong)', fontSize: 'var(--text-2xl)', marginBottom: 'var(--space-3)' }}>{MODULE_ICONS[module.id] || module.label.slice(0, 1)}</span>
+          <span className="module-empty-mark" aria-hidden="true" style={{ display: 'inline-flex', width: 56, height: 56, borderRadius: '50%', background: 'var(--color-accent-soft)', color: 'var(--color-accent-strong)', fontSize: 'var(--text-2xl)', marginBottom: 'var(--space-3)' }}>{moduleIcon}</span>
           <div>
             <p className="eyebrow" style={{ margin: '0 0 var(--space-1)', fontSize: 'var(--text-xs)', color: 'var(--color-accent-strong)', textTransform: 'uppercase', letterSpacing: '0.08em', fontWeight: 700 }}>Estado de datos</p>
             <h3 id="module-empty-title" style={{ margin: '0 0 var(--space-1)', fontSize: 'var(--text-xl)', fontWeight: 800 }}>{module.emptyTitle}</h3>

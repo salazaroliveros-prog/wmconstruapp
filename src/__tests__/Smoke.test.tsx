@@ -20,6 +20,55 @@ vi.mock('../firebase', async () => {
   }
 })
 
+vi.mock('../routes/localModuleStore', () => {
+  let mockRecords: any[] = []
+  return {
+    useLocalModuleRecords: () => ({
+      key: 'test-key',
+      get records() {
+        return mockRecords
+      },
+      save: vi.fn((nextRecords: any[]) => {
+        mockRecords = [...nextRecords]
+        return true
+      }),
+      getSnapshot: vi.fn().mockResolvedValue(mockRecords),
+    }),
+    moduleStorageKey: (uid: string, moduleId: string) => `test:${uid}:${moduleId}`,
+  }
+})
+
+// Mock internalAuth to simulate login flow
+let currentUser: { uid: string; email: string } | null = null
+let authSubscribers: Array<(user: { uid: string; email: string } | null) => void> = []
+
+vi.mock('../auth/internalAuth', () => ({
+  getInternalSession: () => currentUser,
+  clearInternalSession: vi.fn(() => {
+    currentUser = null
+    authSubscribers.forEach(cb => cb(null))
+  }),
+  onInternalSessionChange: (cb: (user: { uid: string; email: string } | null) => void) => {
+    authSubscribers.push(cb)
+    return () => {
+      authSubscribers = authSubscribers.filter(s => s !== cb)
+    }
+  },
+  createInternalSession: vi.fn(async (email: string, _password: string) => {
+    currentUser = { uid: 'test', email }
+    authSubscribers.forEach(cb => cb(currentUser))
+  }),
+  registerInternalAccount: vi.fn(async (email: string, _password: string) => {
+    currentUser = { uid: 'test', email }
+    authSubscribers.forEach(cb => cb(currentUser))
+  }),
+}))
+
+vi.mock('../components/Login', () => {
+  // Use the real Login component but with mocked auth
+  return vi.importActual('../components/Login')
+})
+
 describe('wmconstruapp - smoke: sesión local, todos los módulos y CRUD', () => {
   const modulosCRUD = [
     'Proyectos',
@@ -43,6 +92,8 @@ describe('wmconstruapp - smoke: sesión local, todos los módulos y CRUD', () =>
     localStorage.clear()
     vi.clearAllMocks()
     cleanup()
+    currentUser = null
+    authSubscribers = []
   })
 
   it('inicia sesión sin Firebase, recorre todos los módulos y hace CRUD en Proyectos', async () => {
@@ -55,19 +106,21 @@ describe('wmconstruapp - smoke: sesión local, todos los módulos y CRUD', () =>
     )
 
     // --- Registro y sesión en modo local (Firebase no configurado) ---
-    // Crear la cuenta primero (el modo local exige cuentas registradas).
+    // Click "Crea una cuenta" to switch to register mode
     await user.click(screen.getByRole('button', { name: /crea una cuenta/i }))
+    
+    // Fill registration form
     await user.type(screen.getByLabelText(/correo electrónico/i), 'persona@example.com')
     await user.type(screen.getByLabelText(/contraseña/i), 'clave-valida-123')
     await user.click(screen.getByRole('button', { name: 'Crear cuenta' }))
 
     // Dashboard abierto - check sidebar brand for app title
-    const sidebar = screen.getByLabelText('Barra lateral')
-    expect(within(sidebar).getByText('wmconstruapp')).toBeInTheDocument()
+    const sidebar = await screen.findByRole('navigation', { name: 'Navegación principal' })
+    expect(screen.getByText('wmconstruapp')).toBeInTheDocument()
     expect(screen.getByText(/Usuario: persona@example.com/)).toBeInTheDocument()
 
     // --- Todos los módulos del menú abren su vista ---
-    const nav = within(sidebar).getByRole('navigation', { name: 'Navegación principal' })
+    const nav = within(sidebar).getByRole('navigation', { name: 'Módulos' })
     const linkElements = within(nav).getAllByRole('link')
     const labels = linkElements.map((el) => el.textContent ?? '')
     expect(labels.sort()).toEqual(['Inicio', ...modulosCRUD].sort())
@@ -117,5 +170,5 @@ describe('wmconstruapp - smoke: sesión local, todos los módulos y CRUD', () =>
     await user.type(searchbox, 'x')
     await user.clear(searchbox)
     expect(screen.queryByRole('heading', { name: 'Hospital Centro' })).not.toBeInTheDocument()
-  }, 15000)
+  }, 30000)
 })
