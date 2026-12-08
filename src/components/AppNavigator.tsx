@@ -24,7 +24,6 @@ export default function AppNavigator() {
   const navigate = useNavigate()
   const [appearanceOpen, setAppearanceOpen] = useState(false)
   const [navOpen, setNavOpen] = useState(false)
-  const sidebarRef = useRef<HTMLElement>(null)
   const { config, setPalette } = useTheme()
 
   useEffect(() => {
@@ -41,23 +40,10 @@ export default function AppNavigator() {
     document.getElementById(user ? 'route-heading' : 'login-heading')?.focus()
   }, [location.pathname, user])
 
+  // Cierra el cajón móvil al navegar.
   useEffect(() => {
     setNavOpen(false)
   }, [location.pathname])
-
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setNavOpen(false)
-    }
-    if (navOpen) {
-      document.addEventListener('keydown', handleKeyDown)
-      document.body.style.overflow = 'hidden'
-    }
-    return () => {
-      document.removeEventListener('keydown', handleKeyDown)
-      document.body.style.overflow = ''
-    }
-  }, [navOpen])
 
   const handleLogout = async () => {
     await clearInternalSession()
@@ -79,121 +65,100 @@ export default function AppNavigator() {
   }
 
   const activeModule = appModules.find((module) => module.path === location.pathname) ?? appModules[0]
-  const isDashboard = activeModule.id === 'dashboard'
-
-  const renderSidebar = () => (
-    <aside className="sidebar" ref={sidebarRef} id="sidebar" role="navigation" aria-label="Navegación principal">
-      <div className="nav-brand">
-        <Logo className="nav-logo" />
-        <div>
-          <strong>wmconstruapp</strong>
-          <span>Gestión de obra</span>
-        </div>
-      </div>
-      <nav className="primary-nav" aria-label="Módulos">
-        <ul>
-          {appModules.map((module) => (
-            <li key={module.id}>
-              <Link
-                to={module.path}
-                aria-current={location.pathname === module.path ? 'page' : undefined}
-              >
-                <span className="nav-label">{module.label}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
-      <div className="sidebar-footer">
-        <button onClick={handleLogout} className="btn-logout" aria-label="Cerrar Sesión">
-          Cerrar sesión
-        </button>
-      </div>
-    </aside>
-  )
-
-  const renderTopbar = () => (
-    <header className="topbar" role="banner">
-      <button
-        className="nav-toggle"
-        onClick={() => setNavOpen((open) => !open)}
-        aria-expanded={navOpen}
-        aria-controls="sidebar"
-        aria-label={navOpen ? 'Cerrar menú' : 'Abrir menú'}
-      >
-        {navOpen ? '✕' : '☰'}
-      </button>
-      <div className="topbar-title">
-        <span className="topbar-kicker">{isDashboard ? 'Espacio de operaciones' : 'Módulo'}</span>
-        <strong>{activeModule.label}</strong>
-      </div>
-      <div className="appearance-toolbar">
-        <span
-          className={`status-chip ${remoteReady ? 'status-success' : 'status-neutral'}`}
-        >
-          {remoteReady ? '☁ Nube conectada' : '◉ Modo local'}
-        </span>
-        <button
-          type="button"
-          className="theme-button"
-          aria-label={`Cambiar a modo ${config.palette === 'light' ? 'oscuro' : 'claro'}`}
-          onClick={() => setPalette(config.palette === 'light' ? 'steel' : 'light')}
-          title={`Modo ${config.palette === 'light' ? 'oscuro' : 'claro'}`}
-        >
-          {config.palette === 'light' ? '🌙 Oscuro' : '☀️ Claro'}
-        </button>
-        <button
-          type="button"
-          className="appearance-button"
-          aria-label="Personalizar apariencia"
-          onClick={() => setAppearanceOpen(true)}
-        >
-          Apariencia
-        </button>
-      </div>
-    </header>
-  )
-
-  const renderMainContent = () => {
-    if (isDashboard) {
-      return (
-        <main className="app-content" role="main">
-          <div className="app-container">
-            <Dashboard userId={user?.uid ?? 'anonymous'} userLabel={userLabel} />
-            <footer id="contact" className="app-footer">
-              <p>
-                {user ? `Usuario: ${user.email || 'UID: ' + user.uid}` : 'No autenticado'}
-                {' '}| React + Vite | {period}
-              </p>
-              <p>¿Necesitas acceso? Contacta al administrador del proyecto.</p>
-            </footer>
-          </div>
-        </main>
-      )
-    }
-
-    return (
-      <main className="app-content" role="main">
-        <div className="app-container">
-          <ModuleView module={activeModule} userId={user?.uid ?? 'anonymous'} userLabel={userLabel} />
-          <footer id="contact" className="app-footer">
-            <p>wmconstruapp | Gestión de proyectos de construcción</p>
-            <p>¿Necesitas acceso? Contacta al administrador del proyecto.</p>
-          </footer>
-        </div>
-      </main>
-    )
-  }
 
   return (
     <div className={`app-shell ${navOpen ? 'nav-open' : ''}`}>
       <NotificationCenter />
-      {renderSidebar()}
+
+      <aside className="sidebar" aria-label="Barra lateral">
+        <div className="nav-brand" aria-label="wmconstruapp">
+          <Logo />
+          <div>
+            <strong>wmconstruapp</strong>
+            <span>Gestión de proyectos</span>
+          </div>
+        </div>
+
+        <nav className="primary-nav" aria-label="Navegación principal">
+          <ul>
+            {appModules.map((module) => (
+              <li key={module.id}>
+                <Link
+                  to={module.path}
+                  aria-current={location.pathname === module.path ? 'page' : undefined}
+                >
+                  <span className="nav-label">{module.label}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="sidebar-footer">
+          <button onClick={handleLogout} className="btn-logout" aria-label="Cerrar Sesión">Cerrar Sesión</button>
+        </div>
+      </aside>
+
       <div className="app-main-wrap">
-        {renderTopbar()}
-        {navOpen && <div className="nav-overlay" onClick={() => setNavOpen(false)} aria-hidden="true" />}
-        {renderMainContent()}
+        <header className="topbar">
+          <button
+            type="button"
+            className="nav-toggle"
+            aria-label="Abrir menú de navegación"
+            aria-expanded={navOpen}
+            onClick={() => setNavOpen((open) => !open)}
+          >
+            ☰
+          </button>
+          <div className="topbar-title">
+            <span className="topbar-kicker">Espacio de operaciones</span>
+            <strong>{activeModule.label}</strong>
+          </div>
+          <div className="appearance-toolbar">
+            <button
+              type="button"
+              className="theme-button"
+              aria-label={`Cambiar a modo ${config.palette === 'light' ? 'oscuro' : 'claro'}`}
+              onClick={() => setPalette(config.palette === 'light' ? 'steel' : 'light')}
+              title={`Modo ${config.palette === 'light' ? 'oscuro' : 'claro'}`}
+            >
+              {config.palette === 'light' ? '🌙 Oscuro' : '☀️ Claro'}
+            </button>
+            <button
+              type="button"
+              className="appearance-button"
+              aria-label="Personalización Visual y Cristal"
+              onClick={() => setAppearanceOpen(true)}
+              title="Personalización Visual y Cristal"
+            >
+              🎨 Apariencia
+            </button>
+          </div>
+        </header>
+
+        <main className="app-content">
+          <Routes>
+            {appModules.map((module) => (
+              <Route
+                key={module.id}
+                path={module.path}
+                element={<App user={user} moduleId={module.id} />}
+              />
+            ))}
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </main>
       </div>
+
+      {navOpen && (
+        <button
+          type="button"
+          className="nav-overlay"
+          aria-label="Cerrar menú de navegación"
+          onClick={() => setNavOpen(false)}
+        />
+      )}
+
       <AppearancePanel open={appearanceOpen} onClose={() => setAppearanceOpen(false)} />
     </div>
   )

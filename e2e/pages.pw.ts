@@ -95,9 +95,7 @@ test.describe('Módulos cargan tras iniciar sesión', () => {
     if ((await toggle.isVisible()) && (await toggle.getAttribute('aria-expanded')) !== 'true') {
       await toggle.click()
     }
-    // Re-evaluar los enlaces en cada iteración: navegar entre módulos re-monta el DOM
-    // y una lista capturada antes se vuelve stale (especialmente en móvil).
-    const link = nav.getByRole('link').nth(i)
+    const link = links.nth(i)
     const label = await link.textContent()
     if (!label || label === 'Cerrar Sesión') continue
     // force: true evita que las transiciones de hover del nav (transform)

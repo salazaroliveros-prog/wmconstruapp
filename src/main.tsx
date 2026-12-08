@@ -16,6 +16,8 @@ import '@fontsource/space-mono/400.css'
 import '@fontsource/space-mono/700.css'
 
 import './index.css'
+import './theme/theme.css'
+import './theme/refactor.css'
 
 const root = ReactDOM.createRoot(document.getElementById('root')!)
 root.render(
