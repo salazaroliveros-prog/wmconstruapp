@@ -1,8 +1,10 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { useAllModuleRecords } from './useAllModuleRecords'
 import { exportCategories } from '../domain/exportCatalog'
 import { downloadCsv, downloadJson, printDocument } from '../lib/export'
+import { createBackup, downloadBackup, pickBackupFile, restoreFromFile } from '../lib/backup'
 import { formatNumber } from '../lib/format'
+import { pushNotification } from '../lib/notifications'
 
 interface ExportCenterProps {
   userId: string
@@ -14,6 +16,7 @@ interface ExportCenterProps {
  */
 export default function ExportCenter({ userId }: ExportCenterProps) {
   const byModule = useAllModuleRecords(userId)
+  const [restoring, setRestoring] = useState(false)
 
   const categories = useMemo(
     () =>
@@ -51,6 +54,46 @@ export default function ExportCenter({ userId }: ExportCenterProps) {
     })
   }
 
+  const handleBackup = async () => {
+    try {
+      const backup = await createBackup(userId)
+      downloadBackup(backup)
+      pushNotification({
+        type: 'success',
+        title: 'Backup completado',
+        message: `${backup.metadata.totalRecords} registros en ${backup.metadata.modulesCount} módulos guardados.`,
+      })
+    } catch (error) {
+      pushNotification({
+        type: 'error',
+        title: 'Error en backup',
+        message: error instanceof Error ? error.message : 'No se pudo crear el backup',
+      })
+    }
+  }
+
+  const handleRestore = async () => {
+    setRestoring(true)
+    try {
+      const backup = await pickBackupFile()
+      await restoreFromFile(userId, backup, { mode: 'local' })
+      // Trigger reload
+      window.dispatchEvent(new Event('wmconstruapp:records-change'))
+    } catch (error) {
+      if (error instanceof Error && error.message !== 'Cancelado') {
+        pushNotification({
+          type: 'error',
+          title: 'Error en restauración',
+          message: error.message,
+        })
+      }
+    } finally {
+      setRestoring(false)
+    }
+  }
+
+  const totalRecords = categories.reduce((sum, c) => sum + c.count, 0)
+
   return (
     <section className="export-center" aria-labelledby="export-center-title">
       <div className="module-section-heading">
@@ -58,12 +101,41 @@ export default function ExportCenter({ userId }: ExportCenterProps) {
           <p className="eyebrow">Exportación</p>
           <h3 id="export-center-title">Centro de informes</h3>
         </div>
-        <span className="module-user">CSV · JSON · PDF</span>
+        <span className="module-user">CSV · JSON · PDF · Backup</span>
       </div>
       <p className="module-sync-note">
         Genera documentos con membrete a partir de los datos locales de cada módulo. CSV para hojas de cálculo,
         JSON para integraciones y PDF mediante impresión (Guardar como PDF).
       </p>
+
+      {/* Backup/Restore Section */}
+      <div className="backup-section glass-subtle" style={{ marginBottom: 'var(--space-4)', padding: 'var(--space-4)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--glass-border)' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 'var(--space-3)', marginBottom: 'var(--space-3)' }}>
+          <div>
+            <h4 style={{ margin: '0 0 var(--space-1)', fontSize: 'var(--text-base)', fontWeight: 700 }}>💾 Backup / Restauración completa</h4>
+            <p style={{ margin: 0, fontSize: 'var(--text-sm)', color: 'var(--color-text-muted)' }}>
+              {totalRecords} registros totales en {categories.filter(c => c.count > 0).length} módulos con datos
+            </p>
+          </div>
+          <div style={{ display: 'flex', gap: 'var(--space-2)' }}>
+            <button type="button" className="btn-secondary" onClick={handleBackup} disabled={totalRecords === 0}>
+              💾 Crear Backup (JSON)
+            </button>
+            <button type="button" className="btn-primary" onClick={handleRestore} disabled={restoring}>
+              {restoring ? '⏳ Restaurando...' : '📥 Restaurar desde archivo'}
+            </button>
+          </div>
+        </div>
+        <details style={{ fontSize: 'var(--text-xs)', color: 'var(--color-text-muted)' }}>
+          <summary style={{ cursor: 'pointer', marginBottom: 'var(--space-1)' }}>Más información</summary>
+          <ul style={{ margin: 0, paddingLeft: 'var(--space-4)' }}>
+            <li>El backup incluye todos los módulos con datos (proyectos, presupuestos, gastos, cronograma, etc.)</li>
+            <li>El archivo JSON se puede guardar en tu computadora o nube para respaldo</li>
+            <li>Al restaurar, se sobrescriben los datos actuales con los del backup</li>
+            <li>Funciona en modo local y sincroniza con Firebase si está configurado</li>
+          </ul>
+        </details>
+      </div>
 
       <div className="export-grid">
         {categories.map(({ category, count }) => (

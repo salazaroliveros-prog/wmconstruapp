@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { MemoryRouter } from 'react-router-dom'
 import ModuleView from '../routes/ModuleView'
 import { appModules } from '../routes/moduleCatalog'
 
@@ -24,6 +25,14 @@ vi.mock('../routes/localModuleStore', () => {
 
 const projectModule = appModules.find((module) => module.id === 'projects')!
 
+const renderModuleView = (module: typeof projectModule, userId = 'test-user', userLabel = 'persona@example.com') => {
+  return render(
+    <MemoryRouter initialEntries={['/projects']}>
+      <ModuleView module={module} userId={userId} userLabel={userLabel} />
+    </MemoryRouter>
+  )
+}
+
 describe('ModuleView local CRUD', () => {
   beforeEach(() => {
     cleanup()
@@ -32,7 +41,7 @@ describe('ModuleView local CRUD', () => {
 
   it('rejects required fields and progress above 100 percent', async () => {
     const user = userEvent.setup()
-    render(<ModuleView module={projectModule} userId="test-user" userLabel="persona@example.com" />)
+    renderModuleView(projectModule)
 
     await user.click(screen.getByRole('button', { name: 'Crear proyecto' }))
     expect(screen.getByRole('alert')).toHaveTextContent('Completa los campos requeridos')
@@ -41,7 +50,6 @@ describe('ModuleView local CRUD', () => {
     await user.type(screen.getByLabelText(/Código/i), 'HC-001')
     await user.type(screen.getByLabelText(/Cliente/i), 'Municipalidad')
     await user.type(screen.getByLabelText(/Ubicación/i), 'Zona 1')
-    await user.type(screen.getByLabelText(/Presupuesto/i), '250000')
     await user.type(screen.getByLabelText(/Avance/i), '101')
     await user.click(screen.getByRole('button', { name: 'Crear proyecto' }))
 
@@ -50,13 +58,12 @@ describe('ModuleView local CRUD', () => {
 
   it('creates, searches, edits and deletes a project record', async () => {
     const user = userEvent.setup()
-    render(<ModuleView module={projectModule} userId="test-user" userLabel="persona@example.com" />)
+    renderModuleView(projectModule)
 
     await user.type(screen.getByLabelText(/Nombre del proyecto/i), 'Hospital Central')
     await user.type(screen.getByLabelText(/Código/i), 'HC-001')
     await user.type(screen.getByLabelText(/Cliente/i), 'Municipalidad')
     await user.type(screen.getByLabelText(/Ubicación/i), 'Zona 1')
-    await user.type(screen.getByLabelText(/Presupuesto/i), '250000')
     await user.type(screen.getByLabelText(/Avance/i), '35')
     await user.click(screen.getByRole('button', { name: 'Crear proyecto' }))
 

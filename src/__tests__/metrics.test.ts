@@ -13,10 +13,14 @@ describe('domain/metrics', () => {
   it('calcula KPIs consolidados y actividad reciente', () => {
     const byModule = {
       projects: [
-        rec('p1', { name: 'Torre Norte', budget: '1000000', progress: '40' }, '2026-12-05T10:00:00.000Z'),
-        rec('p2', { name: 'Edificio Sur', budget: '500000', progress: '60' }, '2026-12-04T10:00:00.000Z'),
+        rec('p1', { name: 'Torre Norte', progress: '40' }, '2026-12-05T10:00:00.000Z'),
+        rec('p2', { name: 'Edificio Sur', progress: '60' }, '2026-12-04T10:00:00.000Z'),
       ],
       expenses: [rec('e1', { concept: 'Cemento', amount: '200000', status: 'Aprobado' })],
+      budgets: [
+        rec('b1', { project: 'Torre Norte', unitPrice: '1000000', quantity: '1', status: 'Aprobado' }),
+        rec('b2', { project: 'Edificio Sur', unitPrice: '500000', quantity: '1', status: 'Aprobado' }),
+      ],
       quotes: [
         rec('q1', { client: 'Cliente A', amount: '50000', status: 'Aprobada' }),
         rec('q2', { client: 'Cliente B', amount: '30000', status: 'Enviada' }),
@@ -33,6 +37,7 @@ describe('domain/metrics', () => {
 
     expect(metrics.hasProjects).toBe(true)
     expect(metrics.activeProjects).toBe(2)
+    // totalBudget ahora viene de partidas APU aprobadas
     expect(metrics.totalBudget).toBe(1500000)
     expect(metrics.avgProgress).toBe(50)
     expect(metrics.quotes.total).toBe(2)
