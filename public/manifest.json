@@ -1,12 +1,12 @@
 {
-  "id": "/wmconstruapp/",
+  "id": "/",
   "name": "wmconstruapp | Gestión de Proyectos",
   "short_name": "wmconstruapp",
   "description": "Aplicación de gestión de proyectos de construcción",
   "lang": "es",
   "dir": "ltr",
-  "start_url": "/wmconstruapp/",
-  "scope": "/wmconstruapp/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],
   "background_color": "#0b1016",
@@ -32,6 +32,28 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    },
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "screenshot-wide.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "wmconstruapp - Tablero de control de proyectos de construcción"
+    },
+    {
+      "src": "screenshot-narrow.png",
+      "sizes": "750x1334",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "wmconstruapp - Vista móvil de gestión de obra"
     }
   ]
 }

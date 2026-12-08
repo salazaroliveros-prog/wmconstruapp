@@ -9,14 +9,14 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon-*.png', 'apple-touch-icon.png'],
       manifest: {
-        id: '/wmconstruapp/',
+        id: '/',
         name: 'wmconstruapp | Gestión de Proyectos',
         short_name: 'wmconstruapp',
         description: 'Aplicación de gestión de proyectos de construcción',
         lang: 'es',
         dir: 'ltr',
-        start_url: '/wmconstruapp/',
-        scope: '/wmconstruapp/',
+        start_url: './',
+        scope: './',
         display: 'standalone',
         display_override: ['standalone', 'minimal-ui'],
         background_color: '#0b1016',
@@ -26,22 +26,28 @@ export default defineConfig({
         prefer_related_applications: false,
         icons: [
           {
-            src: '/wmconstruapp/icon-192.png',
+            src: 'icon-192.png',
             sizes: '192x192',
             type: 'image/png',
             purpose: 'any',
           },
           {
-            src: '/wmconstruapp/icon-512.png',
+            src: 'icon-512.png',
             sizes: '512x512',
             type: 'image/png',
             purpose: 'any',
           },
           {
-            src: '/wmconstruapp/icon-512.png',
+            src: 'icon-512.png',
             sizes: '512x512',
             type: 'image/png',
             purpose: 'maskable',
+          },
+          {
+            src: 'apple-touch-icon.png',
+            sizes: '180x180',
+            type: 'image/png',
+            purpose: 'any',
           },
         ],
       },
@@ -83,7 +89,7 @@ export default defineConfig({
             },
           },
         ],
-        navigateFallback: '/wmconstruapp/index.html',
+        navigateFallback: './index.html',
         navigateFallbackDenylist: [/^\/api/, /^\/__/],
       },
       devOptions: {
@@ -92,9 +98,8 @@ export default defineConfig({
       },
     }),
   ],
-  // GitHub Pages project site is served under /wmconstruapp/.
-  // Override with VITE_BASE_PATH when deploying to a different path.
-  base: process.env.VITE_BASE_PATH || '/wmconstruapp/',
+  // GitHub Pages sirve desde la raíz del sitio. Override con VITE_BASE_PATH si se despliega bajo una ruta distinta.
+  base: process.env.VITE_BASE_PATH || '/',
   build: {
     outDir: 'dist',
     assetsDir: 'assets',
