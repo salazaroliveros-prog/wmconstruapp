@@ -76,9 +76,11 @@ jobs:
       # Genera el token en: Firebase Console > Project Settings > General > Actions
       - name: Deploy Firestore rules
         if: env.FIREBASE_TOKEN != ''
-        run: firebase deploy --only firestore:rules
         env:
           FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
+          VITE_FIREBASE_PROJECT_ID: ${{ secrets.VITE_FIREBASE_PROJECT_ID }}
+        run: |
+          firebase deploy --only firestore:rules --project "${VITE_FIREBASE_PROJECT_ID}"
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
