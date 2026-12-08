@@ -252,29 +252,6 @@ export default function Dashboard({ userId, userLabel }: DashboardProps) {
           </div>
         </article>
 
-        <article className="surface-card performance-card">
-          <div className="card-heading">
-            <div>
-              <p className="eyebrow">Rendimiento</p>
-              <h2>Avance general</h2>
-            </div>
-            <strong className="metric-value" style={{ fontSize: 'var(--text-2xl)', fontWeight: 800, color: kpi.trendColor === 'danger' ? 'var(--color-danger)' : kpi.trendColor === 'success' ? 'var(--color-success)' : kpi.trendColor === 'warning' ? 'var(--color-warning)' : 'var(--color-text)', lineHeight: 'var(--leading-tight)', transition: 'color var(--duration-base) var(--ease-fluid)' }}>{kpi.value}</strong>
-            {kpi.sparkline && kpi.sparkline.length > 0 && (
-              <div style={{ height: 28, margin: 'var(--space-1) 0', opacity: hoveredKpi === kpi.key ? 1 : 0.6, transition: 'opacity var(--duration-fast) var(--ease-fluid)' }}>
-                <Sparkline
-                  data={kpi.sparkline}
-                  color={kpi.trendColor === 'danger' ? 'var(--color-danger)' : kpi.trendColor === 'success' ? 'var(--color-success)' : 'var(--color-accent)'}
-                  height={28}
-                  showArea={true}
-                  showPoints={hoveredKpi === kpi.key}
-                />
-              </div>
-            )}
-            <div className="metric-footer" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 'auto', paddingTop: 'var(--space-1)' }}>
-              <span className="metric-trend" style={{ fontSize: 'var(--text-xs)', color: kpi.trendColor === 'danger' ? 'var(--color-danger)' : kpi.trendColor === 'success' ? 'var(--color-success)' : kpi.trendColor === 'warning' ? 'var(--color-warning)' : 'var(--color-text-subtle)' }}>{kpi.trend}</span>
-            </div>
-          </article>
-        ))}
 
         {/* Performance card — inline donut + progress + mini donuts */}
         <article className="surface-card performance-card glass-hover" style={{ gridColumn: 'span 6', display: 'flex', flexDirection: 'column', gap: 'var(--space-3)' }}>
