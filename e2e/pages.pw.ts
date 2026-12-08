@@ -86,20 +86,23 @@ test.describe('Módulos cargan tras iniciar sesión', () => {
   await page.getByRole('button', { name: 'Crear cuenta' }).click()
 
   const nav = page.getByRole('navigation', { name: 'Navegación principal' })
-  const links = nav.getByRole('link')
 
   // Recorrer cada módulo del menú y validar que su vista abre con su título y estado vacío
-  const count = await links.count()
+  const count = await nav.getByRole('link').count()
   for (let i = 0; i < count; i++) {
     // En móvil la navegación es un cajón: abrirlo antes de pulsar cada enlace.
     const toggle = page.locator('.nav-toggle')
     if ((await toggle.isVisible()) && (await toggle.getAttribute('aria-expanded')) !== 'true') {
       await toggle.click()
     }
-    const link = links.nth(i)
+    // Re-evaluar los enlaces en cada iteración: navegar entre módulos re-monta el DOM
+    // y una lista capturada antes se vuelve stale (especialmente en móvil).
+    const link = nav.getByRole('link').nth(i)
     const label = await link.textContent()
     if (!label || label === 'Cerrar Sesión') continue
-    await link.click()
+    // force: true evita que las transiciones de hover del nav (transform)
+    // marquen el elemento como "no estable" en headless móvil.
+    await link.click({ force: true })
     await page.waitForLoadState("networkidle")
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible()
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()

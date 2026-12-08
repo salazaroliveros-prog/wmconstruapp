@@ -106,6 +106,18 @@ export default defineConfig({
         assetFileNames: 'assets/[name]-[hash][extname]',
         chunkFileNames: 'assets/[name]-[hash].js',
         entryFileNames: 'assets/index-[hash].js',
+        // Code-splitting: separa librerías pesadas y módulos grandes del chunk
+        // principal para reducir el tamaño de la carga inicial.
+        manualChunks: (id) => {
+          if (id.includes('node_modules')) {
+            if (/firebase/.test(id)) return 'vendor-firebase'
+            if (/react|react-dom|react-router-dom/.test(id)) return 'vendor-react'
+            return 'vendor'
+          }
+          if (/src\/ai\//.test(id)) return 'chunk-ai'
+          if (/\/src\/components\/charts\//.test(id) || /InlineChart/.test(id)) return 'chunk-charts'
+          return undefined
+        },
       },
     },
   },

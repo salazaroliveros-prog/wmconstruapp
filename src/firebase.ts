@@ -1,6 +1,12 @@
 import { initializeApp, type FirebaseApp } from 'firebase/app'
 import { getAuth, type Auth } from 'firebase/auth'
-import { initializeFirestore, getFirestore, type Firestore, type FirestoreSettings } from 'firebase/firestore'
+import {
+  initializeFirestore,
+  getFirestore,
+  type Firestore,
+  type FirestoreSettings,
+  enableIndexedDbPersistence,
+} from 'firebase/firestore'
 
 /**
  * Variables de entorno requeridas para conectar con Firebase.
@@ -69,6 +75,14 @@ export const initializeFirebase = (): { app: FirebaseApp; auth: Auth; db: Firest
     auth = getAuth(app)
     // Usar initializeFirestore para aplicar settings al crear la instancia
     db = initializeFirestore(app, firestoreSettings)
+
+    // Persistencia offline (localCache / IndexedDB): permite leer y escribir
+    // sin conexión y sincroniza al recuperar la red. Se lanza sin bloquear la
+    // inicialización síncrona; se ignora si el entorno no lo soporta o si otra
+    // pestaña ya tiene la persistencia activa.
+    void enableIndexedDbPersistence(db).catch(() => {
+      // Persistencia no disponible; la app sigue funcionando solo en línea.
+    })
   }
 
   return { app: app!, auth: auth!, db: db! }

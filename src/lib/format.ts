@@ -6,11 +6,20 @@
 
 const LOCALE = 'es-GT'
 
-/** Convierte un valor crudo (string) a número finito; 0 si no es numérico. */
+/** Convierte un valor crudo (string) a número finito; 0 si no es numérico.
+ * Soporta el formato es-GT: miles con punto y decimales con coma
+ * (ej. "1.200,50"), el formato punto-decimal ("1234.5") y enteros simples.
+ */
 export const toNumber = (raw: string | number | null | undefined): number => {
   if (typeof raw === 'number') return Number.isFinite(raw) ? raw : 0
   if (!raw) return 0
-  const normalized = raw.replace(/\s/g, '').replace(',', '.')
+  let normalized = raw.replace(/\s/g, '')
+  // Formato es-GT: "1.200,50" -> quita puntos de miles y convierte coma decimal.
+  if (normalized.includes('.') && normalized.includes(',')) {
+    normalized = normalized.replace(/\./g, '').replace(',', '.')
+  } else if (normalized.includes(',') && !normalized.includes('.')) {
+    normalized = normalized.replace(',', '.')
+  }
   const value = Number(normalized)
   return Number.isFinite(value) ? value : 0
 }

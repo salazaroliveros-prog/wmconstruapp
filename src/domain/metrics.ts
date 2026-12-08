@@ -87,8 +87,15 @@ export const computeDashboardMetrics = (
   const invoices = byModule.invoices ?? []
 
   const totalBudget = projects.reduce((sum, project) => sum + fieldNumber(project, 'budget'), 0)
+  /** Costo ejecutado de partidas APU: cantidad × precio unitario × (1 + factor desperdicio). */
+  const budgetExecuted = budgets.reduce((sum, record) => {
+    const quantity = fieldNumber(record, 'quantity') || 0
+    const unitPrice = fieldNumber(record, 'unitPrice') || 0
+    const wasteFactor = fieldNumber(record, 'wasteFactor') || 0
+    return sum + quantity * unitPrice * (1 + wasteFactor / 100)
+  }, 0)
   const executedBudget =
-    sumField(expenses, 'amount') + sumField(invoices, 'amount') + sumField(budgets, 'unitPrice')
+    sumField(expenses, 'amount') + sumField(invoices, 'amount') + budgetExecuted
   const availableBudget = Math.max(totalBudget - executedBudget, 0)
   const executionRate = totalBudget > 0 ? Math.min((executedBudget / totalBudget) * 100, 100) : 0
 

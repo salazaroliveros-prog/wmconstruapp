@@ -4,7 +4,7 @@
  * - Sin Firebase: lee localStorage y escucha cambios (storage + evento interno).
  */
 import { useEffect, useState } from 'react'
-import { doc, onSnapshot, getDoc } from 'firebase/firestore'
+import { doc, onSnapshot, getDoc, setDoc } from 'firebase/firestore'
 import { getDbInstance } from '../firebase'
 import { moduleForms } from './moduleCatalog'
 import { moduleStorageKey, type LocalModuleRecord } from './localModuleStore'
@@ -96,8 +96,69 @@ export const useAllModuleRecords = (uid: string): AllModuleRecords => {
 
       setupSubscriptions()
 
+      // Cuando se recupera la conexión, sube a Firestore los cambios que se
+      // guardaron solo en localStorage mientras se estuvo offline.
+      /** Fusiona dos arrays de registros por `id`, conservando el de `updatedAt` más reciente. */
+      const mergeRecords = (remote: LocalModuleRecord[], local: LocalModuleRecord[]): LocalModuleRecord[] => {
+        const byId = new Map<string, LocalModuleRecord>()
+        for (const record of [...remote, ...local]) {
+          const existing = byId.get(record.id)
+          if (!existing) {
+            byId.set(record.id, record)
+            continue
+          }
+          const tRemote = new Date(existing.updatedAt).getTime() || 0
+          const tCandidate = new Date(record.updatedAt).getTime() || 0
+          if (tCandidate > tRemote) {
+            byId.set(record.id, record)
+          }
+        }
+        return [...byId.values()].sort(
+          (a, b) => (new Date(b.updatedAt).getTime() || 0) - (new Date(a.updatedAt).getTime() || 0)
+        )
+      }
+
+      const flushLocalToFirestore = async (): Promise<void> => {
+        const db = getDbInstance()
+        if (!db) return
+        for (const moduleId of moduleIds) {
+          const key = moduleStorageKey(uid, moduleId)
+          const raw = localStorage.getItem(key)
+          if (!raw) continue
+          let localRecords: LocalModuleRecord[]
+          try {
+            localRecords = JSON.parse(raw)
+          } catch {
+            continue
+          }
+          if (!Array.isArray(localRecords) || localRecords.length === 0) continue
+          try {
+            const docRef = doc(db, 'moduleStates', key)
+            // Leer la versión remota para hacer un merge fino (no sobrescribir
+            // cambios hechos en otro dispositivo mientras se estuvo offline).
+            const remoteSnapshot = await withFirestoreRetry(() => getDoc(docRef))
+            const remoteRecords: LocalModuleRecord[] = remoteSnapshot.exists()
+              && Array.isArray(remoteSnapshot.data()?.records)
+              ? (remoteSnapshot.data().records as LocalModuleRecord[])
+              : []
+            const merged = mergeRecords(remoteRecords, localRecords)
+            await withFirestoreRetry(() =>
+              setDoc(docRef, { records: merged, updatedAt: new Date().toISOString() }, { merge: true })
+            )
+          } catch {
+            // Reintento diferido: se volverá a disparar en el próximo evento online.
+          }
+        }
+      }
+
+      const handleOnline = (): void => {
+        void flushLocalToFirestore()
+      }
+      window.addEventListener('online', handleOnline)
+
       return () => {
         mounted = false
+        window.removeEventListener('online', handleOnline)
         unsubscribers.forEach((unsubscribe) => unsubscribe())
       }
     }

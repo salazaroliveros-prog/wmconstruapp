@@ -173,7 +173,7 @@ export default function Dashboard({ userId, userLabel }: DashboardProps) {
           </div>
           <div className="hero-copy" style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 'var(--space-1)' }}>
             <p className="eyebrow" style={{ margin: 0, fontSize: 'var(--text-xs)', color: 'var(--brand-gold-soft)', textTransform: 'uppercase', letterSpacing: '0.08em', fontWeight: 700 }}>Resumen ejecutivo</p>
-            <h2 style={{ margin: 0, fontSize: 'var(--text-2xl)', fontWeight: 800, lineHeight: 'var(--leading-tight)' }}>Bienvenido a wmconstruapp</h2>
+            <h1 id="route-heading" tabIndex={-1} style={{ margin: 0, fontSize: 'var(--text-2xl)', fontWeight: 800, lineHeight: 'var(--leading-tight)' }}>Bienvenido a wmconstruapp</h1>
             <p style={{ margin: 0, fontSize: 'var(--text-base)', color: 'rgba(247,249,252,0.85)', lineHeight: 'var(--leading-relaxed)' }}>Tu herramienta integral para la gestión de proyectos de construcción.</p>
           </div>
           <div className="cta-buttons" style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-2)', marginTop: 'var(--space-2)' }}>

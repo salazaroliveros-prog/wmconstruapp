@@ -114,9 +114,9 @@ export default function DataTable<T extends Record<string, unknown>>({
   const allSelected = sortedData.length > 0 && sortedData.every((row) => selection.has(String(row[keyField])))
   const someSelected = sortedData.length > 0 && sortedData.some((row) => selection.has(String(row[keyField])))
 
-  const padding = density === 'compact' ? 'var(--space-2) var(--space-3)' : 'var(--space-2) var(--space-3)'
+  const padding = 'var(--space-2) var(--space-3)'
   const fontSize = density === 'compact' ? 'var(--text-xs)' : 'var(--text-sm)'
-  const headerFontSize = density === 'compact' ? 'var(--text-xs)' : 'var(--text-xs)'
+  const headerFontSize = 'var(--text-xs)'
 
   if (data.length === 0) {
     return (

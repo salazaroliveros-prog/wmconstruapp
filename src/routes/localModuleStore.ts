@@ -124,9 +124,9 @@ export const useLocalModuleRecords = (uid: string, moduleId: string) => {
             { merge: true },
           )
         )
-        setRecords(nextRecords)
-        window.dispatchEvent(new Event(RECORDS_CHANGE_EVENT))
-        return true
+        // Espejo local siempre actualizado: lecturas en otras pestañas/hooks
+        // (useAllModuleRecords) ven el dato inmediatamente tras escribir.
+        return writeToLocalStorage(key, nextRecords, setRecords)
       } catch (error) {
         console.warn('[useLocalModuleRecords] Firestore write failed after retries, falling back to localStorage:', error)
         return writeToLocalStorage(key, nextRecords, setRecords)

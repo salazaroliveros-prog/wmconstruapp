@@ -32,11 +32,18 @@ export default function CashFlowChart({ data, ariaLabel = 'Flujo de efectivo' }:
           <div
             key={item.label}
             className={`cash-col ${active === index ? 'is-active' : ''}`}
+            style={{ position: 'relative' }}
             onMouseEnter={() => setActive(index)}
             onMouseLeave={() => setActive(null)}
           >
             {active === index && (
-              <div className="cash-tooltip">
+              <div
+                className="cash-tooltip"
+                style={{
+                  marginBottom: 'var(--space-2)',
+                  padding: 'var(--space-1) var(--space-2)',
+                }}
+              >
                 <strong>{item.label}</strong>
                 <span>Ingresos: {formatCurrency(item.income)}</span>
                 <span>Gastos: {formatCurrency(item.expense)}</span>

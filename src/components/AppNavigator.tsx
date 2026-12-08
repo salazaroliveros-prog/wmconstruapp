@@ -135,7 +135,7 @@ export default function AppNavigator() {
               <Route
                 key={module.id}
                 path={module.path}
-                element={<App user={user} moduleId={module.id} />}
+                element={<App user={user} moduleId={module.id} shell={false} />}
               />
             ))}
             <Route path="*" element={<Navigate to="/" replace />} />

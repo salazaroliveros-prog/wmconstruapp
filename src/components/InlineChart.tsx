@@ -1,5 +1,11 @@
 import { useState, type CSSProperties } from 'react'
 
+/** Contador monolítico para evitar ids de gradiente SVG duplicados cuando
+ * hay varias sparklines en el mismo documento (ids duplicados rompen el
+ * renderizado de gradientes en algunos navegadores). */
+let gradientCounter = 0
+const nextGradientId = (): string => `sparkline-${gradientCounter++}`
+
 export interface SparklineProps {
   data: number[]
   color?: string
@@ -83,6 +89,9 @@ export function Sparkline({
     ? `M ${points[0].x} ${h - padding} ${pathD} L ${points[points.length - 1].x} ${h - padding} Z`
     : ''
 
+  const gradientId = nextGradientId()
+  const gradientUrl = (suffix: string) => `url(#${gradientId}-${suffix})`
+
   // Animación de entrada
   if (animate) {
     setTimeout(() => setAnimatedProgress(1), 50)
@@ -97,12 +106,11 @@ export function Sparkline({
     >
       <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} style={{ display: 'block' }}>
         <defs>
-          <linearGradient id={`sparkline-gradient-${color.replace(/[^a-z0-9]/gi, '')}`} x1="0" y1="0" x2="0" y2="1">
+          <linearGradient id={`${gradientId}-gradient`} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor={color} stopOpacity={showArea ? 0.25 : 0} />
             <stop offset="100%" stopColor={color} stopOpacity={showArea ? 0.02 : 0} />
           </linearGradient>
-          {/* Gradiente animado para la línea */}
-          <linearGradient id={`sparkline-stroke-${color.replace(/[^a-z0-9]/gi, '')}`} x1="0" y1="0" x2="1" y2="0">
+          <linearGradient id={`${gradientId}-stroke`} x1="0" y1="0" x2="1" y2="0">
             <stop offset="0%" stopColor={color} />
             <stop offset="100%" stopColor={color} stopOpacity={0.3} />
           </linearGradient>
@@ -110,13 +118,13 @@ export function Sparkline({
         {showArea && (
           <path
             d={areaD}
-            fill={`url(#sparkline-gradient-${color.replace(/[^a-z0-9]/gi, '')})`}
+            fill={gradientUrl('gradient')}
             style={{ opacity: animatedProgress }}
           />
         )}
         <path
           d={pathD}
-          stroke={`url(#sparkline-stroke-${color.replace(/[^a-z0-9]/gi, '')})`}
+          stroke={gradientUrl('stroke')}
           strokeWidth={1.5}
           fill="none"
           strokeLinecap="round"
