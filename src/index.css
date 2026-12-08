@@ -219,7 +219,7 @@
   --color-accent: #c88808;
   --color-accent-strong: #a86f00;
   --color-accent-soft: rgba(200, 136, 8, 0.16);
-  --color-on-accent: #ffffff;
+  --color-on-accent: #fff;
   --color-success: #0f8a4d;
   --color-success-soft: rgba(15, 138, 77, 0.12);
   --color-warning: #b26a00;
@@ -1392,7 +1392,7 @@ select:focus-visible {
   font-size: var(--text-xs);
   color: var(--color-text-muted);
   text-transform: uppercase;
-  letterSpacing: 0.06em;
+  letter-spacing: 0.06em;
   font-weight: 600;
 }
 
@@ -2224,6 +2224,7 @@ select:focus-visible {
 
 .donut {
   --value: 0;
+
   position: relative;
   display: grid;
   place-items: center;
@@ -2985,7 +2986,7 @@ select:focus-visible {
   text-align: left;
   cursor: pointer;
   transition: border-color var(--duration-base) var(--ease-fluid),
-              box-shadow var(--duration-base) var(--ease-fluid).
+              box-shadow var(--duration-base) var(--ease-fluid);
 }
 
 .ap-palette:hover {
@@ -3103,7 +3104,7 @@ select:focus-visible {
   background: var(--color-bg-muted);
   cursor: pointer;
   transition: background var(--duration-base) var(--ease-fluid),
-              border-color var(--duration-base) var(--ease-fluid).
+              border-color var(--duration-base) var(--ease-fluid);
 }
 
 .ap-switch-control.is-on {
@@ -3150,6 +3151,7 @@ select:focus-visible {
     transform: translateX(20px);
     opacity: 0;
   }
+
   to {
     transform: translateX(0);
     opacity: 1;
@@ -3416,6 +3418,7 @@ select:focus-visible {
     opacity: 0;
     transform: translateY(-10px) scale(0.98);
   }
+
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
@@ -3431,6 +3434,7 @@ select:focus-visible {
     width: auto;
   }
   .toast { animation-name: toast-in-mobile; }
+
   @keyframes toast-in-mobile {
     from { opacity: 0; transform: translateY(16px); }
     to { opacity: 1; transform: translateY(0); }
@@ -3546,6 +3550,7 @@ select:focus-visible {
 
 @media (max-width: 1024px) {
   .app-shell { grid-template-columns: 1fr; }
+
   .sidebar {
     position: fixed;
     top: 0; left: 0;
@@ -3557,6 +3562,7 @@ select:focus-visible {
   }
   .nav-open .sidebar { transform: translateX(0); }
   .nav-toggle { display: grid; }
+
   .nav-overlay {
     display: block;
     position: fixed;
@@ -3567,6 +3573,7 @@ select:focus-visible {
     backdrop-filter: blur(2px);
     animation: refactor-fade var(--duration-fast) var(--ease-fluid);
   }
+
   .module-crud {
     grid-template-columns: 1fr;
     grid-template-areas:
@@ -3576,8 +3583,10 @@ select:focus-visible {
       "records";
   }
   .module-form { position: static; }
+
   .theme-button,
   .appearance-button { font-size: 0; width: 36px; height: 36px; padding: 0; }
+
   .theme-button::after,
   .appearance-button::after { content: "🎨"; font-size: var(--text-base); }
 }
@@ -3591,10 +3600,13 @@ select:focus-visible {
 @media (max-width: 720px) {
   .app-content { padding: var(--space-3); }
   .topbar { padding: 0 var(--space-3); }
+
   .theme-button,
   .appearance-button { font-size: 0; width: 36px; height: 36px; padding: 0; }
+
   .theme-button::after,
   .appearance-button::after { content: "🎨"; font-size: var(--text-base); }
+
   .metric-card,
   .metric-card-primary,
   .performance-card,
@@ -3636,6 +3648,7 @@ select:focus-visible {
   .report-actions,
   .app-footer { display: none !important; }
   .app-shell { grid-template-columns: 1fr; display: block; padding: 0; }
+
   .app-content,
   .module-page-header,
   .module-crud,
