@@ -69,6 +69,8 @@ jobs:
           EOF
       - name: Build for deployment (with Firebase)
         run: npm run build
+      - name: Install Firebase CLI
+        run: npm install -g firebase-tools
       # Despliegue de reglas de Firestore al proyecto remoto
       # Requiere secret FIREBASE_TOKEN en Settings → Secrets → Actions
       # Genera el token en: Firebase Console > Project Settings > General > Actions
