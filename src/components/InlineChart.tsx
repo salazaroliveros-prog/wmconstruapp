@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 
 /** Contador monolítico para evitar ids de gradiente SVG duplicados cuando
  * hay varias sparklines en el mismo documento (ids duplicados rompen el
@@ -92,10 +92,16 @@ export function Sparkline({
   const gradientId = nextGradientId()
   const gradientUrl = (suffix: string) => `url(#${gradientId}-${suffix})`
 
-  // Animación de entrada
-  if (animate) {
-    setTimeout(() => setAnimatedProgress(1), 50)
-  }
+  const mounted = useRef(true)
+  useEffect(() => {
+    mounted.current = true
+    if (!animate) return undefined
+    const timer = setTimeout(() => {
+      if (mounted.current) setAnimatedProgress(1)
+    }, 50)
+    return () => clearTimeout(timer)
+  }, [animate])
+  useEffect(() => () => { mounted.current = false }, [])
 
   return (
     <div
@@ -216,9 +222,16 @@ export function InlineBar({
 
   const max = maxValue ?? Math.max(...data.map((d) => d.value), 1)
 
-  if (animate && animatedWidths.length === 0) {
-    setTimeout(() => setAnimatedWidths(data.map(() => 1)), 50)
-  }
+  const mounted = useRef(true)
+  useEffect(() => {
+    mounted.current = true
+    if (!animate || animatedWidths.length > 0) return undefined
+    const timer = setTimeout(() => {
+      if (mounted.current) setAnimatedWidths(data.map(() => 1))
+    }, 50)
+    return () => clearTimeout(timer)
+  }, [animate, animatedWidths.length])
+  useEffect(() => () => { mounted.current = false }, [])
 
   return (
     <div
@@ -352,9 +365,16 @@ export function MiniDonut({
     return segment
   })
 
-  if (animate && animatedOffsets.length === 0) {
-    setTimeout(() => setAnimatedOffsets(segments.map(() => 0)), 50)
-  }
+  const mounted = useRef(true)
+  useEffect(() => {
+    mounted.current = true
+    if (!animate || animatedOffsets.length > 0) return undefined
+    const timer = setTimeout(() => {
+      if (mounted.current) setAnimatedOffsets(segments.map(() => 0))
+    }, 50)
+    return () => clearTimeout(timer)
+  }, [animate, animatedOffsets.length])
+  useEffect(() => () => { mounted.current = false }, [])
 
   return (
     <div
