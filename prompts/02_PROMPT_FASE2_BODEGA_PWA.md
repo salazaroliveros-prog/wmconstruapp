@@ -1,0 +1,1 @@
+Implementa y verifica Bodega/Compras por renglón y PWA offline-first. Conecta entradas, salidas y devoluciones con stock por renglón/insumo. Mantén manifest, service worker, cola offline y estados responsive. Ejecuta build y pruebas.

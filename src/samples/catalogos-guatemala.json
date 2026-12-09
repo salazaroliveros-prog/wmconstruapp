@@ -1,0 +1,307 @@
+{
+  "metadata": {
+    "version": "1.0.0",
+    "moneda": "GTQ",
+    "simbolo_moneda": "Q",
+    "descripcion": "Catálogo inicial de los 22 departamentos de Guatemala, insumos base y renglones cronológicos por tipología constructiva."
+  },
+  "departamentos": [
+    { "id": "GT-01", "codigo": "GT-01", "nombre": "Guatemala", "region": "Metropolitana", "factor_materiales": 1.0000, "factor_mano_obra": 1.0500, "factor_transporte": 1.0000 },
+    { "id": "GT-02", "codigo": "GT-02", "nombre": "El Progreso", "region": "Nororiente", "factor_materiales": 1.0200, "factor_mano_obra": 0.9600, "factor_transporte": 1.0400 },
+    { "id": "GT-03", "codigo": "GT-03", "nombre": "Sacatepéquez", "region": "Central", "factor_materiales": 1.0150, "factor_mano_obra": 1.0000, "factor_transporte": 1.0100 },
+    { "id": "GT-04", "codigo": "GT-04", "nombre": "Chimaltenango", "region": "Central", "factor_materiales": 1.0250, "factor_mano_obra": 0.9600, "factor_transporte": 1.0200 },
+    { "id": "GT-05", "codigo": "GT-05", "nombre": "Escuintla", "region": "Central", "factor_materiales": 1.0200, "factor_mano_obra": 0.9800, "factor_transporte": 1.0350 },
+    { "id": "GT-06", "codigo": "GT-06", "nombre": "Santa Rosa", "region": "Suroriente", "factor_materiales": 1.0300, "factor_mano_obra": 0.9500, "factor_transporte": 1.0500 },
+    { "id": "GT-07", "codigo": "GT-07", "nombre": "Sololá", "region": "Suroccidente", "factor_materiales": 1.0500, "factor_mano_obra": 0.9400, "factor_transporte": 1.0700 },
+    { "id": "GT-08", "codigo": "GT-08", "nombre": "Totonicapán", "region": "Suroccidente", "factor_materiales": 1.0450, "factor_mano_obra": 0.9400, "factor_transporte": 1.0600 },
+    { "id": "GT-09", "codigo": "GT-09", "nombre": "Quetzaltenango", "region": "Suroccidente", "factor_materiales": 1.0200, "factor_mano_obra": 0.9800, "factor_transporte": 1.0400 },
+    { "id": "GT-10", "codigo": "GT-10", "nombre": "Suchitepéquez", "region": "Suroccidente", "factor_materiales": 1.0350, "factor_mano_obra": 0.9500, "factor_transporte": 1.0500 },
+    { "id": "GT-11", "codigo": "GT-11", "nombre": "Retalhuleu", "region": "Suroccidente", "factor_materiales": 1.0350, "factor_mano_obra": 0.9500, "factor_transporte": 1.0500 },
+    { "id": "GT-12", "codigo": "GT-12", "nombre": "San Marcos", "region": "Suroccidente", "factor_materiales": 1.0600, "factor_mano_obra": 0.9300, "factor_transporte": 1.0800 },
+    { "id": "GT-13", "codigo": "GT-13", "nombre": "Huehuetenango", "region": "Noroccidente", "factor_materiales": 1.0800, "factor_mano_obra": 0.9200, "factor_transporte": 1.1000 },
+    { "id": "GT-14", "codigo": "GT-14", "nombre": "Quiché", "region": "Noroccidente", "factor_materiales": 1.0750, "factor_mano_obra": 0.9200, "factor_transporte": 1.0900 },
+    { "id": "GT-15", "codigo": "GT-15", "nombre": "Baja Verapaz", "region": "Verapaz", "factor_materiales": 1.0450, "factor_mano_obra": 0.9400, "factor_transporte": 1.0600 },
+    { "id": "GT-16", "codigo": "GT-16", "nombre": "Alta Verapaz", "region": "Verapaz", "factor_materiales": 1.0650, "factor_mano_obra": 0.9400, "factor_transporte": 1.0700 },
+    { "id": "GT-17", "codigo": "GT-17", "nombre": "Petén", "region": "Petén", "factor_materiales": 1.1100, "factor_mano_obra": 0.9800, "factor_transporte": 1.1600 },
+    { "id": "GT-18", "codigo": "GT-18", "nombre": "Izabal", "region": "Nororiente", "factor_materiales": 1.0550, "factor_mano_obra": 0.9700, "factor_transporte": 1.0800 },
+    { "id": "GT-19", "codigo": "GT-19", "nombre": "Zacapa", "region": "Nororiente", "factor_materiales": 1.0300, "factor_mano_obra": 0.9600, "factor_transporte": 1.0500 },
+    { "id": "GT-20", "codigo": "GT-20", "nombre": "Chiquimula", "region": "Nororiente", "factor_materiales": 1.0400, "factor_mano_obra": 0.9500, "factor_transporte": 1.0600 },
+    { "id": "GT-21", "codigo": "GT-21", "nombre": "Jalapa", "region": "Suroriente", "factor_materiales": 1.0400, "factor_mano_obra": 0.9400, "factor_transporte": 1.0600 },
+    { "id": "GT-22", "codigo": "GT-22", "nombre": "Jutiapa", "region": "Suroriente", "factor_materiales": 1.0300, "factor_mano_obra": 0.9500, "factor_transporte": 1.0500 }
+  ],
+  "insumos": [
+    { "codigo": "MAT-CEM-01", "tipo": "MATERIAL", "nombre": "Cemento Portland UG (saco 42.5 kg)", "unidad_medida": "saco", "precio_base_gtq": 84.0000, "porcentaje_desperdicio_default": 5.00 },
+    { "codigo": "MAT-ARE-01", "tipo": "MATERIAL", "nombre": "Arena de río lavada", "unidad_medida": "m3", "precio_base_gtq": 195.0000, "porcentaje_desperdicio_default": 8.00 },
+    { "codigo": "MAT-PIE-01", "tipo": "MATERIAL", "nombre": "Piedrín triturado 3/4\"", "unidad_medida": "m3", "precio_base_gtq": 210.0000, "porcentaje_desperdicio_default": 8.00 },
+    { "codigo": "MAT-BLK-15", "tipo": "MATERIAL", "nombre": "Block de concreto 15x20x40 cm (25 kg/cm²)", "unidad_medida": "unidad", "precio_base_gtq": 7.8000, "porcentaje_desperdicio_default": 5.00 },
+    { "codigo": "MAT-ACE-G40", "tipo": "MATERIAL", "nombre": "Acero de refuerzo Grado 40 (corrugado)", "unidad_medida": "qq", "precio_base_gtq": 410.0000, "porcentaje_desperdicio_default": 7.00 },
+    { "codigo": "MAT-ACE-G60", "tipo": "MATERIAL", "nombre": "Acero estructural / refuerzo Grado 60", "unidad_medida": "qq", "precio_base_gtq": 445.0000, "porcentaje_desperdicio_default": 5.00 },
+    { "codigo": "MAT-ALA-16", "tipo": "MATERIAL", "nombre": "Alambre de amarre No. 16", "unidad_medida": "lb", "precio_base_gtq": 8.5000, "porcentaje_desperdicio_default": 5.00 },
+    { "codigo": "MAT-CLV-25", "tipo": "MATERIAL", "nombre": "Clavo para construcción 2.5\" y 3\"", "unidad_medida": "lb", "precio_base_gtq": 7.5000, "porcentaje_desperdicio_default": 10.00 },
+    { "codigo": "MAT-MAD-CIM", "tipo": "MATERIAL", "nombre": "Madera para cimbra / encofrado (tabla/regla)", "unidad_medida": "pt", "precio_base_gtq": 7.2000, "porcentaje_desperdicio_default": 10.00 },
+    { "codigo": "MAT-BAS-SUB", "tipo": "MATERIAL", "nombre": "Material selecto / base granular compactable", "unidad_medida": "m3", "precio_base_gtq": 145.0000, "porcentaje_desperdicio_default": 10.00 },
+    { "codigo": "MAT-CER-PIS", "tipo": "MATERIAL", "nombre": "Piso cerámico tráfico medio/alto", "unidad_medida": "m2", "precio_base_gtq": 78.0000, "porcentaje_desperdicio_default": 8.00 },
+    { "codigo": "MAT-PEG-CER", "tipo": "MATERIAL", "nombre": "Pega piso / mortero adhesivo (saco 25 kg)", "unidad_medida": "saco", "precio_base_gtq": 46.0000, "porcentaje_desperdicio_default": 5.00 },
+    { "codigo": "MAT-PIN-INT", "tipo": "MATERIAL", "nombre": "Pintura látex acrílica interior/exterior", "unidad_medida": "galon", "precio_base_gtq": 135.0000, "porcentaje_desperdicio_default": 5.00 },
+    { "codigo": "MAT-PER-EST", "tipo": "MATERIAL", "nombre": "Perfil estructural metálico / polín / lámina", "unidad_medida": "kg", "precio_base_gtq": 16.5000, "porcentaje_desperdicio_default": 5.00 },
+    { "codigo": "MAT-TUB-PVC4", "tipo": "MATERIAL", "nombre": "Tubería PVC sanitaria / drenaje 4\"", "unidad_medida": "ml", "precio_base_gtq": 42.0000, "porcentaje_desperdicio_default": 5.00 },
+    { "codigo": "MO-CUA-ALB", "tipo": "MANO_OBRA", "nombre": "Cuadrilla albañilería (1 albañil + 1 ayudante)", "unidad_medida": "jornada", "precio_base_gtq": 340.0000, "porcentaje_desperdicio_default": 0.00 },
+    { "codigo": "MO-CUA-ARM", "tipo": "MANO_OBRA", "nombre": "Cuadrilla armado y fundición (1 armador + 2 ayudantes)", "unidad_medida": "jornada", "precio_base_gtq": 390.0000, "porcentaje_desperdicio_default": 0.00 },
+    { "codigo": "MO-CUA-MOV", "tipo": "MANO_OBRA", "nombre": "Cuadrilla excavación / movimiento de tierras (3 ayudantes)", "unidad_medida": "jornada", "precio_base_gtq": 280.0000, "porcentaje_desperdicio_default": 0.00 },
+    { "codigo": "MO-CUA-ACA", "tipo": "MANO_OBRA", "nombre": "Cuadrilla acabados / piso / pintura (1 oficial + 1 ayudante)", "unidad_medida": "jornada", "precio_base_gtq": 320.0000, "porcentaje_desperdicio_default": 0.00 },
+    { "codigo": "EQ-MEZ-CON", "tipo": "EQUIPO_HERRAMIENTA", "nombre": "Mezcladora de concreto 1 saco + vibrador", "unidad_medida": "jornada", "precio_base_gtq": 180.0000, "porcentaje_desperdicio_default": 0.00 },
+    { "codigo": "EQ-RET-EXC", "tipo": "EQUIPO_HERRAMIENTA", "nombre": "Retroexcavadora / excavadora con operador", "unidad_medida": "hora", "precio_base_gtq": 390.0000, "porcentaje_desperdicio_default": 0.00 },
+    { "codigo": "EQ-COM-VIB", "tipo": "EQUIPO_HERRAMIENTA", "nombre": "Compactadora vibratoria tipo bailarina / rodillo", "unidad_medida": "jornada", "precio_base_gtq": 150.0000, "porcentaje_desperdicio_default": 0.00 }
+  ],
+  "renglones_por_tipologia": {
+    "RESIDENCIALES": [
+      {
+        "orden_cronologico": 1,
+        "fase_constructiva": "01. Trabajos Preliminares",
+        "codigo_renglon": "RES-01",
+        "nombre": "Trazo, nivelación y limpieza inicial de terreno",
+        "descripcion_tecnica": "Limpieza superficial, ubicación de ejes, bancos de nivel y colocación de puentes de trazo.",
+        "unidad_medida": "m2",
+        "rendimiento_mo_diario": 120.0000,
+        "insumos": [
+          { "codigo_insumo": "MO-CUA-MOV", "cantidad_unitaria": 0.0083, "porcentaje_desperdicio": 0.00 },
+          { "codigo_insumo": "MAT-CLV-25", "cantidad_unitaria": 0.0200, "porcentaje_desperdicio": 5.00 }
+        ]
+      },
+      {
+        "orden_cronologico": 2,
+        "fase_constructiva": "02. Cimentación",
+        "codigo_renglon": "RES-02",
+        "nombre": "Zapatas y soleras de cimentación de concreto armado",
+        "descripcion_tecnica": "Excavación de cepas, armado de parrilla/solera, encofrado y fundición de concreto 210 kg/cm².",
+        "unidad_medida": "m3",
+        "rendimiento_mo_diario": 3.5000,
+        "insumos": [
+          { "codigo_insumo": "MAT-CEM-01", "cantidad_unitaria": 7.5000, "porcentaje_desperdicio": 5.00 },
+          { "codigo_insumo": "MAT-ARE-01", "cantidad_unitaria": 0.5200, "porcentaje_desperdicio": 8.00 },
+          { "codigo_insumo": "MAT-PIE-01", "cantidad_unitaria": 0.6800, "porcentaje_desperdicio": 8.00 },
+          { "codigo_insumo": "MAT-ACE-G40", "cantidad_unitaria": 1.6500, "porcentaje_desperdicio": 7.00 },
+          { "codigo_insumo": "MAT-ALA-16", "cantidad_unitaria": 1.2000, "porcentaje_desperdicio": 5.00 },
+          { "codigo_insumo": "MAT-MAD-CIM", "cantidad_unitaria": 14.0000, "porcentaje_desperdicio": 10.00 },
+          { "codigo_insumo": "MO-CUA-ARM", "cantidad_unitaria": 0.2857, "porcentaje_desperdicio": 0.00 },
+          { "codigo_insumo": "EQ-MEZ-CON", "cantidad_unitaria": 0.2857, "porcentaje_desperdicio": 0.00 }
+        ]
+      },
+      {
+        "orden_cronologico": 3,
+        "fase_constructiva": "03. Estructura y Muros",
+        "codigo_renglon": "RES-03",
+        "nombre": "Levantado de muro de block de 15 cm con sisa",
+        "descripcion_tecnica": "Mampostería de block de concreto de 15x20x40 cm asentado con mortero 1:4 e integración de elementos confinantes.",
+        "unidad_medida": "m2",
+        "rendimiento_mo_diario": 16.0000,
+        "insumos": [
+          { "codigo_insumo": "MAT-BLK-15", "cantidad_unitaria": 12.5000, "porcentaje_desperdicio": 5.00 },
+          { "codigo_insumo": "MAT-CEM-01", "cantidad_unitaria": 0.0950, "porcentaje_desperdicio": 5.00 },
+          { "codigo_insumo": "MAT-ARE-01", "cantidad_unitaria": 0.0240, "porcentaje_desperdicio": 8.00 },
+          { "codigo_insumo": "MO-CUA-ALB", "cantidad_unitaria": 0.0625, "porcentaje_desperdicio": 0.00 }
+        ]
+      },
+      {
+        "orden_cronologico": 4,
+        "fase_constructiva": "04. Acabados",
+        "codigo_renglon": "RES-04",
+        "nombre": "Instalación de piso cerámico y pintura interior",
+        "descripcion_tecnica": "Colocación de piso cerámico con mortero adhesivo, fraguado y aplicación de dos manos de pintura látex.",
+        "unidad_medida": "m2",
+        "rendimiento_mo_diario": 18.0000,
+        "insumos": [
+          { "codigo_insumo": "MAT-CER-PIS", "cantidad_unitaria": 1.0000, "porcentaje_desperdicio": 8.00 },
+          { "codigo_insumo": "MAT-PEG-CER", "cantidad_unitaria": 0.2200, "porcentaje_desperdicio": 5.00 },
+          { "codigo_insumo": "MAT-PIN-INT", "cantidad_unitaria": 0.0450, "porcentaje_desperdicio": 5.00 },
+          { "codigo_insumo": "MO-CUA-ACA", "cantidad_unitaria": 0.0556, "porcentaje_desperdicio": 0.00 }
+        ]
+      }
+    ],
+    "COMERCIALES": [
+      {
+        "orden_cronologico": 1,
+        "fase_constructiva": "01. Trabajos Preliminares",
+        "codigo_renglon": "COM-01",
+        "nombre": "Cerramiento perimetral provisional y trazo de ejes",
+        "descripcion_tecnica": "Delimitación de área comercial, control de accesos, trazo y replanteo geométrico.",
+        "unidad_medida": "ml",
+        "rendimiento_mo_diario": 35.0000,
+        "insumos": [
+          { "codigo_insumo": "MAT-MAD-CIM", "cantidad_unitaria": 4.5000, "porcentaje_desperdicio": 10.00 },
+          { "codigo_insumo": "MAT-CLV-25", "cantidad_unitaria": 0.0800, "porcentaje_desperdicio": 5.00 },
+          { "codigo_insumo": "MO-CUA-ALB", "cantidad_unitaria": 0.0286, "porcentaje_desperdicio": 0.00 }
+        ]
+      },
+      {
+        "orden_cronologico": 2,
+        "fase_constructiva": "02. Cimentación y Piso",
+        "codigo_renglon": "COM-02",
+        "nombre": "Base compactada y torta de concreto de tráfico comercial",
+        "descripcion_tecnica": "Colocación de material selecto compactado al 95% Proctor y losa de piso de concreto reforzado.",
+        "unidad_medida": "m2",
+        "rendimiento_mo_diario": 45.0000,
+        "insumos": [
+          { "codigo_insumo": "MAT-BAS-SUB", "cantidad_unitaria": 0.1500, "porcentaje_desperdicio": 10.00 },
+          { "codigo_insumo": "MAT-CEM-01", "cantidad_unitaria": 0.6500, "porcentaje_desperdicio": 5.00 },
+          { "codigo_insumo": "MAT-ARE-01", "cantidad_unitaria": 0.0450, "porcentaje_desperdicio": 8.00 },
+          { "codigo_insumo": "MAT-PIE-01", "cantidad_unitaria": 0.0600, "porcentaje_desperdicio": 8.00 },
+          { "codigo_insumo": "MO-CUA-ARM", "cantidad_unitaria": 0.0222, "porcentaje_desperdicio": 0.00 },
+          { "codigo_insumo": "EQ-COM-VIB", "cantidad_unitaria": 0.0222, "porcentaje_desperdicio": 0.00 }
+        ]
+      },
+      {
+        "orden_cronologico": 3,
+        "fase_constructiva": "03. Estructura y Cerramientos",
+        "codigo_renglon": "COM-03",
+        "nombre": "Muros divisorios y perimetrales de block 15 cm",
+        "descripcion_tecnica": "Levantado de muros modulares para locales y áreas de servicio con refuerzo horizontal/vertical.",
+        "unidad_medida": "m2",
+        "rendimiento_mo_diario": 16.0000,
+        "insumos": [
+          { "codigo_insumo": "MAT-BLK-15", "cantidad_unitaria": 12.5000, "porcentaje_desperdicio": 5.00 },
+          { "codigo_insumo": "MAT-CEM-01", "cantidad_unitaria": 0.0950, "porcentaje_desperdicio": 5.00 },
+          { "codigo_insumo": "MAT-ARE-01", "cantidad_unitaria": 0.0240, "porcentaje_desperdicio": 8.00 },
+          { "codigo_insumo": "MO-CUA-ALB", "cantidad_unitaria": 0.0625, "porcentaje_desperdicio": 0.00 }
+        ]
+      }
+    ],
+    "INDUSTRIALES": [
+      {
+        "orden_cronologico": 1,
+        "fase_constructiva": "01. Trabajos Preliminares",
+        "codigo_renglon": "IND-01",
+        "nombre": "Nivelación de terreno y acceso para maquinaria pesada",
+        "descripcion_tecnica": "Preparación de plataforma para nave industrial con accesos para grúas y camiones.",
+        "unidad_medida": "m2",
+        "rendimiento_mo_diario": 80.0000,
+        "insumos": [
+          { "codigo_insumo": "MO-CUA-MOV", "cantidad_unitaria": 0.0125, "porcentaje_desperdicio": 0.00 },
+          { "codigo_insumo": "EQ-RET-EXC", "cantidad_unitaria": 0.0500, "porcentaje_desperdicio": 0.00 }
+        ]
+      },
+      {
+        "orden_cronologico": 2,
+        "fase_constructiva": "02. Cimentación Pesada",
+        "codigo_renglon": "IND-02",
+        "nombre": "Cimentación de losa maciza para carga industrial",
+        "descripcion_tecnica": "Losa de concreto armado de alta resistencia para maquinaria pesada y estantes industriales.",
+        "unidad_medida": "m3",
+        "rendimiento_mo_diario": 2.5000,
+        "insumos": [
+          { "codigo_insumo": "MAT-CEM-01", "cantidad_unitaria": 8.5000, "porcentaje_desperdicio": 5.00 },
+          { "codigo_insumo": "MAT-ARE-01", "cantidad_unitaria": 0.5500, "porcentaje_desperdicio": 8.00 },
+          { "codigo_insumo": "MAT-PIE-01", "cantidad_unitaria": 0.7200, "porcentaje_desperdicio": 8.00 },
+          { "codigo_insumo": "MAT-ACE-G60", "cantidad_unitaria": 2.2000, "porcentaje_desperdicio": 5.00 },
+          { "codigo_insumo": "MO-CUA-ARM", "cantidad_unitaria": 0.4000, "porcentaje_desperdicio": 0.00 },
+          { "codigo_insumo": "EQ-MEZ-CON", "cantidad_unitaria": 0.4000, "porcentaje_desperdicio": 0.00 }
+        ]
+      },
+      {
+        "orden_cronologico": 3,
+        "fase_constructiva": "03. Estructura Metálica",
+        "codigo_renglon": "IND-03",
+        "nombre": "Estructura metálica de nave industrial",
+        "descripcion_tecnica": "Armazón de perfiles metálicos, columnas y vigas para nave industrial de alto clearance.",
+        "unidad_medida": "ton",
+        "rendimiento_mo_diario": 1.5000,
+        "insumos": [
+          { "codigo_insumo": "MAT-PER-EST", "cantidad_unitaria": 950.0000, "porcentaje_desperdicio": 5.00 },
+          { "codigo_insumo": "MO-CUA-ARM", "cantidad_unitaria": 0.6667, "porcentaje_desperdicio": 0.00 },
+          { "codigo_insumo": "EQ-RET-EXC", "cantidad_unitaria": 0.2000, "porcentaje_desperdicio": 0.00 }
+        ]
+      }
+    ],
+    "CIVILES": [
+      {
+        "orden_cronologico": 1,
+        "fase_constructiva": "01. Movimiento de Tierras",
+        "codigo_renglon": "CIV-01",
+        "nombre": "Excavación y movimiento de tierras para obra civil",
+        "descripcion_tecnica": "Excavación, acarreo y compactación de terreno para cimentación de obra civil.",
+        "unidad_medida": "m3",
+        "rendimiento_mo_diario": 25.0000,
+        "insumos": [
+          { "codigo_insumo": "MO-CUA-MOV", "cantidad_unitaria": 0.0400, "porcentaje_desperdicio": 0.00 },
+          { "codigo_insumo": "EQ-RET-EXC", "cantidad_unitaria": 0.0800, "porcentaje_desperdicio": 0.00 }
+        ]
+      },
+      {
+        "orden_cronologico": 2,
+        "fase_constructiva": "02. Drenajes",
+        "codigo_renglon": "CIV-02",
+        "nombre": "Instalación de drenaje pluvial y sanitario",
+        "descripcion_tecnica": "Tubería PVC y pozos de visita para sistema de drenaje de obra civil.",
+        "unidad_medida": "ml",
+        "rendimiento_mo_diario": 30.0000,
+        "insumos": [
+          { "codigo_insumo": "MAT-TUB-PVC4", "cantidad_unitaria": 1.0500, "porcentaje_desperdicio": 5.00 },
+          { "codigo_insumo": "MO-CUA-ALB", "cantidad_unitaria": 0.0333, "porcentaje_desperdicio": 0.00 }
+        ]
+      },
+      {
+        "orden_cronologico": 3,
+        "fase_constructiva": "03. Pavimentación",
+        "codigo_renglon": "CIV-03",
+        "nombre": "Pavimentación con concreto hidráulico",
+        "descripcion_tecnica": "Losa de concreto hidráulico reforzado para pavimento de tráfico pesado.",
+        "unidad_medida": "m2",
+        "rendimiento_mo_diario": 35.0000,
+        "insumos": [
+          { "codigo_insumo": "MAT-CEM-01", "cantidad_unitaria": 0.5500, "porcentaje_desperdicio": 5.00 },
+          { "codigo_insumo": "MAT-ARE-01", "cantidad_unitaria": 0.0350, "porcentaje_desperdicio": 8.00 },
+          { "codigo_insumo": "MAT-PIE-01", "cantidad_unitaria": 0.0500, "porcentaje_desperdicio": 8.00 },
+          { "codigo_insumo": "MO-CUA-ARM", "cantidad_unitaria": 0.0286, "porcentaje_desperdicio": 0.00 },
+          { "codigo_insumo": "EQ-COM-VIB", "cantidad_unitaria": 0.0286, "porcentaje_desperdicio": 0.00 }
+        ]
+      }
+    ],
+    "PUBLICOS": [
+      {
+        "orden_cronologico": 1,
+        "fase_constructiva": "01. Trabajos Preliminares",
+        "codigo_renglon": "PUB-01",
+        "nombre": "Cerramiento y señalización de obra pública",
+        "descripcion_tecnica": "Delimitación de área de obra con señalización normativa para infraestructura pública.",
+        "unidad_medida": "ml",
+        "rendimiento_mo_diario": 40.0000,
+        "insumos": [
+          { "codigo_insumo": "MAT-MAD-CIM", "cantidad_unitaria": 4.0000, "porcentaje_desperdicio": 10.00 },
+          { "codigo_insumo": "MO-CUA-ALB", "cantidad_unitaria": 0.0250, "porcentaje_desperdicio": 0.00 }
+        ]
+      },
+      {
+        "orden_cronologico": 2,
+        "fase_constructiva": "02. Cimentación",
+        "codigo_renglon": "PUB-02",
+        "nombre": "Cimentación de estructura para edificio público",
+        "descripcion_tecnica": "Zapatas corridas y columnas de concreto armado para escuela o centro de salud.",
+        "unidad_medida": "m3",
+        "rendimiento_mo_diario": 3.0000,
+        "insumos": [
+          { "codigo_insumo": "MAT-CEM-01", "cantidad_unitaria": 7.8000, "porcentaje_desperdicio": 5.00 },
+          { "codigo_insumo": "MAT-ARE-01", "cantidad_unitaria": 0.5400, "porcentaje_desperdicio": 8.00 },
+          { "codigo_insumo": "MAT-PIE-01", "cantidad_unitaria": 0.7000, "porcentaje_desperdicio": 8.00 },
+          { "codigo_insumo": "MAT-ACE-G60", "cantidad_unitaria": 1.8000, "porcentaje_desperdicio": 5.00 },
+          { "codigo_insumo": "MO-CUA-ARM", "cantidad_unitaria": 0.3333, "porcentaje_desperdicio": 0.00 },
+          { "codigo_insumo": "EQ-MEZ-CON", "cantidad_unitaria": 0.3333, "porcentaje_desperdicio": 0.00 }
+        ]
+      },
+      {
+        "orden_cronologico": 3,
+        "fase_constructiva": "03. Estructura y Muros",
+        "codigo_renglon": "PUB-03",
+        "nombre": "Levantado de muros de block para edificio público",
+        "descripcion_tecnica": "Muros de block de 15 cm con acabado liso para áreas de servicio y oficinas.",
+        "unidad_medida": "m2",
+        "rendimiento_mo_diario": 16.0000,
+        "insumos": [
+          { "codigo_insumo": "MAT-BLK-15", "cantidad_unitaria": 12.5000, "porcentaje_desperdicio": 5.00 },
+          { "codigo_insumo": "MAT-CEM-01", "cantidad_unitaria": 0.0950, "porcentaje_desperdicio": 5.00 },
+          { "codigo_insumo": "MAT-ARE-01", "cantidad_unitaria": 0.0240, "porcentaje_desperdicio": 8.00 },
+          { "codigo_insumo": "MO-CUA-ALB", "cantidad_unitaria": 0.0625, "porcentaje_desperdicio": 0.00 }
+        ]
+      }
+    ]
+  }
+}

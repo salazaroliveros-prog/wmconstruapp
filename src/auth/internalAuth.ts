@@ -13,12 +13,34 @@ export interface InternalUser {
   uid: string
   email: string
   displayName: string
+  rol: RolUsuario
+}
+
+export type RolUsuario =
+  | 'RESIDENTE'
+  | 'PRESUPUESTADOR'
+  | 'CONTABILIDAD'
+  | 'GERENCIA'
+
+export const ROLES_USUARIO: RolUsuario[] = [
+  'RESIDENTE',
+  'PRESUPUESTADOR',
+  'CONTABILIDAD',
+  'GERENCIA',
+]
+
+export const ROL_LABELS: Record<RolUsuario, string> = {
+  RESIDENTE: 'Residente de Obra',
+  PRESUPUESTADOR: 'Presupuestador',
+  CONTABILIDAD: 'Contabilidad',
+  GERENCIA: 'Gerencia',
 }
 
 interface LocalAccount {
   salt: string
   hash: string
   displayName: string
+  rol: RolUsuario
   createdAt: string
 }
 
@@ -43,7 +65,20 @@ const readLocalAccounts = (): Record<string, LocalAccount> => {
     const raw = localStorage.getItem(LOCAL_ACCOUNTS_KEY)
     if (!raw) return {}
     const parsed = JSON.parse(raw)
-    return parsed && typeof parsed === 'object' ? parsed : {}
+    if (!parsed || typeof parsed !== 'object') return {}
+    // Migración: cuentas sin rol reciben RESIDENTE por defecto
+    const migrado: Record<string, LocalAccount> = {}
+    for (const [email, cuenta] of Object.entries(parsed as Record<string, unknown>)) {
+      const c = cuenta as Record<string, unknown>
+      migrado[email] = {
+        salt: String(c.salt ?? ''),
+        hash: String(c.hash ?? ''),
+        displayName: String(c.displayName ?? email),
+        rol: (c.rol as RolUsuario) ?? 'RESIDENTE',
+        createdAt: String(c.createdAt ?? new Date().toISOString()),
+      }
+    }
+    return migrado
   } catch {
     return {}
   }
@@ -82,6 +117,7 @@ export const getInternalSession = (): InternalUser | null => {
           uid: user.uid,
           email: user.email || '',
           displayName: user.displayName || user.email || '',
+          rol: (user as any).rol ?? 'RESIDENTE',
         }
       }
     }
@@ -112,7 +148,8 @@ export const getInternalSession = (): InternalUser | null => {
  */
 export const registerInternalAccount = async (
   email: string,
-  password: string
+  password: string,
+  rol: RolUsuario = 'RESIDENTE',
 ): Promise<InternalUser> => {
   const normalizedEmail = normalizeEmail(email)
   validateCredentials(normalizedEmail, password)
@@ -127,6 +164,7 @@ export const registerInternalAccount = async (
         uid: user.uid,
         email: user.email || normalizedEmail,
         displayName: user.displayName || normalizedEmail.split('@')[0],
+        rol,
       }
     } catch (error: any) {
       throw new Error(getFirebaseErrorMessage(error))
@@ -144,6 +182,7 @@ export const registerInternalAccount = async (
     salt,
     hash: hashWithSalt(password, salt),
     displayName,
+    rol,
     createdAt: new Date().toISOString(),
   }
   try {
@@ -155,6 +194,7 @@ export const registerInternalAccount = async (
     uid: `local-${normalizedEmail}`,
     email: normalizedEmail,
     displayName,
+    rol,
   })
 }
 
@@ -180,6 +220,7 @@ export const createInternalSession = async (
         uid: user.uid,
         email: user.email || normalizedEmail,
         displayName: user.displayName || normalizedEmail.split('@')[0],
+        rol: (user as any).rol ?? 'RESIDENTE',
       }
     } catch (error: any) {
       throw new Error(getFirebaseErrorMessage(error))
@@ -199,6 +240,7 @@ export const createInternalSession = async (
     uid: `local-${normalizedEmail}`,
     email: normalizedEmail,
     displayName: account.displayName || normalizedEmail.split('@')[0],
+    rol: account.rol,
   })
 }
 
@@ -243,6 +285,7 @@ export const onInternalSessionChange = (
         uid: firebaseUser.uid,
         email: firebaseUser.email || '',
         displayName: firebaseUser.displayName || firebaseUser.email || '',
+        rol: (firebaseUser as any).rol ?? 'RESIDENTE',
       })
     } else {
       callback(null)

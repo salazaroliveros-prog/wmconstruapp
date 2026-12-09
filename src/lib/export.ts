@@ -1,8 +1,10 @@
 /**
  * Primitivas de exportación de documentos.
- * CSV, JSON, descarga de archivos e impresión/PDF con membrete.
+ * CSV, JSON, descarga de archivos, impresión/PDF con membrete y Excel (.xlsx).
  * No dependen del DOM salvo en las funciones de descarga/impresión.
  */
+
+import * as XLSX from 'xlsx'
 
 export type CsvValue = string | number | null | undefined
 
@@ -134,12 +136,12 @@ export const printDocument = (options: PrintDocumentOptions): boolean => {
   .summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px; }
   .summary > div { border: 1px solid #dde4e8; border-radius: 8px; padding: 12px; background: #f8fafc; }
   .summary span { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: #5b6675; }
-  .summary strong { font-size: 18px; }
-  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .summary strong { font-size: 18px; font-variant-numeric: tabular-nums; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
   thead th { text-align: left; background: #1e2a38; color: #fff; padding: 8px 10px; }
   tbody td { padding: 8px 10px; border-bottom: 1px solid #e6ebf0; }
   tbody tr:nth-child(even) { background: #f8fafc; }
-  tfoot td { padding: 10px; border-top: 2px solid #1e2a38; text-align: right; }
+  tfoot td { padding: 10px; border-top: 2px solid #1e2a38; text-align: right; font-variant-numeric: tabular-nums; }
   @media print { body { padding: 0; } .letterhead { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
 </style>
 </head>
@@ -162,6 +164,148 @@ export const printDocument = (options: PrintDocumentOptions): boolean => {
 </body>
 </html>`)
     win.document.close()
+    return true
+  } catch {
+    return false
+  }
+}
+
+/**
+ * Descarga un libro de Excel (.xlsx) con múltiples hojas a partir de un array
+ * de hojas de reporte. Cada fila es un array de celdas { c: valor, t?: tipo }.
+ * Los estilos de encabezado (fondo oscuro, texto blanco, borde inferior) se
+ * aplican a la primera fila de cada hoja.
+ */
+export const downloadXlsx = (
+  filename: string,
+  hojas: Array<{
+    nombre: string
+    filas: Array<Array<{ c: string | number; t?: 'n' | 'd' }>>
+    anchosColumnas?: number[]
+    titulo?: string
+    subtitulo?: string
+    resumen?: Array<{ label: string; value: string }>
+    firmas?: boolean
+  }>,
+): boolean => {
+  try {
+    const workbook = XLSX.utils.book_new()
+
+    for (const hoja of hojas) {
+      const datos: Array<Array<string | number>> = []
+
+      // Título y subtítulo de la hoja
+      if (hoja.titulo) {
+        datos.push([hoja.titulo])
+      }
+      if (hoja.subtitulo) {
+        datos.push([hoja.subtitulo])
+      }
+      if (hoja.titulo || hoja.subtitulo) {
+        datos.push([])
+      }
+
+      // Resumen (si existe)
+      if (hoja.resumen?.length) {
+        datos.push(['RESUMEN'])
+        for (const item of hoja.resumen) {
+          datos.push([item.label, item.value])
+        }
+        datos.push([])
+      }
+
+      // Cabecera y filas de datos
+      if (hoja.filas.length > 0) {
+        // Primera fila = encabezados
+        const encabezado = hoja.filas[0].map((c) => String(c.c ?? ''))
+        datos.push(encabezado)
+
+        // Resto de filas
+        for (let i = 1; i < hoja.filas.length; i++) {
+          const fila = hoja.filas[i]
+          if (fila.length === 0) {
+            datos.push([])
+            continue
+          }
+          const filaValores: Array<string | number> = []
+          for (const celda of fila) {
+            if (celda.t === 'n') {
+              filaValores.push(typeof celda.c === 'number' ? celda.c : Number(celda.c) || 0)
+            } else if (celda.t === 'd') {
+              filaValores.push(String(celda.c))
+            } else {
+              filaValores.push(typeof celda.c === 'number' ? celda.c : String(celda.c ?? ''))
+            }
+          }
+          datos.push(filaValores)
+        }
+      }
+
+      // Firmas (si existen)
+      if (hoja.firmas) {
+        datos.push([])
+        datos.push(['______________________________', '______________________________', '______________________________'])
+        datos.push(['ELABORÓ / RESIDENTE DE OBRA', 'REVISÓ / CONTROL PRESUPUESTAL', 'APROBÓ / GERENCIA GENERAL'])
+      }
+
+      const worksheet = XLSX.utils.aoa_to_sheet(datos)
+
+      // Anchos de columna
+      if (hoja.anchosColumnas) {
+        const cols = hoja.anchosColumnas.map((w) => ({ wch: w }))
+        worksheet['!cols'] = cols
+      }
+
+      // Estilo de encabezado: encontrar la fila de datos (después de título/subtítulo/resumen)
+      let filaEncabezado = 0
+      if (hoja.titulo) filaEncabezado++
+      if (hoja.subtitulo) filaEncabezado++
+      if (hoja.titulo || hoja.subtitulo) filaEncabezado++ // fila vacía
+      if (hoja.resumen?.length) {
+        filaEncabezado += 1 // RESUMEN
+        filaEncabezado += hoja.resumen.length
+        filaEncabezado += 1 // fila vacía
+      }
+      filaEncabezado += 0 // base 0
+
+      const rango = XLSX.utils.decode_range(worksheet['!ref'] || 'A1')
+      const filaEncabezadoIdx = filaEncabezado
+
+      for (let col = rango.s.c; col <= rango.e.c; col++) {
+        const celdaRef = XLSX.utils.encode_cell({ r: filaEncabezadoIdx, c: col })
+        const celda = worksheet[celdaRef]
+        if (celda) {
+          celda.s = {
+            fill: { fgColor: { rgb: '1E2A38' } },
+            font: { color: { rgb: 'FFFFFF' }, bold: true, sz: 11 },
+            border: { bottom: { style: 'thin', color: { rgb: '1E2A38' } } },
+          }
+        }
+      }
+
+      // Estilo de filas de firma
+      if (hoja.firmas) {
+        const ultimaFila = rango.e.r
+        for (let col = rango.s.c; col <= Math.min(rango.s.c + 2, rango.e.c); col++) {
+          const celdaRef = XLSX.utils.encode_cell({ r: ultimaFila - 1, c: col })
+          const celda = worksheet[celdaRef]
+          if (celda) {
+            celda.s = { border: { top: { style: 'thin', color: { rgb: '000000' } } } }
+          }
+        }
+        for (let col = rango.s.c; col <= Math.min(rango.s.c + 2, rango.e.c); col++) {
+          const celdaRef = XLSX.utils.encode_cell({ r: ultimaFila, c: col })
+          const celda = worksheet[celdaRef]
+          if (celda) {
+            celda.s = { font: { bold: true, sz: 10 } }
+          }
+        }
+      }
+
+      XLSX.utils.book_append_sheet(workbook, worksheet, hoja.nombre.slice(0, 31))
+    }
+
+    XLSX.writeFile(workbook, `${sanitizeFilename(filename)}.xlsx`)
     return true
   } catch {
     return false

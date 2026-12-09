@@ -3,19 +3,65 @@ node_modules/
 
 # Build output
 dist/
+dist-ssr/
+*.local
 
-# Environment files with real credentials (never commit)
+# Environment
+.env
 .env.local
+.env.*.local
 
-# Test results
-test-results/
-
-# IDE
-.vscode/
+# IDE / Editor
 .idea/
+.vscode/
 *.swp
 *.swo
+*~
 
 # OS
 .DS_Store
 Thumbs.db
+
+# Agent / AI tooling artifacts (do not commit)
+.agents/
+.aider-desk/
+.augment/
+.autohand/
+.bob/
+.claude/
+.codeartsdoer/
+.codebuddy/
+.codemaker/
+.codestudio/
+.commandcode/
+.continue/
+.cortex/
+.crush/
+data/
+.devin/
+.goose/
+.hermes/
+.iflow/
+.inferencesh/
+.kilo/
+.kiro/
+.mcpjam/
+.mux/
+.neovate/
+.openhands/
+.pochi/
+.qoder/
+.qwen/
+.roo/
+skills/
+.trae/
+.vibe/
+.windsurf/
+.zencoder/
+skills-lock.json
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*

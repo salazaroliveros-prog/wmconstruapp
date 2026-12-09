@@ -29,7 +29,8 @@
     "firebase": "^13.4.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-router-dom": "^7.18.7"
+    "react-router-dom": "^7.18.7",
+    "xlsx": "^0.18.5"
   },
   "overrides": {
     "@grpc/grpc-js": "1.14.7"

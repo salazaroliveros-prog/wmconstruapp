@@ -39,6 +39,15 @@ export const formatCurrency = (value: number, currency = 'GTQ'): string =>
     maximumFractionDigits: 0,
   }).format(Number.isFinite(value) ? value : 0)
 
+/** Formatea un precio unitario con 4 decimales (para APU e insumos). */
+export const formatUnitPrice = (value: number): string =>
+  new Intl.NumberFormat(LOCALE, {
+    style: 'currency',
+    currency: 'GTQ',
+    minimumFractionDigits: 4,
+    maximumFractionDigits: 4,
+  }).format(Number.isFinite(value) ? value : 0)
+
 /** Formatea un porcentaje (0–100) con símbolo. */
 export const formatPercent = (value: number, fractionDigits = 0): string =>
   `${formatNumber(Number.isFinite(value) ? value : 0, fractionDigits)}%`
