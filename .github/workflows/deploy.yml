@@ -56,7 +56,8 @@ jobs:
           echo "El servidor de preview no arrancó"
           exit 1
       - name: Ejecutar pruebas de navegador (no bloqueante)
-        run: npx playwright test
+        timeout-minutes: 8
+        run: npx playwright test --workers=1
         continue-on-error: true
       - name: Detener servidor de preview
         if: always()

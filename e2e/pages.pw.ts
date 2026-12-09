@@ -86,8 +86,7 @@ test.describe('Módulos cargan tras iniciar sesión', () => {
   await page.getByRole('button', { name: 'Crear cuenta' }).click()
 
   const nav = page.getByRole('navigation', { name: 'Navegación principal' })
-
-  // Recorrer cada módulo del menú y validar que su vista abre con su título y estado vacío
+  const links = nav.getByRole('link')
   const count = await nav.getByRole('link').count()
   for (let i = 0; i < count; i++) {
     // En móvil la navegación es un cajón: abrirlo antes de pulsar cada enlace.
