@@ -9,7 +9,7 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon-*.png', 'apple-touch-icon.png', 'logotipo.png'],
+      includeAssets: false,
       manifest: {
         id: basePath,
         name: 'wmconstruapp | Gestión de Proyectos',
@@ -55,7 +55,7 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2,json,webmanifest}'],
-        globIgnores: ['**/logo.png'],
+        globIgnores: ['**/logo.png', '**/index.template.html'],
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/firestore\.googleapis\.com\/.*/i,
