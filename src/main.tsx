@@ -22,9 +22,11 @@ const root = ReactDOM.createRoot(document.getElementById('root')!)
 root.render(
   <React.StrictMode>
     <ErrorBoundary>
-          <ThemeProvider>
-            <App />
-          </ThemeProvider>
+      <ThemeProvider>
+        <HashRouter>
+          <App />
+        </HashRouter>
+      </ThemeProvider>
     </ErrorBoundary>
   </React.StrictMode>,
 )

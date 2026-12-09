@@ -5,7 +5,7 @@
  */
 
 import React, { useEffect, useMemo, useState } from 'react'
-import { HashRouter, Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-dom'
+import { Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import Login from './components/Login'
 import AppShell from './components/layout/AppShell'
 import ProjectsPage from './pages/ProjectsPage'
@@ -166,8 +166,7 @@ const [proyectoActivoId, setProyectoActivoId] = useState<string | null>(null)
   }
 
   return (
-    <HashRouter>
-      <AppShell
+    <AppShell
         seccionActiva={seccionActiva}
         onCambiarSeccion={(seccion) => {
           const modulo = appModules.find((m) => m.id === seccion)
@@ -212,6 +211,6 @@ const [proyectoActivoId, setProyectoActivoId] = useState<string | null>(null)
           <Route path="*" element={<Navigate to="/" replace />}/>
         </Routes>
       </AppShell>
-    </HashRouter>
-  )
-}
+    )
+  }
+
