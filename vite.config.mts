@@ -2,7 +2,7 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 
-const isDev = process.env.NODE_ENV === 'development'
+const isDev = process.env.DEV === 'true'
 const basePath = isDev ? '/' : (process.env.VITE_BASE_PATH || '/')
 
 export default defineConfig({
