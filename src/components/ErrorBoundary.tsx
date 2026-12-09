@@ -1,4 +1,5 @@
 import React from 'react'
+import { ShieldIcon } from './Login'
 
 interface ErrorBoundaryState {
   hasError: boolean
@@ -31,14 +32,21 @@ export default class ErrorBoundary extends React.Component<
       return (
         <main className="login-page">
           <section className="login-container" role="alert">
-            <h1 style={{ textAlign: 'center' }}>Algo salió mal</h1>
-            <p className="login-subtitle" style={{ textAlign: 'center' }}>
-              Ocurrió un error inesperado. Puedes intentar de nuevo.
-            </p>
-            <p className="error-message">{this.state.message}</p>
-            <button type="button" className="btn-primary" style={{ width: '100%' }} onClick={this.handleReload}>
-              Reintentar
-            </button>
+            <div className="login-card glass-strong">
+              <div className="login-card-reflection" aria-hidden="true" />
+              <div className="login-card-shine" aria-hidden="true" />
+              <div className="login-card-content" style={{ padding: 'var(--space-6) var(--space-5)', textAlign: 'center' }}>
+                <div style={{ width: 48, height: 48, margin: '0 auto var(--space-3)', color: 'var(--color-danger)' }}>
+                  <ShieldIcon className="icon-pulse" />
+                </div>
+                <h1 style={{ margin: '0 0 var(--space-2)', fontSize: 'var(--text-2xl)', fontWeight: 800 }}>Algo salió mal</h1>
+                <p className="login-subtitle">Ocurrió un error inesperado. Puedes intentar de nuevo.</p>
+                <p className="error-message" style={{ margin: 'var(--space-4) 0' }}>{this.state.message}</p>
+                <button type="button" className="btn-primary" style={{ width: '100%' }} onClick={this.handleReload}>
+                  Reintentar
+                </button>
+              </div>
+            </div>
           </section>
         </main>
       )

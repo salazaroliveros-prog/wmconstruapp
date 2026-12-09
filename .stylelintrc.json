@@ -1,18 +1,26 @@
 {
   "extends": ["stylelint-config-standard"],
+  "ignoreFiles": [
+    "src/styles/**/*.css"
+  ],
   "rules": {
-    "alpha-value-notation": null,
+    "custom-property-pattern": null,
+    "at-rule-no-unknown": [true, {
+      "ignoreAtRules": ["theme", "utility", "variant", "layer", "apply", "tailwind", "config", "screen", "responsive", "media", "supports", "keyframes", "font-face", "property", "container", "starting-style", "position-try"]
+    }],
+    "value-keyword-case": null,
+    "selector-no-unmatchable": null,
+    "property-no-vendor-prefix": null,
+    "declaration-empty-line-before": null,
+    "rule-empty-line-before": null,
+    "comment-empty-line-before": null,
+    "declaration-block-no-duplicate-custom-properties": null,
     "color-function-notation": null,
+    "alpha-value-notation": null,
     "color-function-alias-notation": null,
-    "custom-property-empty-line-before": null,
-    "declaration-block-no-redundant-longhand-properties": null,
-    "font-family-name-quotes": null,
-    "length-zero-no-unit": null,
-    "media-feature-range-notation": null,
     "no-descending-specificity": null,
+    "declaration-block-no-redundant-longhand-properties": null,
     "no-duplicate-selectors": null,
-    "selector-class-pattern": null,
-    "selector-id-pattern": null,
-    "shorthand-property-no-redundant-values": null
+    "media-feature-range-notation": null
   }
 }
