@@ -9,7 +9,7 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon-*.png', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png'],
+      includeAssets: ['favicon-*.png', 'apple-touch-icon.png', 'logotipo.png'],
       manifest: {
         id: basePath,
         name: 'wmconstruapp | Gestión de Proyectos',
@@ -28,19 +28,19 @@ export default defineConfig({
         prefer_related_applications: false,
         icons: [
           {
-            src: 'icon-192.png',
+            src: 'logotipo.png',
             sizes: '192x192',
             type: 'image/png',
             purpose: 'any',
           },
           {
-            src: 'icon-512.png',
+            src: 'logotipo.png',
             sizes: '512x512',
             type: 'image/png',
             purpose: 'any',
           },
           {
-            src: 'icon-512.png',
+            src: 'logotipo.png',
             sizes: '512x512',
             type: 'image/png',
             purpose: 'maskable',
