@@ -35,9 +35,32 @@ jobs:
       # depender de la red ni escribir en la DB remota durante los tests.
       - name: Check types and styles
         run: npm run validate
-      - name: Run browser tests (non-blocking)
-        run: npm run test:e2e
+      - name: Install Playwright Chromium
+        run: npx playwright install chromium
+      - name: Build para preview (base /wmconstruapp/)
+        env:
+          VITE_BASE_PATH: /wmconstruapp/
+        run: npm run build
+      - name: Iniciar servidor de preview
+        run: |
+          VITE_BASE_PATH=/wmconstruapp/ npm run preview -- --host 127.0.0.1 --port 4173 --strictPort &
+          PREVIEW_PID=$!
+          echo "PREVIEW_PID=$PREVIEW_PID" >> "$GITHUB_ENV"
+          for i in $(seq 1 30); do
+            if curl -sf http://127.0.0.1:4173/wmconstruapp/ > /dev/null 2>&1; then
+              echo "Servidor de preview listo"
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "El servidor de preview no arrancó"
+          exit 1
+      - name: Ejecutar pruebas de navegador (no bloqueante)
+        run: npx playwright test
         continue-on-error: true
+      - name: Detener servidor de preview
+        if: always()
+        run: kill "$PREVIEW_PID" 2>/dev/null || true
       - name: Upload Playwright results
         if: always()
         uses: actions/upload-artifact@v4
