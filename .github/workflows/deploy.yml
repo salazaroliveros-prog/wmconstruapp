@@ -101,6 +101,7 @@ jobs:
       # Genera el token en: Firebase Console > Project Settings > General > Actions
       - name: Deploy Firestore rules
         if: env.FIREBASE_TOKEN != ''
+        continue-on-error: true
         env:
           FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
           VITE_FIREBASE_PROJECT_ID: ${{ secrets.VITE_FIREBASE_PROJECT_ID }}
