@@ -31,10 +31,13 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
-      # Validación y e2e corren en MODO LOCAL (sin credenciales) para no
-      # depender de la red ni escribir en la DB remota durante los tests.
-      - name: Check types and styles
-        run: npm run validate
+      # Validación sin build para evitar builds redundantes
+      - name: Check types
+        run: npm run typecheck
+      - name: Run tests
+        run: npm test -- --run
+      - name: Lint styles
+        run: npm run lint:styles
       - name: Install Playwright Chromium
         run: npx playwright install chromium
       - name: Build para preview (base /wmconstruapp/)
