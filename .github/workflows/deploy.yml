@@ -60,7 +60,8 @@ jobs:
           exit 1
       - name: Ejecutar pruebas de navegador (no bloqueante)
         # continue-on-error para que nunca bloquee el despliegue de Pages
-        run: timeout 300 npx playwright test --global-timeout=30000 --workers=1 || echo "e2e: completado o timeout alcanzado"
+        run: |
+          timeout 300 npx playwright test --global-timeout=30000 --workers=1 || echo 'e2e completado o timeout alcanzado'
         continue-on-error: true
       - name: Detener servidor de preview
         if: always()
