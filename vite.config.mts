@@ -2,10 +2,10 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 
-const isDev = process.env.DEV === 'true'
-const basePath = isDev ? '/' : (process.env.VITE_BASE_PATH || '/')
+const basePath = (process.env.VITE_BASE_PATH || '/').replace(/\/$/, '') + '/'
 
-export default defineConfig({
+export default defineConfig(({ command }) => ({
+  base: command === 'serve' ? '/' : basePath,
   plugins: [
     react(),
     VitePWA({
@@ -137,4 +137,4 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: ['./src/setupTests.ts'],
   },
-})
+}))
