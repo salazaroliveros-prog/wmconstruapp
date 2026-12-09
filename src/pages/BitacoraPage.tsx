@@ -482,73 +482,73 @@ export default function BitacoraPage() {
   return (
     <div className="space-y-4">
       {/* Encabezado */}
-      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+      <div className="flex flex-col items-end justify-between gap-4">
         <div>
-          <h1 className="text-xl font-bold text-slate-900">Bitácora de campo</h1>
-          <p className="text-slate-500 text-sm">
+          <h1 className="text-xl font-bold text-glass-primary">Bitácora de campo</h1>
+          <p className="text-muted text-sm">
             Registro de fotos, clima, incidencias, máquina, combustible y mantenimiento por obra.
           </p>
         </div>
-        <div className="flex flex-col sm:flex-row gap-2">
-          <Link to="/projects" className="px-4 py-2 text-sm font-semibold text-slate-700 bg-slate-100 rounded-lg hover:bg-slate-200 transition-colors">
+        <div className="flex flex-col gap-2">
+          <Link to="/projects" className="p-3 text-sm font-semibold text-subtle bg-glass-muted rounded-md hover:bg-glass-strong transition-colors">
             Volver a proyectos
           </Link>
         </div>
       </div>
 
       {proyecto && (
-        <div className="bg-white border border-slate-200 rounded-lg p-4 mb-2">
+        <div className="surface-card p-4 mb-2">
           <div className="flex flex-wrap items-center gap-4 text-sm">
-            <span className="font-semibold text-slate-900">{proyecto.codigo_proyecto}</span>
-            <span className="text-slate-500">·</span>
-            <span className="font-bold text-teal-900">{proyecto.nombre_proyecto}</span>
-            <span className="text-slate-500">·</span>
+            <span className="font-semibold text-glass-primary">{proyecto.codigo_proyecto}</span>
+            <span className="text-muted">·</span>
+            <span className="font-bold text-accent-strong">{proyecto.nombre_proyecto}</span>
+            <span className="text-muted">·</span>
             <span>{proyecto.municipio}, {proyecto.departamento_id}</span>
           </div>
         </div>
       )}
 
       {/* KPIs */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <div className="bg-white border border-slate-200 rounded-lg p-3">
-          <div className="text-[10px] uppercase font-semibold text-slate-500 mb-1">Fotos registradas</div>
-          <div className="text-2xl font-bold text-slate-900">{fotos.length}</div>
+      <div className="grid gap-3">
+        <div className="surface-card p-3">
+          <div className="text-xs uppercase font-semibold text-muted mb-1">Fotos registradas</div>
+          <div className="text-2xl font-bold text-glass-primary">{fotos.length}</div>
         </div>
-        <div className="bg-white border border-slate-200 rounded-lg p-3">
-          <div className="text-[10px] uppercase font-semibold text-slate-500 mb-1">Registros de clima</div>
-          <div className="text-2xl font-bold text-slate-900">{climas.length}</div>
+        <div className="surface-card p-3">
+          <div className="text-xs uppercase font-semibold text-muted mb-1">Registros de clima</div>
+          <div className="text-2xl font-bold text-glass-primary">{climas.length}</div>
         </div>
-        <div className="bg-white border border-slate-200 rounded-lg p-3">
-          <div className="text-[10px] uppercase font-semibold text-slate-500 mb-1">Incidencias abiertas</div>
-          <div className={`text-2xl font-bold ${incidenciasAbiertas > 0 ? 'text-rose-700' : 'text-emerald-700'}`}>
+        <div className="surface-card p-3">
+          <div className="text-xs uppercase font-semibold text-muted mb-1">Incidencias abiertas</div>
+          <div className={`text-2xl font-bold ${incidenciasAbiertas > 0 ? 'text-glass-danger' : 'text-glass-success'}`}>
             {incidenciasAbiertas}
           </div>
         </div>
-        <div className="bg-white border border-slate-200 rounded-lg p-3">
-          <div className="text-[10px] uppercase font-semibold text-slate-500 mb-1">Horas máquina</div>
-          <div className="text-2xl font-bold text-slate-900">{formatNumber(totalHorasMaquina, 1)} h</div>
+        <div className="surface-card p-3">
+          <div className="text-xs uppercase font-semibold text-muted mb-1">Horas máquina</div>
+          <div className="text-2xl font-bold text-glass-primary">{formatNumber(totalHorasMaquina, 1)} h</div>
         </div>
-        <div className="bg-white border border-slate-200 rounded-lg p-3">
-          <div className="text-[10px] uppercase font-semibold text-slate-500 mb-1">Costo combustible</div>
-          <div className="text-2xl font-bold text-slate-900">{formatCurrency(totalCombustible)}</div>
+        <div className="surface-card p-3">
+          <div className="text-xs uppercase font-semibold text-muted mb-1">Costo combustible</div>
+          <div className="text-2xl font-bold text-glass-primary">{formatCurrency(totalCombustible)}</div>
         </div>
-        <div className="bg-white border border-slate-200 rounded-lg p-3">
-          <div className="text-[10px] uppercase font-semibold text-slate-500 mb-1">Mantenimientos</div>
-          <div className="text-2xl font-bold text-slate-900">{mantenimientos.length}</div>
+        <div className="surface-card p-3">
+          <div className="text-xs uppercase font-semibold text-muted mb-1">Mantenimientos</div>
+          <div className="text-2xl font-bold text-glass-primary">{mantenimientos.length}</div>
         </div>
       </div>
 
       {/* Pestañas */}
-      <div className="flex gap-1 overflow-x-auto pb-1 border-b border-slate-200">
+      <div className="flex gap-1 overflow-x-auto pb-1 border-b border-glass">
         {tabs.map((tab) => (
           <button
             key={tab.id}
             type="button"
             onClick={() => setActiveTab(tab.id as any)}
-            className={`flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-t-lg border-b-2 transition-all ${
+            className={`flex items-center gap-1.5 p-2 text-xs font-medium rounded-md border-b-2 transition-all ${
               activeTab === tab.id
-                ? 'bg-teal-50 text-teal-700 border-teal-500'
-                : 'text-slate-500 hover:text-slate-700 hover:bg-slate-50 border-transparent'
+                ? 'bg-glass-accent-soft text-glass-accent-strong border-glass-accent'
+                : 'text-muted hover:text-subtle hover:bg-glass-subtle border-0'
             }`}
           >
             {tab.icono} {tab.label}
@@ -561,69 +561,69 @@ export default function BitacoraPage() {
         {/* FOTOS */}
         {activeTab === 'fotos' && (
           <>
-            <div className="bg-white border border-slate-200 rounded-lg p-4">
-              <h2 className="text-sm font-bold text-slate-900 mb-3 flex items-center gap-1">
+            <div className="surface-card p-4">
+              <h2 className="text-sm font-bold text-glass-primary mb-3 flex items-center gap-1">
                 📸 Nueva foto de obra
               </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                <div className="col-span-full sm:col-span-2 lg:col-span-3">
-                  <label className="block text-[11px] uppercase font-semibold text-slate-500 mb-1">
+              <div className="grid gap-3">
+                <div className="col-span-full">
+                  <label className="block text-xs uppercase font-semibold text-muted mb-1">
                     Descripción
                   </label>
                   <input
                     type="text"
                     value={fotoForm.descripcion}
                     onChange={(e) => setFotoForm({ ...fotoForm, descripcion: e.target.value })}
-                    className="block w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none"
+                    className="input-glass"
                     placeholder="Ej. Avance de cimiento en renglón 01"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] uppercase font-semibold text-slate-500 mb-1">
+                  <label className="block text-xs uppercase font-semibold text-muted mb-1">
                     URL de la foto
                   </label>
                   <input
                     type="text"
                     value={fotoForm.urlFoto}
                     onChange={(e) => setFotoForm({ ...fotoForm, urlFoto: e.target.value })}
-                    className="block w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none"
+                    className="input-glass"
                     placeholder="https://..."
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] uppercase font-semibold text-slate-500 mb-1">
+                  <label className="block text-xs uppercase font-semibold text-muted mb-1">
                     Fecha
                   </label>
                   <input
                     type="date"
                     value={fotoForm.fechaFoto}
                     onChange={(e) => setFotoForm({ ...fotoForm, fechaFoto: e.target.value })}
-                    className="block w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none"
+                    className="input-glass"
                   />
                 </div>
-                <div className="lg:col-span-2">
-                  <label className="block text-[11px] uppercase font-semibold text-slate-500 mb-1">
+                <div className="col-span-full">
+                  <label className="block text-xs uppercase font-semibold text-muted mb-1">
                     Tomado por
                   </label>
                   <input
                     type="text"
                     value={fotoForm.tomadoPor}
                     onChange={(e) => setFotoForm({ ...fotoForm, tomadoPor: e.target.value })}
-                    className="block w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none"
+                    className="input-glass"
                     placeholder="Responsable"
                   />
                 </div>
-                <div className="flex items-end lg:col-span-2">
+                <div className="flex items-end col-span-full">
                   <button
                     type="button"
                     onClick={handleGuardarFoto}
                     disabled={guardando || !proyectoIdFromUrl || !puedeEditar}
-                    className={`w-full py-2.5 rounded-lg font-semibold text-sm transition-colors disabled:opacity-50 ${
+                    className={`btn-glass-full transition-colors disabled:opacity-50 ${
                       guardando
-                        ? 'bg-slate-300 text-slate-500 cursor-not-allowed'
+                        ? 'bg-glass-muted text-subtle cursor-not-allowed'
                         : !puedeEditar
-                        ? 'bg-slate-200 text-slate-400 cursor-not-allowed'
-                        : 'bg-teal-700 text-white hover:bg-teal-800'
+                        ? 'bg-glass-muted text-subtle cursor-not-allowed'
+                        : 'btn-glass-primary'
                     }`}
                   >
                     {guardando ? 'Guardando…' : 'Registrar foto'}
@@ -632,7 +632,7 @@ export default function BitacoraPage() {
               </div>
             </div>
 
-            <div className="bg-white border border-slate-200 rounded-lg overflow-hidden">
+            <div className="surface-card overflow-hidden">
               <DataTable
                 data={fotos as unknown as Record<string, unknown>[]}
                 keyField="id"
@@ -666,12 +666,12 @@ export default function BitacoraPage() {
                           href={url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-xs text-teal-600 hover:underline"
+                          className="text-xs text-glass-accent hover:underline"
                         >
                           Ver foto
                         </a>
                       ) : (
-                        <span className="text-xs text-slate-400">—</span>
+                        <span className="text-xs text-subtle">—</span>
                       )
                     },
                   },
@@ -687,66 +687,66 @@ export default function BitacoraPage() {
         {/* CLIMA */}
         {activeTab === 'clima' && (
           <>
-            <div className="bg-white border border-slate-200 rounded-lg p-4">
-              <h2 className="text-sm font-bold text-slate-900 mb-3 flex items-center gap-1">
+            <div className="surface-card p-4">
+              <h2 className="text-sm font-bold text-glass-primary mb-3 flex items-center gap-1">
                 🌤️ Registro de clima diario
               </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <div className="grid gap-3">
                 <div>
-                  <label className="block text-[11px] uppercase font-semibold text-slate-500 mb-1">
+                  <label className="block text-xs uppercase font-semibold text-muted mb-1">
                     Fecha
                   </label>
                   <input
                     type="date"
                     value={climaForm.fecha}
                     onChange={(e) => setClimaForm({ ...climaForm, fecha: e.target.value })}
-                    className="block w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none"
+                    className="input-glass"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] uppercase font-semibold text-slate-500 mb-1">
+                  <label className="block text-xs uppercase font-semibold text-muted mb-1">
                     Temp. máx. (°C)
                   </label>
                   <input
                     type="number"
                     value={climaForm.tempMax}
                     onChange={(e) => setClimaForm({ ...climaForm, tempMax: Number(e.target.value) || 0 })}
-                    className="block w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none"
+                    className="input-glass"
                     step="0.1"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] uppercase font-semibold text-slate-500 mb-1">
+                  <label className="block text-xs uppercase font-semibold text-muted mb-1">
                     Temp. mín. (°C)
                   </label>
                   <input
                     type="number"
                     value={climaForm.tempMin}
                     onChange={(e) => setClimaForm({ ...climaForm, tempMin: Number(e.target.value) || 0 })}
-                    className="block w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none"
+                    className="input-glass"
                     step="0.1"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] uppercase font-semibold text-slate-500 mb-1">
+                  <label className="block text-xs uppercase font-semibold text-muted mb-1">
                     Precipitación (mm)
                   </label>
                   <input
                     type="number"
                     value={climaForm.precipitacion}
                     onChange={(e) => setClimaForm({ ...climaForm, precipitacion: Number(e.target.value) || 0 })}
-                    className="block w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none"
+                    className="input-glass"
                     step="0.1"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] uppercase font-semibold text-slate-500 mb-1">
+                  <label className="block text-xs uppercase font-semibold text-muted mb-1">
                     Condición
                   </label>
                   <select
                     value={climaForm.condicion}
                     onChange={(e) => setClimaForm({ ...climaForm, condicion: e.target.value })}
-                    className="block w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none"
+                    className="input-glass"
                   >
                     <option value="soleado">Soleado</option>
                     <option value="nublado">Nublado</option>
@@ -756,40 +756,40 @@ export default function BitacoraPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-[11px] uppercase font-semibold text-slate-500 mb-1">
+                  <label className="block text-xs uppercase font-semibold text-muted mb-1">
                     Viento (km/h)
                   </label>
                   <input
                     type="number"
                     value={climaForm.vientoKmh ?? 0}
                     onChange={(e) => setClimaForm({ ...climaForm, vientoKmh: Number(e.target.value) || undefined })}
-                    className="block w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none"
+                    className="input-glass"
                     step="0.1"
                   />
                 </div>
-                <div className="col-span-full sm:col-span-2 lg:col-span-4">
-                  <label className="block text-[11px] uppercase font-semibold text-slate-500 mb-1">
+                <div className="col-span-full">
+                  <label className="block text-xs uppercase font-semibold text-muted mb-1">
                     Observaciones
                   </label>
                   <input
                     type="text"
                     value={climaForm.observaciones}
                     onChange={(e) => setClimaForm({ ...climaForm, observaciones: e.target.value })}
-                    className="block w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none"
+                    className="input-glass"
                     placeholder="Observaciones del día"
                   />
                 </div>
-                <div className="flex items-end lg:col-span-2">
+                <div className="flex items-end col-span-full">
                   <button
                     type="button"
                     onClick={handleGuardarClima}
                     disabled={guardando || !proyectoIdFromUrl || !puedeEditar}
-                    className={`w-full py-2.5 rounded-lg font-semibold text-sm transition-colors disabled:opacity-50 ${
+                    className={`btn-glass-full transition-colors disabled:opacity-50 ${
                       guardando
-                        ? 'bg-slate-300 text-slate-500 cursor-not-allowed'
+                        ? 'bg-glass-muted text-subtle cursor-not-allowed'
                         : !puedeEditar
-                        ? 'bg-slate-200 text-slate-400 cursor-not-allowed'
-                        : 'bg-teal-700 text-white hover:bg-teal-800'
+                        ? 'bg-glass-muted text-subtle cursor-not-allowed'
+                        : 'btn-glass-primary'
                     }`}
                   >
                     {guardando ? 'Guardando…' : 'Registrar clima'}
@@ -798,7 +798,7 @@ export default function BitacoraPage() {
               </div>
             </div>
 
-            <div className="bg-white border border-slate-200 rounded-lg overflow-hidden">
+            <div className="surface-card overflow-hidden">
               <DataTable
                 data={climas as unknown as Record<string, unknown>[]}
                 keyField="id"
@@ -855,19 +855,19 @@ export default function BitacoraPage() {
         {/* INCIDENCIAS */}
         {activeTab === 'incidencias' && (
           <>
-            <div className="bg-white border border-slate-200 rounded-lg p-4">
-              <h2 className="text-sm font-bold text-slate-900 mb-3 flex items-center gap-1">
+            <div className="surface-card p-4">
+              <h2 className="text-sm font-bold text-glass-primary mb-3 flex items-center gap-1">
                 ⚠️ Nueva incidencia
               </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <div className="grid gap-3">
                 <div>
-                  <label className="block text-[11px] uppercase font-semibold text-slate-500 mb-1">
+                  <label className="block text-xs uppercase font-semibold text-muted mb-1">
                     Tipo
                   </label>
                   <select
                     value={incidenciaForm.tipo}
                     onChange={(e) => setIncidenciaForm({ ...incidenciaForm, tipo: e.target.value as TipoIncidencia })}
-                    className="block w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none"
+                    className="input-glass"
                   >
                     {Object.entries(TIPO_INCIDENCIA_LABELS).map(([key, label]) => (
                       <option key={key} value={key as TipoIncidencia}>
@@ -876,37 +876,37 @@ export default function BitacoraPage() {
                     ))}
                   </select>
                 </div>
-                <div className="col-span-full sm:col-span-2 lg:col-span-3">
-                  <label className="block text-[11px] uppercase font-semibold text-slate-500 mb-1">
+                <div className="col-span-full">
+                  <label className="block text-xs uppercase font-semibold text-muted mb-1">
                     Descripción
                   </label>
                   <input
                     type="text"
                     value={incidenciaForm.descripcion}
                     onChange={(e) => setIncidenciaForm({ ...incidenciaForm, descripcion: e.target.value })}
-                    className="block w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none"
+                    className="input-glass"
                     placeholder="Describa la incidencia observada"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] uppercase font-semibold text-slate-500 mb-1">
+                  <label className="block text-xs uppercase font-semibold text-muted mb-1">
                     Fecha
                   </label>
                   <input
                     type="date"
                     value={incidenciaForm.fecha}
                     onChange={(e) => setIncidenciaForm({ ...incidenciaForm, fecha: e.target.value })}
-                    className="block w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none"
+                    className="input-glass"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] uppercase font-semibold text-slate-500 mb-1">
+                  <label className="block text-xs uppercase font-semibold text-muted mb-1">
                     Estado
                   </label>
                   <select
                     value={incidenciaForm.estado}
                     onChange={(e) => setIncidenciaForm({ ...incidenciaForm, estado: e.target.value as 'ABIERTA' | 'EN_PROCESO' | 'RESUELDA' | 'CERRADA' })}
-                    className="block w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none"
+                    className="input-glass"
                   >
                     <option value="ABIERTA">Abierta</option>
                     <option value="EN_PROCESO">En proceso</option>
@@ -915,13 +915,13 @@ export default function BitacoraPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-[11px] uppercase font-semibold text-slate-500 mb-1">
+                  <label className="block text-xs uppercase font-semibold text-muted mb-1">
                     Prioridad
                   </label>
                   <select
                     value={incidenciaForm.prioridad}
                     onChange={(e) => setIncidenciaForm({ ...incidenciaForm, prioridad: e.target.value as 'BAJA' | 'MEDIA' | 'ALTA' | 'CRITICA' })}
-                    className="block w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none"
+                    className="input-glass"
                   >
                     <option value="BAJA">Baja</option>
                     <option value="MEDIA">Media</option>
@@ -929,29 +929,29 @@ export default function BitacoraPage() {
                     <option value="CRITICA">Crítica</option>
                   </select>
                 </div>
-                <div className="lg:col-span-2">
-                  <label className="block text-[11px] uppercase font-semibold text-slate-500 mb-1">
+                <div className="col-span-full">
+                  <label className="block text-xs uppercase font-semibold text-muted mb-1">
                     Reportado por
                   </label>
                   <input
                     type="text"
                     value={incidenciaForm.reportadoPor}
                     onChange={(e) => setIncidenciaForm({ ...incidenciaForm, reportadoPor: e.target.value })}
-                    className="block w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none"
+                    className="input-glass"
                     placeholder="Nombre"
                   />
                 </div>
-                <div className="flex items-end lg:col-span-2">
+                <div className="flex items-end col-span-full">
                   <button
                     type="button"
                     onClick={handleGuardarIncidencia}
                     disabled={guardando || !proyectoIdFromUrl || !puedeEditar}
-                    className={`w-full py-2.5 rounded-lg font-semibold text-sm transition-colors disabled:opacity-50 ${
+                    className={`btn-glass-full transition-colors disabled:opacity-50 ${
                       guardando
-                        ? 'bg-slate-300 text-slate-500 cursor-not-allowed'
+                        ? 'bg-glass-muted text-subtle cursor-not-allowed'
                         : !puedeEditar
-                        ? 'bg-slate-200 text-slate-400 cursor-not-allowed'
-                        : 'bg-teal-700 text-white hover:bg-teal-800'
+                        ? 'bg-glass-muted text-subtle cursor-not-allowed'
+                        : 'btn-glass-primary'
                     }`}
                   >
                     {guardando ? 'Guardando…' : 'Registrar incidencia'}
@@ -960,7 +960,7 @@ export default function BitacoraPage() {
               </div>
             </div>
 
-            <div className="bg-white border border-slate-200 rounded-lg overflow-hidden">
+            <div className="surface-card overflow-hidden">
               <DataTable
                 data={incidencias as unknown as Record<string, unknown>[]}
                 keyField="id"
@@ -991,12 +991,12 @@ export default function BitacoraPage() {
                       const ev = v as string
                       const color =
                         ev === 'RESUELDA' || ev === 'CERRADA'
-                          ? 'text-emerald-700 bg-emerald-50 border-emerald-200'
+                          ? 'text-glass-success bg-glass-success-soft border-glass-success'
                           : ev === 'EN_PROCESO'
                           ? 'text-amber-700 bg-amber-50 border-amber-200'
-                          : 'text-rose-700 bg-rose-50 border-rose-200'
+                          : 'text-glass-danger bg-glass-danger-soft border-glass-danger'
                       return (
-                        <span className={`text-[10px] font-bold rounded-full px-2 py-0.5 border ${color}`}>
+                        <span className={`text-xs font-bold rounded-full px-2 py-0.5 border ${color}`}>
                           {ESTADO_INCIDENCIA_LABELS[ev] ?? ev}
                         </span>
                       )
@@ -1010,14 +1010,14 @@ export default function BitacoraPage() {
                       const pv = v as string
                       const color =
                         pv === 'CRITICA'
-                          ? 'text-rose-700 bg-rose-50 border-rose-200'
+                          ? 'text-glass-danger bg-glass-danger-soft border-glass-danger'
                           : pv === 'ALTA'
                           ? 'text-amber-700 bg-amber-50 border-amber-200'
                           : pv === 'MEDIA'
                           ? 'text-amber-600 bg-amber-100 border-amber-200'
-                          : 'text-emerald-700 bg-emerald-50 border-emerald-200'
+                          : 'text-glass-success bg-glass-success-soft border-glass-success'
                       return (
-                        <span className={`text-[10px] font-bold rounded-full px-2 py-0.5 border ${color}`}>
+                        <span className={`text-xs font-bold rounded-full px-2 py-0.5 border ${color}`}>
                           {PRIORIDAD_LABELS[pv] ?? pv}
                         </span>
                       )
@@ -1041,81 +1041,81 @@ export default function BitacoraPage() {
         {/* HORAS MÁQUINA */}
         {activeTab === 'maquinas' && (
           <>
-            <div className="bg-white border border-slate-200 rounded-lg p-4">
-              <h2 className="text-sm font-bold text-slate-900 mb-3 flex items-center gap-1">
+            <div className="surface-card p-4">
+              <h2 className="text-sm font-bold text-glass-primary mb-3 flex items-center gap-1">
                 🚜 Horas máquina
               </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                <div className="col-span-full sm:col-span-2 lg:col-span-3">
-                  <label className="block text-[11px] uppercase font-semibold text-slate-500 mb-1">
+              <div className="grid gap-3">
+                <div className="col-span-full">
+                  <label className="block text-xs uppercase font-semibold text-muted mb-1">
                     Equipo
                   </label>
                   <input
                     type="text"
                     value={maquinaForm.equipo}
                     onChange={(e) => setMaquinaForm({ ...maquinaForm, equipo: e.target.value })}
-                    className="block w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none"
+                    className="input-glass"
                     placeholder="Ej. Excavadora CAT 320"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] uppercase font-semibold text-slate-500 mb-1">
+                  <label className="block text-xs uppercase font-semibold text-muted mb-1">
                     Fecha
                   </label>
                   <input
                     type="date"
                     value={maquinaForm.fecha}
                     onChange={(e) => setMaquinaForm({ ...maquinaForm, fecha: e.target.value })}
-                    className="block w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none"
+                    className="input-glass"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] uppercase font-semibold text-slate-500 mb-1">
+                  <label className="block text-xs uppercase font-semibold text-muted mb-1">
                     Horas máquina
                   </label>
                   <input
                     type="number"
                     value={maquinaForm.horasMaquina}
                     onChange={(e) => setMaquinaForm({ ...maquinaForm, horasMaquina: Number(e.target.value) || 0 })}
-                    className="block w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none"
+                    className="input-glass"
                     step="0.5"
                   />
                 </div>
-                <div className="lg:col-span-2">
-                  <label className="block text-[11px] uppercase font-semibold text-slate-500 mb-1">
+                <div className="col-span-full">
+                  <label className="block text-xs uppercase font-semibold text-muted mb-1">
                     Operador
                   </label>
                   <input
                     type="text"
                     value={maquinaForm.operador ?? ''}
                     onChange={(e) => setMaquinaForm({ ...maquinaForm, operador: e.target.value || undefined })}
-                    className="block w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none"
+                    className="input-glass"
                     placeholder="Nombre del operador"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] uppercase font-semibold text-slate-500 mb-1">
+                  <label className="block text-xs uppercase font-semibold text-muted mb-1">
                     Combustible (galones)
                   </label>
                   <input
                     type="number"
                     value={maquinaForm.combustibleGalones ?? 0}
                     onChange={(e) => setMaquinaForm({ ...maquinaForm, combustibleGalones: Number(e.target.value) || undefined })}
-                    className="block w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none"
+                    className="input-glass"
                     step="0.5"
                   />
                 </div>
-                <div className="flex items-end lg:col-span-2">
+                <div className="flex items-end col-span-full">
                   <button
                     type="button"
                     onClick={handleGuardarMaquina}
                     disabled={guardando || !proyectoIdFromUrl || !puedeEditar}
-                    className={`w-full py-2.5 rounded-lg font-semibold text-sm transition-colors disabled:opacity-50 ${
+                    className={`btn-glass-full transition-colors disabled:opacity-50 ${
                       guardando
-                        ? 'bg-slate-300 text-slate-500 cursor-not-allowed'
+                        ? 'bg-glass-muted text-subtle cursor-not-allowed'
                         : !puedeEditar
-                        ? 'bg-slate-200 text-slate-400 cursor-not-allowed'
-                        : 'bg-teal-700 text-white hover:bg-teal-800'
+                        ? 'bg-glass-muted text-subtle cursor-not-allowed'
+                        : 'btn-glass-primary'
                     }`}
                   >
                     {guardando ? 'Guardando…' : 'Registrar horas'}
@@ -1124,7 +1124,7 @@ export default function BitacoraPage() {
               </div>
             </div>
 
-            <div className="bg-white border border-slate-200 rounded-lg overflow-hidden">
+            <div className="surface-card overflow-hidden">
               <DataTable
                 data={maquinas as unknown as Record<string, unknown>[]}
                 keyField="id"
@@ -1173,92 +1173,92 @@ export default function BitacoraPage() {
         {/* COMBUSTIBLE */}
         {activeTab === 'combustible' && (
           <>
-            <div className="bg-white border border-slate-200 rounded-lg p-4">
-              <h2 className="text-sm font-bold text-slate-900 mb-3 flex items-center gap-1">
+            <div className="surface-card p-4">
+              <h2 className="text-sm font-bold text-glass-primary mb-3 flex items-center gap-1">
                 ⛽ Registro de combustible
               </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                <div className="col-span-full sm:col-span-2 lg:col-span-3">
-                  <label className="block text-[11px] uppercase font-semibold text-slate-500 mb-1">
+              <div className="grid gap-3">
+                <div className="col-span-full">
+                  <label className="block text-xs uppercase font-semibold text-muted mb-1">
                     Equipo
                   </label>
                   <input
                     type="text"
                     value={combustibleForm.equipo ?? ''}
                     onChange={(e) => setCombustibleForm({ ...combustibleForm, equipo: e.target.value || undefined })}
-                    className="block w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none"
+                    className="input-glass"
                     placeholder="Ej. Camión volquete"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] uppercase font-semibold text-slate-500 mb-1">
+                  <label className="block text-xs uppercase font-semibold text-muted mb-1">
                     Fecha
                   </label>
                   <input
                     type="date"
                     value={combustibleForm.fecha}
                     onChange={(e) => setCombustibleForm({ ...combustibleForm, fecha: e.target.value })}
-                    className="block w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none"
+                    className="input-glass"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] uppercase font-semibold text-slate-500 mb-1">
+                  <label className="block text-xs uppercase font-semibold text-muted mb-1">
                     Tipo combustible
                   </label>
                   <input
                     type="text"
                     value={combustibleForm.tipoCombustible}
                     onChange={(e) => setCombustibleForm({ ...combustibleForm, tipoCombustible: e.target.value })}
-                    className="block w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none"
+                    className="input-glass"
                     placeholder="diesel"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] uppercase font-semibold text-slate-500 mb-1">
+                  <label className="block text-xs uppercase font-semibold text-muted mb-1">
                     Galones
                   </label>
                   <input
                     type="number"
                     value={combustibleForm.galones}
                     onChange={(e) => setCombustibleForm({ ...combustibleForm, galones: Number(e.target.value) || 0 })}
-                    className="block w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none"
+                    className="input-glass"
                     step="0.1"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] uppercase font-semibold text-slate-500 mb-1">
+                  <label className="block text-xs uppercase font-semibold text-muted mb-1">
                     Precio por galón (Q)
                   </label>
                   <input
                     type="number"
                     value={combustibleForm.precioPorGalon}
                     onChange={(e) => setCombustibleForm({ ...combustibleForm, precioPorGalon: Number(e.target.value) || 0 })}
-                    className="block w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none"
+                    className="input-glass"
                     step="0.0001"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] uppercase font-semibold text-slate-500 mb-1">
+                  <label className="block text-xs uppercase font-semibold text-muted mb-1">
                     Kilometraje
                   </label>
                   <input
                     type="number"
                     value={combustibleForm.kilometraje ?? 0}
                     onChange={(e) => setCombustibleForm({ ...combustibleForm, kilometraje: Number(e.target.value) || undefined })}
-                    className="block w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none"
+                    className="input-glass"
                   />
                 </div>
-                <div className="flex items-end lg:col-span-2">
+                <div className="flex items-end col-span-full">
                   <button
                     type="button"
                     onClick={handleGuardarCombustible}
                     disabled={guardando || !proyectoIdFromUrl || !puedeEditar}
-                    className={`w-full py-2.5 rounded-lg font-semibold text-sm transition-colors disabled:opacity-50 ${
+                    className={`btn-glass-full transition-colors disabled:opacity-50 ${
                       guardando
-                        ? 'bg-slate-300 text-slate-500 cursor-not-allowed'
+                        ? 'bg-glass-muted text-subtle cursor-not-allowed'
                         : !puedeEditar
-                        ? 'bg-slate-200 text-slate-400 cursor-not-allowed'
-                        : 'bg-teal-700 text-white hover:bg-teal-800'
+                        ? 'bg-glass-muted text-subtle cursor-not-allowed'
+                        : 'btn-glass-primary'
                     }`}
                   >
                     {guardando ? 'Guardando…' : 'Registrar combustible'}
@@ -1267,7 +1267,7 @@ export default function BitacoraPage() {
               </div>
             </div>
 
-            <div className="bg-white border border-slate-200 rounded-lg overflow-hidden">
+            <div className="surface-card overflow-hidden">
               <DataTable
                 data={combustibles as unknown as Record<string, unknown>[]}
                 keyField="id"
@@ -1323,105 +1323,105 @@ export default function BitacoraPage() {
         {/* MANTENIMIENTO */}
         {activeTab === 'mantenimiento' && (
           <>
-            <div className="bg-white border border-slate-200 rounded-lg p-4">
-              <h2 className="text-sm font-bold text-slate-900 mb-3 flex items-center gap-1">
+            <div className="surface-card p-4">
+              <h2 className="text-sm font-bold text-glass-primary mb-3 flex items-center gap-1">
                 🔧 Mantenimiento de maquinaria
               </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                <div className="col-span-full sm:col-span-2 lg:col-span-3">
-                  <label className="block text-[11px] uppercase font-semibold text-slate-500 mb-1">
+              <div className="grid gap-3">
+                <div className="col-span-full">
+                  <label className="block text-xs uppercase font-semibold text-muted mb-1">
                     Equipo
                   </label>
                   <input
                     type="text"
                     value={mantenimientoForm.equipo}
                     onChange={(e) => setMantenimientoForm({ ...mantenimientoForm, equipo: e.target.value })}
-                    className="block w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none"
+                    className="input-glass"
                     placeholder="Ej. Excavadora CAT 320"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] uppercase font-semibold text-slate-500 mb-1">
+                  <label className="block text-xs uppercase font-semibold text-muted mb-1">
                     Tipo
                   </label>
                   <select
                     value={mantenimientoForm.tipoMantenimiento}
                     onChange={(e) => setMantenimientoForm({ ...mantenimientoForm, tipoMantenimiento: e.target.value })}
-                    className="block w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none"
+                    className="input-glass"
                   >
                     <option value="preventivo">Preventivo</option>
                     <option value="correctivo">Correctivo</option>
                   </select>
                 </div>
                 <div>
-                  <label className="block text-[11px] uppercase font-semibold text-slate-500 mb-1">
+                  <label className="block text-xs uppercase font-semibold text-muted mb-1">
                     Fecha
                   </label>
                   <input
                     type="date"
                     value={mantenimientoForm.fecha}
                     onChange={(e) => setMantenimientoForm({ ...mantenimientoForm, fecha: e.target.value })}
-                    className="block w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none"
+                    className="input-glass"
                   />
                 </div>
-                <div className="lg:col-span-2">
-                  <label className="block text-[11px] uppercase font-semibold text-slate-500 mb-1">
+                <div className="col-span-full">
+                  <label className="block text-xs uppercase font-semibold text-muted mb-1">
                     Descripción
                   </label>
                   <input
                     type="text"
                     value={mantenimientoForm.descripcion}
                     onChange={(e) => setMantenimientoForm({ ...mantenimientoForm, descripcion: e.target.value })}
-                    className="block w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none"
+                    className="input-glass"
                     placeholder="Detalles del mantenimiento"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] uppercase font-semibold text-slate-500 mb-1">
+                  <label className="block text-xs uppercase font-semibold text-muted mb-1">
                     Costo (Q)
                   </label>
                   <input
                     type="number"
                     value={mantenimientoForm.costo}
                     onChange={(e) => setMantenimientoForm({ ...mantenimientoForm, costo: Number(e.target.value) || 0 })}
-                    className="block w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none"
+                    className="input-glass"
                     step="0.01"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] uppercase font-semibold text-slate-500 mb-1">
+                  <label className="block text-xs uppercase font-semibold text-muted mb-1">
                     Próximo mantenimiento
                   </label>
                   <input
                     type="date"
                     value={mantenimientoForm.proximoMantenimiento ?? ''}
                     onChange={(e) => setMantenimientoForm({ ...mantenimientoForm, proximoMantenimiento: e.target.value || undefined })}
-                    className="block w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none"
+                    className="input-glass"
                   />
                 </div>
-                <div className="lg:col-span-2">
-                  <label className="block text-[11px] uppercase font-semibold text-slate-500 mb-1">
+                <div className="col-span-full">
+                  <label className="block text-xs uppercase font-semibold text-muted mb-1">
                     Realizado por
                   </label>
                   <input
                     type="text"
                     value={mantenimientoForm.realizadoPor}
                     onChange={(e) => setMantenimientoForm({ ...mantenimientoForm, realizadoPor: e.target.value })}
-                    className="block w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none"
+                    className="input-glass"
                     placeholder="Responsable"
                   />
                 </div>
-                <div className="flex items-end lg:col-span-2">
+                <div className="flex items-end col-span-full">
                   <button
                     type="button"
                     onClick={handleGuardarMantenimiento}
                     disabled={guardando || !proyectoIdFromUrl || !puedeEditar}
-                    className={`w-full py-2.5 rounded-lg font-semibold text-sm transition-colors disabled:opacity-50 ${
+                    className={`btn-glass-full transition-colors disabled:opacity-50 ${
                       guardando
-                        ? 'bg-slate-300 text-slate-500 cursor-not-allowed'
+                        ? 'bg-glass-muted text-subtle cursor-not-allowed'
                         : !puedeEditar
-                        ? 'bg-slate-200 text-slate-400 cursor-not-allowed'
-                        : 'bg-teal-700 text-white hover:bg-teal-800'
+                        ? 'bg-glass-muted text-subtle cursor-not-allowed'
+                        : 'btn-glass-primary'
                     }`}
                   >
                     {guardando ? 'Guardando…' : 'Registrar mantenimiento'}
@@ -1430,7 +1430,7 @@ export default function BitacoraPage() {
               </div>
             </div>
 
-            <div className="bg-white border border-slate-200 rounded-lg overflow-hidden">
+            <div className="surface-card overflow-hidden">
               <DataTable
                 data={mantenimientos as unknown as Record<string, unknown>[]}
                 keyField="id"
@@ -1482,8 +1482,8 @@ export default function BitacoraPage() {
         )}
       </div>
 
-      {cargando && <p className="text-[10px] text-teal-600 animate-pulse">Cargando bitácora…</p>}
-      {error && <p className="text-[11px] text-rose-600">{error}</p>}
+      {cargando && <p className="text-xs text-glass-accent animate-pulse">Cargando bitácora…</p>}
+      {error && <p className="text-xs text-glass-danger">{error}</p>}
     </div>
   )
 }

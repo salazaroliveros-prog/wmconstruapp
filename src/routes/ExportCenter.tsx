@@ -110,26 +110,26 @@ export default function ExportCenter({ userId }: ExportCenterProps) {
       </p>
 
       {/* Backup/Restore Section */}
-      <div className="backup-section glass-subtle" style={{ marginBottom: 'var(--space-4)', padding: 'var(--space-4)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--glass-border)' }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 'var(--space-3)', marginBottom: 'var(--space-3)' }}>
+      <div className="backup-section glass-subtle mb-4 p-4 rounded-lg border-glass">
+        <div className="flex items-center justify-between flex-wrap gap-3 mb-3">
           <div>
-            <h4 style={{ margin: '0 0 var(--space-1)', fontSize: 'var(--text-base)', fontWeight: 700 }}>💾 Backup / Restauración completa</h4>
-            <p style={{ margin: 0, fontSize: 'var(--text-sm)', color: 'var(--color-text-muted)' }}>
+            <h4 className="mb-1 text-base font-bold">💾 Backup / Restauración completa</h4>
+            <p className="m-0 text-sm text-muted">
               {totalRecords} registros totales en {categories.filter(c => c.count > 0).length} módulos con datos
             </p>
           </div>
-          <div style={{ display: 'flex', gap: 'var(--space-2)' }}>
-            <button type="button" className="btn-secondary" onClick={handleBackup} disabled={totalRecords === 0}>
+          <div className="flex gap-2">
+            <button type="button" className="btn-glass-secondary" onClick={handleBackup} disabled={totalRecords === 0}>
               💾 Crear Backup (JSON)
             </button>
-            <button type="button" className="btn-primary" onClick={handleRestore} disabled={restoring}>
+            <button type="button" className="btn-glass-primary" onClick={handleRestore} disabled={restoring}>
               {restoring ? '⏳ Restaurando...' : '📥 Restaurar desde archivo'}
             </button>
           </div>
         </div>
-        <details style={{ fontSize: 'var(--text-xs)', color: 'var(--color-text-muted)' }}>
-          <summary style={{ cursor: 'pointer', marginBottom: 'var(--space-1)' }}>Más información</summary>
-          <ul style={{ margin: 0, paddingLeft: 'var(--space-4)' }}>
+        <details className="text-xs text-muted">
+          <summary className="cursor-pointer mb-1">Más información</summary>
+          <ul className="m-0 pl-4">
             <li>El backup incluye todos los módulos con datos (proyectos, presupuestos, gastos, cronograma, etc.)</li>
             <li>El archivo JSON se puede guardar en tu computadora o nube para respaldo</li>
             <li>Al restaurar, se sobrescriben los datos actuales con los del backup</li>
@@ -150,13 +150,13 @@ export default function ExportCenter({ userId }: ExportCenterProps) {
             </div>
             <p className="export-desc">{category.description}</p>
             <div className="export-actions">
-              <button type="button" className="btn-secondary" onClick={() => handleCsv(category.id)}>
+              <button type="button" className="btn-glass-secondary" onClick={() => handleCsv(category.id)}>
                 CSV
               </button>
-              <button type="button" className="btn-secondary" onClick={() => handleJson(category.id)}>
+              <button type="button" className="btn-glass-secondary" onClick={() => handleJson(category.id)}>
                 JSON
               </button>
-              <button type="button" className="module-save-button" onClick={() => handlePdf(category.id)}>
+              <button type="button" className="btn-glass-primary" onClick={() => handlePdf(category.id)}>
                 PDF
               </button>
             </div>

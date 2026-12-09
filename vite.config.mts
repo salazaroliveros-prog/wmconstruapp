@@ -102,8 +102,6 @@ export default defineConfig(({ command }) => {
       },
     }),
   ],
-  // GitHub Pages sirve desde la raíz del sitio. Override con VITE_BASE_PATH si se despliega bajo una ruta distinta.
-  base: process.env.VITE_BASE_PATH || '/',
   resolve: {
     extensions: ['.js', '.jsx', '.ts', '.tsx', '.json'],
   },

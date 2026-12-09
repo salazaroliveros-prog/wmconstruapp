@@ -82,11 +82,11 @@ export default function AppearancePanel({ open, onClose }: AppearancePanelProps)
               <button type="button" className="ap-btn-secondary">Secundario</button>
             </div>
             <div className="ap-preview-chart" role="img" aria-label="Gráfico de muestra">
-              <span style={{ height: '46%' }} />
-              <span style={{ height: '72%' }} />
-              <span style={{ height: '58%' }} />
-              <span style={{ height: '88%' }} />
-              <span style={{ height: '64%' }} />
+              <span className="ap-bar h-46" />
+              <span className="ap-bar h-72" />
+              <span className="ap-bar h-58" />
+              <span className="ap-bar h-88" />
+              <span className="ap-bar h-64" />
             </div>
           </div>
         </section>
@@ -166,9 +166,9 @@ export default function AppearancePanel({ open, onClose }: AppearancePanelProps)
                 >
                   <span
                     className="ap-palette-swatch"
-                    style={{ background: palette.appBg }}
+                    style={{ '--swatch-bg': palette.appBg } as React.CSSProperties}
                   >
-                    <span style={{ background: palette.colorAccent }} />
+                    <span style={{ '--accent-bg': palette.colorAccent } as React.CSSProperties} />
                   </span>
                   <span className="ap-palette-text">
                     <strong>{palette.label}</strong>
@@ -184,7 +184,7 @@ export default function AppearancePanel({ open, onClose }: AppearancePanelProps)
               aria-pressed={config.palette === 'custom'}
             >
               <span className="ap-palette-swatch ap-palette-custom">
-                <span style={{ background: config.custom.accent }} />
+                <span style={{ '--accent-bg': config.custom.accent } as React.CSSProperties} />
               </span>
               <span className="ap-palette-text">
                 <strong>Personalizado</strong>
@@ -220,7 +220,7 @@ export default function AppearancePanel({ open, onClose }: AppearancePanelProps)
                 key={id}
                 type="button"
                 className={`ap-chip ap-font-chip ${config.font === id ? 'is-active' : ''}`}
-                style={{ fontFamily: FONT_STACKS[id].stack }}
+                style={{ '--font-stack': FONT_STACKS[id].stack } as React.CSSProperties}
                 onClick={() => setFont(id)}
               >
                 {FONT_STACKS[id].label}

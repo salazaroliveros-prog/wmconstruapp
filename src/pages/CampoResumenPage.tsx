@@ -287,86 +287,86 @@ export default function CampoResumenPage() {
   return (
     <div className="space-y-4">
       {/* Encabezado */}
-      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+      <div className="flex flex-col items-end justify-between gap-4">
         <div>
-          <h1 className="text-xl font-bold text-slate-900">Resumen de campo</h1>
-          <p className="text-slate-500 text-sm">
+          <h1 className="text-xl font-bold text-glass-primary">Resumen de campo</h1>
+          <p className="text-muted text-sm">
             Panel operativo para el residente de obra: KPIs, cotizaciones rápidas y alertas.
           </p>
         </div>
-        <div className="flex flex-col sm:flex-row gap-2">
-          <Link to="/projects" className="px-4 py-2 text-sm font-semibold text-slate-700 bg-slate-100 rounded-lg hover:bg-slate-200 transition-colors">
+        <div className="flex flex-col gap-2">
+          <Link to="/projects" className="p-3 text-sm font-semibold text-subtle bg-glass-muted rounded-md hover:bg-glass-strong transition-colors">
             Volver a proyectos
           </Link>
         </div>
       </div>
 
       {proyecto && (
-        <div className="bg-white border border-slate-200 rounded-lg p-4 mb-2">
+        <div className="surface-card p-4 mb-2">
           <div className="flex flex-wrap items-center gap-4 text-sm">
-            <span className="font-semibold text-slate-900">{proyecto.codigo_proyecto}</span>
-            <span className="text-slate-500">·</span>
-            <span className="font-bold text-teal-900">{proyecto.nombre_proyecto}</span>
-            <span className="text-slate-500">·</span>
+            <span className="font-semibold text-glass-primary">{proyecto.codigo_proyecto}</span>
+            <span className="text-muted">·</span>
+            <span className="font-bold text-accent-strong">{proyecto.nombre_proyecto}</span>
+            <span className="text-muted">·</span>
             <span>{proyecto.municipio}, {proyecto.departamento_id}</span>
           </div>
         </div>
       )}
 
       {/* KPIs */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <div className="bg-white border border-slate-200 rounded-lg p-3">
-          <div className="text-[10px] uppercase font-semibold text-slate-500 mb-1">Presupuesto venta</div>
-          <div className="text-2xl font-bold text-slate-900">{formatCurrency(resumen.totalPresupuesto)}</div>
+      <div className="grid gap-3">
+        <div className="bg-glass-elevated border border-glass rounded-md p-3">
+          <div className="text-xs uppercase font-semibold text-muted mb-1">Presupuesto venta</div>
+          <div className="text-2xl font-bold text-glass-primary">{formatCurrency(resumen.totalPresupuesto)}</div>
         </div>
-        <div className="bg-white border border-slate-200 rounded-lg p-3">
-          <div className="text-[10px] uppercase font-semibold text-slate-500 mb-1">Avance físico</div>
-          <div className={`text-2xl font-bold ${resumen.totalAvance >= 75 ? 'text-emerald-700' : 'text-slate-900'}`}>
+        <div className="bg-glass-elevated border border-glass rounded-md p-3">
+          <div className="text-xs uppercase font-semibold text-muted mb-1">Avance físico</div>
+          <div className={`text-2xl font-bold ${resumen.totalAvance >= 75 ? 'text-glass-success' : 'text-glass-primary'}`}>
             {formatPercent(resumen.totalAvance, 1)}
           </div>
         </div>
-        <div className="bg-white border border-slate-200 rounded-lg p-3">
-          <div className="text-[10px] uppercase font-semibold text-slate-500 mb-1">Facturado</div>
-          <div className="text-2xl font-bold text-slate-900">{formatCurrency(resumen.totalFacturado)}</div>
+        <div className="bg-glass-elevated border border-glass rounded-md p-3">
+          <div className="text-xs uppercase font-semibold text-muted mb-1">Facturado</div>
+          <div className="text-2xl font-bold text-glass-primary">{formatCurrency(resumen.totalFacturado)}</div>
         </div>
-        <div className="bg-white border border-slate-200 rounded-lg p-3">
-          <div className="text-[10px] uppercase font-semibold text-slate-500 mb-1">Pagado</div>
-          <div className="text-2xl font-bold text-emerald-700">{formatCurrency(resumen.totalPagado)}</div>
+        <div className="bg-glass-elevated border border-glass rounded-md p-3">
+          <div className="text-xs uppercase font-semibold text-muted mb-1">Pagado</div>
+          <div className="text-2xl font-bold text-glass-success">{formatCurrency(resumen.totalPagado)}</div>
         </div>
-        <div className="bg-white border border-slate-200 rounded-lg p-3">
-          <div className="text-[10px] uppercase font-semibold text-slate-500 mb-1">Pendiente cobro</div>
-          <div className={`text-2xl font-bold ${resumen.totalPendiente > 0 ? 'text-rose-700' : 'text-emerald-700'}`}>
+        <div className="bg-glass-elevated border border-glass rounded-md p-3">
+          <div className="text-xs uppercase font-semibold text-muted mb-1">Pendiente cobro</div>
+          <div className={`text-2xl font-bold ${resumen.totalPendiente > 0 ? 'text-glass-danger' : 'text-glass-success'}`}>
             {formatCurrency(resumen.totalPendiente)}
           </div>
         </div>
-        <div className="bg-white border border-slate-200 rounded-lg p-3">
-          <div className="text-[10px] uppercase font-semibold text-slate-500 mb-1">Renglones completados</div>
-          <div className="text-2xl font-bold text-slate-900">
+        <div className="bg-glass-elevated border border-glass rounded-md p-3">
+          <div className="text-xs uppercase font-semibold text-muted mb-1">Renglones completados</div>
+          <div className="text-2xl font-bold text-glass-primary">
             {resumen.renglonesCompletados} / {resumen.totalRenglones}
           </div>
         </div>
       </div>
 
       {/* Alertas operativas */}
-      <div className="bg-white border border-slate-200 rounded-lg overflow-hidden">
-        <div className="p-4 border-b border-slate-200 flex items-center justify-between">
+      <div className="surface-card overflow-hidden">
+        <div className="p-4 border-b border-glass flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <span className="text-sm font-bold text-slate-900">⚠️ Alertas operativas</span>
+            <span className="text-sm font-bold text-glass-primary">⚠️ Alertas operativas</span>
             {alertasNoLeidas.length > 0 && (
-              <span className="text-[10px] font-bold rounded-full bg-rose-100 text-rose-700 px-2 py-0.5">
+              <span className="text-xs font-bold rounded-full bg-glass-danger-soft text-glass-danger px-2 py-0.5">
                 {alertasNoLeidas.length} nuevas
               </span>
             )}
           </div>
           {puedeVerAlertasPanel && alertasCriticas.length > 0 && (
-            <span className="text-[10px] font-bold rounded-full bg-rose-100 text-rose-700 px-2 py-0.5">
+            <span className="text-xs font-bold rounded-full bg-glass-danger-soft text-glass-danger px-2 py-0.5">
               🔴 {alertasCriticas.length} críticas
             </span>
           )}
         </div>
         <div className="p-3">
           {alertas.length === 0 ? (
-            <div className="text-center py-6 text-slate-400 text-sm">
+            <div className="text-center py-6 text-subtle text-sm">
               ✅ No hay alertas operativas pendientes
             </div>
           ) : (
@@ -376,36 +376,36 @@ export default function CampoResumenPage() {
                   key={a.id}
                   className={`flex items-center justify-between gap-3 p-2 rounded border ${
                     a.leida
-                      ? 'border-slate-200 bg-slate-50'
-                      : 'border-teal-200 bg-teal-50'
+                      ? 'border-glass bg-glass-subtle'
+                      : 'border-glass-accent bg-glass-accent-soft'
                   }`}
                 >
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-1.5">
                       <span
-                        className={`text-[10px] font-bold rounded-full px-1.5 py-0.5 ${
+                        className={`text-xs font-bold rounded-full px-1.5 py-0.5 ${
                           a.severidad === 'CRITICA'
-                            ? 'bg-rose-100 text-rose-700'
+                            ? 'bg-glass-danger-soft text-glass-danger'
                             : a.severidad === 'ALTA'
-                            ? 'bg-amber-100 text-amber-700'
+                            ? 'bg-amber-100 text-glass-warning'
                             : a.severidad === 'MEDIA'
-                            ? 'bg-blue-100 text-blue-700'
-                            : 'bg-emerald-100 text-emerald-700'
+                            ? 'bg-glass-primary-soft text-glass-primary'
+                            : 'bg-glass-success-soft text-glass-success'
                         }`}
                       >
                         {a.severidad}
                       </span>
-                      <span className="text-sm font-semibold text-slate-900 truncate">
+                      <span className="text-sm font-semibold text-glass-primary truncate">
                         {a.titulo}
                       </span>
                       {!a.leida && (
-                        <span className="text-[10px] font-bold text-teal-600 bg-teal-50 px-1.5 py-0.5 rounded">
+                        <span className="text-xs font-bold text-glass-accent bg-glass-accent-soft px-1.5 py-0.5 rounded">
                           Nuevo
                         </span>
                       )}
                     </div>
-                    <p className="text-[11px] text-slate-600 truncate">{a.descripcion}</p>
-                    <p className="text-[10px] text-slate-400 mt-0.5">
+                    <p className="text-xs text-subtle truncate">{a.descripcion}</p>
+                    <p className="text-xs text-subtle mt-0.5">
                       {formatDate(a.fecha)} ·
                       {a.tipo.replace(/_/g, ' ')}
                     </p>
@@ -413,14 +413,14 @@ export default function CampoResumenPage() {
                   <button
                     type="button"
                     onClick={() => handleMarcarAlertaLeida(a.id)}
-                    className="text-[10px] text-slate-400 hover:text-teal-600 underline decoration-1"
+                    className="text-xs text-subtle hover:text-glass-accent underline"
                   >
                     {a.leida ? 'Leída' : 'Marcar leída'}
                   </button>
                 </div>
               ))}
               {alertas.length > 10 && (
-                <p className="text-[10px] text-slate-400 text-center mt-2">
+                <p className="text-xs text-subtle text-center mt-2">
                   +{alertas.length - 10} alertas más
                 </p>
               )}
@@ -430,18 +430,18 @@ export default function CampoResumenPage() {
       </div>
 
       {/* Cotización rápida */}
-      <div className="bg-white border border-slate-200 rounded-lg overflow-hidden">
-        <div className="p-4 border-b border-slate-200 flex items-center justify-between">
-          <h2 className="text-sm font-bold text-slate-900 flex items-center gap-1">
+      <div className="surface-card overflow-hidden">
+        <div className="p-4 border-b border-glass flex items-center justify-between">
+          <h2 className="text-sm font-bold text-glass-primary flex items-center gap-1">
             📝 Cotización rápida
           </h2>
           <button
             type="button"
             onClick={() => setMostrarCotizacionRapida((v) => !v)}
-            className={`text-[11px] font-semibold rounded border px-2.5 py-1 transition-colors ${
+            className={`text-xs font-semibold rounded border px-2.5 py-1 transition-colors ${
               mostrarCotizacionRapida
-                ? 'bg-teal-50 text-teal-700 border-teal-200'
-                : 'bg-slate-50 text-slate-600 border-slate-200'
+                ? 'bg-glass-accent-soft text-glass-accent-strong border-glass-accent'
+                : 'bg-glass-subtle text-subtle border-glass'
             }`}
           >
             {mostrarCotizacionRapida ? 'Ocultar formulario' : 'Nueva cotización rápida'}
@@ -450,9 +450,9 @@ export default function CampoResumenPage() {
 
         {mostrarCotizacionRapida && (
           <div className="p-4">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div className="grid gap-3">
               <div>
-                <label className="block text-[11px] uppercase font-semibold text-slate-500 mb-1">
+                <label className="block text-xs uppercase font-semibold text-muted mb-1">
                   Número cotización
                 </label>
                 <input
@@ -461,47 +461,47 @@ export default function CampoResumenPage() {
                   onChange={(e) =>
                     setCotForm({ ...cotForm, numero_cotizacion: e.target.value })
                   }
-                  className="block w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none"
+                  className="input-glass"
                   placeholder="COT-001"
                 />
               </div>
               <div>
-                <label className="block text-[11px] uppercase font-semibold text-slate-500 mb-1">
+                <label className="block text-xs uppercase font-semibold text-muted mb-1">
                   Cliente
                 </label>
                 <select
                   value={cotForm.cliente_id}
                   onChange={(e) => setCotForm({ ...cotForm, cliente_id: e.target.value })}
-                  className="block w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none"
+                  className="input-glass"
                 >
                   <option value="">Seleccionar cliente</option>
                 </select>
               </div>
               <div>
-                <label className="block text-[11px] uppercase font-semibold text-slate-500 mb-1">
+                <label className="block text-xs uppercase font-semibold text-muted mb-1">
                   Fecha emisión
                 </label>
                 <input
                   type="date"
                   value={cotForm.fecha_emision}
                   onChange={(e) => setCotForm({ ...cotForm, fecha_emision: e.target.value })}
-                  className="block w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none"
+                  className="input-glass"
                 />
               </div>
               <div>
-                <label className="block text-[11px] uppercase font-semibold text-slate-500 mb-1">
+                <label className="block text-xs uppercase font-semibold text-muted mb-1">
                   Días validez
                 </label>
                 <input
                   type="number"
                   value={cotForm.dias_validez}
                   onChange={(e) => setCotForm({ ...cotForm, dias_validez: Number(e.target.value) || 15 })}
-                  className="block w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none"
+                  className="input-glass"
                   min="1"
                 />
               </div>
-              <div className="col-span-full sm:col-span-2 lg:col-span-4">
-                <label className="block text-[11px] uppercase font-semibold text-slate-500 mb-1">
+              <div className="col-span-full">
+                <label className="block text-xs uppercase font-semibold text-muted mb-1">
                   Condiciones de pago
                 </label>
                 <input
@@ -510,28 +510,28 @@ export default function CampoResumenPage() {
                   onChange={(e) =>
                     setCotForm({ ...cotForm, condiciones_pago: e.target.value })
                   }
-                  className="block w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none"
+                  className="input-glass"
                   placeholder="Ej. 50% anticipo, 50% contra entrega"
                 />
               </div>
-              <div className="col-span-full sm:col-span-2 lg:col-span-4">
-                <label className="block text-[11px] uppercase font-semibold text-slate-500 mb-1">
+              <div className="col-span-full">
+                <label className="block text-xs uppercase font-semibold text-muted mb-1">
                   Notas de alcance
                 </label>
                 <input
                   type="text"
                   value={cotForm.notas_alcance}
                   onChange={(e) => setCotForm({ ...cotForm, notas_alcance: e.target.value })}
-                  className="block w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none"
+                  className="input-glass"
                   placeholder="Alcance de la cotización rápida"
                 />
               </div>
-              <div className="flex items-end lg:col-span-2">
+              <div className="flex items-end">
                 <button
                   type="button"
                   onClick={handleGenerarCotizacionRapida}
                   disabled={!proyectoIdFromUrl || !cotForm.cliente_id}
-                  className="w-full py-2.5 rounded-lg font-semibold text-sm transition-colors disabled:opacity-50 bg-teal-700 text-white hover:bg-teal-800"
+                  className="btn-glass-primary w-full py-3"
                 >
                   Generar cotización rápida
                 </button>
@@ -542,12 +542,12 @@ export default function CampoResumenPage() {
       </div>
 
       {/* Renglones del proyecto (resumen tabular) */}
-      <div className="bg-white border border-slate-200 rounded-lg overflow-hidden">
-        <div className="p-3 border-b border-slate-200 flex items-center justify-between">
-          <h2 className="text-sm font-bold text-slate-900">Renglones del proyecto</h2>
+      <div className="surface-card overflow-hidden">
+        <div className="p-3 border-b border-glass flex items-center justify-between">
+          <h2 className="text-sm font-bold text-glass-primary">Renglones del proyecto</h2>
           <Link
             to="/schedule"
-            className="text-[10px] text-teal-600 hover:text-teal-800 underline decoration-1 font-semibold"
+            className="text-xs text-glass-accent hover:text-glass-accent underline font-semibold"
           >
             Ver cronograma →
           </Link>
@@ -597,12 +597,12 @@ export default function CampoResumenPage() {
                 const ev = v as string
                 const color =
                   ev === 'COMPLETADO'
-                    ? 'text-emerald-700 bg-emerald-50 border-emerald-200'
+                    ? 'text-glass-success bg-glass-success-soft border-glass-success'
                     : ev === 'EN_PROCESO' || ev === 'ACTIVO'
-                    ? 'text-amber-700 bg-amber-50 border-amber-200'
-                    : 'text-slate-700 bg-slate-50 border-slate-200'
+                    ? 'text-glass-warning bg-amber-50 border-glass-warning'
+                    : 'text-subtle bg-glass-subtle border-glass'
                 return (
-                  <span className={`text-[10px] font-bold rounded-full px-2 py-0.5 border ${color}`}>
+                  <span className={`text-xs font-bold rounded-full px-2 py-0.5 border ${color}`}>
                     {ESTADO_EJECUCION_LABELS[ev] ?? ev}
                   </span>
                 )
@@ -622,8 +622,8 @@ export default function CampoResumenPage() {
         />
       </div>
 
-      {cargando && <p className="text-[10px] text-teal-600 animate-pulse">Cargando resumen de campo…</p>}
-      {error && <p className="text-[11px] text-rose-600">{error}</p>}
+      {cargando && <p className="text-xs text-glass-accent animate-pulse">Cargando resumen de campo…</p>}
+      {error && <p className="text-xs text-glass-danger">{error}</p>}
     </div>
   )
 }

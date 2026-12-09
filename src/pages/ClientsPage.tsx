@@ -129,25 +129,25 @@ export default function ClientsPage() {
 
   const getTipoColor = (tipo: TipoPersona) =>
     tipo === 'JURIDICA'
-      ? 'text-blue-700 bg-blue-50 border-blue-200'
-      : 'text-emerald-700 bg-emerald-50 border-emerald-200'
+      ? 'badge-glass-primary'
+      : 'badge-glass-success'
 
   if (cargando) {
     return (
       <div className="flex min-h-[400px] items-center justify-center">
-        <p className="text-sm text-slate-500 font-medium">Cargando clientes…</p>
+        <p className="text-sm text-muted font-medium">Cargando clientes…</p>
       </div>
     )
   }
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <div className="flex flex-col items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <Logo style={{ width: 32, height: 32 }} />
           <div>
-            <h1 className="text-lg font-bold text-slate-900">Clientes</h1>
-            <p className="text-xs text-slate-500">
+            <h1 className="text-lg font-bold text-glass-primary">Clientes</h1>
+            <p className="text-xs text-muted">
               Registro de clientes (individual / jurídica) con NIT y DPI.
             </p>
           </div>
@@ -155,14 +155,14 @@ export default function ClientsPage() {
         <button
           type="button"
           onClick={() => setFormAbierto(true)}
-          className="inline-flex items-center gap-2 rounded-lg bg-teal-700 px-3 py-2 text-xs font-semibold text-white hover:bg-teal-800"
+          className="btn-glass-primary text-xs font-semibold"
         >
           + Nuevo cliente
         </button>
       </div>
 
       {/* Métricas */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+      <div className="grid gap-3">
         <CompactMetric label="Total clientes" value={totalClientes.toString()} trendColor="neutral" icon="👥" />
         <CompactMetric label="Individuales" value={clientesIndividuales.toString()} trendColor="neutral" icon="👤" />
         <CompactMetric label="Jurídicos" value={clientesJuridicos.toString()} trendColor="neutral" icon="🏢" />
@@ -170,7 +170,7 @@ export default function ClientsPage() {
       </div>
 
       {/* Tabla */}
-      <div className="rounded-xl border border-slate-200 bg-white shadow-sm">
+      <div className="surface-card">
         <DataTable
           data={clientes as unknown as Record<string, unknown>[]}
           keyField="id"
@@ -182,7 +182,7 @@ export default function ClientsPage() {
               const label = TIPO_OPTIONS.find((o) => o.value === tipo)?.label ?? tipo
               const color = getTipoColor(tipo)
               return (
-                <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold border ${color}`}>
+                <span className={`badge-glass px-2 py-0.5 text-xs font-bold ${color}`}>
                   {label}
                 </span>
               )
@@ -195,47 +195,43 @@ export default function ClientsPage() {
           ]}
           emptyMessage="No hay clientes registrados aún."
           emptyIcon="👥"
-          className="mt-0"
-          style={{ border: 'none', borderRadius: 0, boxShadow: 'none', background: 'transparent' }}
         />
       </div>
 
       {/* Modal de creación de cliente */}
       {formAbierto && (
         <div
-          className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm"
+          className="fixed inset-0 z-50 bg-glass-transparent backdrop-blur-sm"
           onClick={() => setFormAbierto(false)}
         >
           <div
             className="fixed inset-0 z-50 overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex min-h-full items-center justify-center p-4 sm:p-6">
+            <div className="flex min-h-full items-center justify-center p-4">
               <form
                 onSubmit={handleSubmit}
-                className="w-full max-w-md rounded-xl border border-slate-200 bg-white p-6 shadow-lg"
+                className="w-full max-w-md surface-card p-6"
               >
                 <div className="flex items-center justify-between mb-4">
-                  <h2 className="text-lg font-bold text-slate-900">Nuevo cliente</h2>
+                  <h2 className="text-lg font-bold text-glass-primary">Nuevo cliente</h2>
                   <button
                     type="button"
                     onClick={() => setFormAbierto(false)}
-                    className="rounded-md p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
+                    className="rounded-md p-1.5 text-muted hover:bg-glass-muted hover:text-glass-primary"
                     aria-label="Cerrar"
                   >
                     ✕
                   </button>
                 </div>
 
-                <div className="grid grid-cols-1 gap-4">
+                <div className="grid gap-4">
                   <div>
-                    <label className="block text-[11px] uppercase font-semibold text-slate-500 mb-1">
+                    <label className="block text-xs uppercase font-semibold text-muted mb-1">
                       Tipo de persona
                     </label>
                     <select
-                      className={`block w-full rounded-lg border px-3 py-1.5 text-sm ${
-                        errores.tipo_persona ? 'border-rose-500' : 'border-slate-300'
-                      } focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none`}
+                      className={`input-glass text-sm ${errores.tipo_persona ? 'border-glass-danger' : 'border-glass'}`}
                       value={formData.tipo_persona ?? ''}
                       onChange={(e) => handleSelectChange('tipo_persona', e.target.value as TipoPersona)}
                     >
@@ -247,85 +243,79 @@ export default function ClientsPage() {
                       ))}
                     </select>
                     {errores.tipo_persona && (
-                      <p className="mt-1 text-[11px] text-rose-600">{errores.tipo_persona}</p>
+                      <p className="mt-1 text-xs text-glass-danger">{errores.tipo_persona}</p>
                     )}
                   </div>
 
                   <div>
-                    <label className="block text-[11px] uppercase font-semibold text-slate-500 mb-1">
+                    <label className="block text-xs uppercase font-semibold text-muted mb-1">
                       Nombre o Razón Social
                     </label>
                     <input
                       type="text"
-                      className={`block w-full rounded-lg border px-3 py-1.5 text-sm ${
-                        errores.nombre_razon_social ? 'border-rose-500' : 'border-slate-300'
-                      } focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none`}
+                      className={`input-glass text-sm ${errores.nombre_razon_social ? 'border-glass-danger' : 'border-glass'}`}
                       value={formData.nombre_razon_social ?? ''}
                       onChange={(e) => handleInputChange('nombre_razon_social', e.target.value)}
                       placeholder="Ej. Constructora XYZ S.A. / Juan Pérez"
                     />
                     {errores.nombre_razon_social && (
-                      <p className="mt-1 text-[11px] text-rose-600">{errores.nombre_razon_social}</p>
+                      <p className="mt-1 text-xs text-glass-danger">{errores.nombre_razon_social}</p>
                     )}
                   </div>
 
-                  <div className="grid grid-cols-2 gap-4">
+                  <div className="grid gap-4">
                     <div>
-                      <label className="block text-[11px] uppercase font-semibold text-slate-500 mb-1">
+                      <label className="block text-xs uppercase font-semibold text-muted mb-1">
                         NIT
                       </label>
                       <input
                         type="text"
-                        className={`block w-full rounded-lg border px-3 py-1.5 text-sm ${
-                          errores.nit ? 'border-rose-500' : 'border-slate-300'
-                        } focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none`}
+className={`input-glass text-sm ${errores.nit ? 'border-glass-danger' : 'border-glass'}`}
                         value={formData.nit ?? ''}
                         onChange={(e) => handleInputChange('nit', e.target.value)}
                         placeholder="Ej. 1234567-8"
                       />
                       {errores.nit && (
-                        <p className="mt-1 text-[11px] text-rose-600">{errores.nit}</p>
+                        <p className="mt-1 text-xs text-glass-danger">{errores.nit}</p>
                       )}
                     </div>
                     <div>
-                      <label className="block text-[11px] uppercase font-semibold text-slate-500 mb-1">
+                      <label className="block text-xs uppercase font-semibold text-muted mb-1">
                         DPI Representante
                       </label>
                       <input
                         type="text"
-                        className={`block w-full rounded-lg border px-3 py-1.5 text-sm ${
-                          errores.dpi_representante ? 'border-rose-500' : 'border-slate-300'
-                        } focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none`}
+className={`input-glass text-sm ${errores.dpi_representante ? 'border-glass-danger' : 'border-glass'}`}
                         value={formData.dpi_representante ?? ''}
                         onChange={(e) => handleInputChange('dpi_representante', e.target.value)}
                         placeholder="Ej. 1234 56789 1011"
                       />
                       {errores.dpi_representante && (
-                        <p className="mt-1 text-[11px] text-rose-600">{errores.dpi_representante}</p>
+                        <p className="mt-1 text-xs text-glass-danger">{errores.dpi_representante}</p>
                       )}
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-4">
+                  <div className="grid gap-4">
                     <div>
-                      <label className="block text-[11px] uppercase font-semibold text-slate-500 mb-1">
+                      <label className="block text-xs uppercase font-semibold text-muted mb-1">
                         Teléfono
                       </label>
                       <input
                         type="text"
-                        className={`block w-full rounded-lg border px-3 py-1.5 text-sm border-slate-300 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none`}
+                        className="input-glass text-sm"
                         value={formData.telefono ?? ''}
                         onChange={(e) => handleInputChange('telefono', e.target.value)}
                         placeholder="Ej. 5555-1234"
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] uppercase font-semibold text-slate-500 mb-1">
+                      <label className="block text-xs uppercase font-semibold text-muted mb-1">
                         Correo
                       </label>
                       <input
                         type="email"
-                        className={`block w-full rounded-lg border px-3 py-1.5 text-sm border-slate-300 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none`}
+                        className="input-glass text-sm"
                         value={formData.correo ?? ''}
                         onChange={(e) => handleInputChange('correo', e.target.value)}
                         placeholder="ejemplo@empresa.com.gt"
@@ -334,11 +324,11 @@ export default function ClientsPage() {
                   </div>
 
                   <div>
-                    <label className="block text-[11px] uppercase font-semibold text-slate-500 mb-1">
+                    <label className="block text-xs uppercase font-semibold text-muted mb-1">
                       Dirección
                     </label>
                     <textarea
-                      className={`block w-full rounded-lg border px-3 py-1.5 text-sm border-slate-300 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none`}
+                      className="textarea-glass text-sm"
                       value={formData.direccion ?? ''}
                       onChange={(e) => handleInputChange('direccion', e.target.value)}
                       placeholder="Dirección completa del cliente"
@@ -351,7 +341,7 @@ export default function ClientsPage() {
                   <button
                     type="button"
                     onClick={() => setFormAbierto(false)}
-                    className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+                    className="btn-glass-secondary text-xs font-semibold disabled:opacity-50"
                     disabled={envio}
                   >
                     Cancelar
@@ -359,7 +349,7 @@ export default function ClientsPage() {
                   <button
                     type="submit"
                     disabled={envio}
-                    className="rounded-lg bg-teal-700 px-4 py-2 text-xs font-semibold text-white hover:bg-teal-800 disabled:opacity-50"
+                    className="btn-glass-primary text-xs font-semibold disabled:opacity-50"
                   >
                     {envio ? 'Guardando…' : 'Crear cliente'}
                   </button>

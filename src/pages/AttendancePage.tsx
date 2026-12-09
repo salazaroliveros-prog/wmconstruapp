@@ -41,11 +41,11 @@ import Logo from '../components/Logo'
 type EstadoAsistencia = 'PRESENTE' | 'MEDIO_DIA' | 'AUSENTE' | 'PERMISO_GOCE' | 'SUSPENDIDO'
 
 const ESTADO_ASISTENCIA_OPTIONS: { value: EstadoAsistencia; label: string; color: string }[] = [
-  { value: 'PRESENTE', label: 'Presente', color: 'text-emerald-700 bg-emerald-50 border-emerald-200' },
-  { value: 'MEDIO_DIA', label: 'Medio día', color: 'text-amber-700 bg-amber-50 border-amber-200' },
-  { value: 'AUSENTE', label: 'Ausente', color: 'text-rose-700 bg-rose-50 border-rose-200' },
-  { value: 'PERMISO_GOCE', label: 'Permiso/goce', color: 'text-blue-700 bg-blue-50 border-blue-200' },
-  { value: 'SUSPENDIDO', label: 'Suspendido', color: 'text-slate-700 bg-slate-100 border-slate-200' },
+  { value: 'PRESENTE', label: 'Presente', color: 'badge-glass-success' },
+  { value: 'MEDIO_DIA', label: 'Medio día', color: 'badge-glass-warning' },
+  { value: 'AUSENTE', label: 'Ausente', color: 'badge-glass-danger' },
+  { value: 'PERMISO_GOCE', label: 'Permiso/goce', color: 'badge-glass-primary' },
+  { value: 'SUSPENDIDO', label: 'Suspendido', color: 'badge-glass-muted' },
 ]
 
 interface AsistenciaRegistroForm {
@@ -235,7 +235,7 @@ export default function AttendancePage() {
 
   const getEstadoColor = (estado: EstadoAsistencia) =>
     ESTADO_ASISTENCIA_OPTIONS.find((o) => o.value === estado)?.color ||
-    'text-slate-700 bg-slate-100 border-slate-200'
+    'badge-glass-muted'
 
   const getPersonalNombre = (contrato: ContratoConPersonal) => {
     // La implementación actual del almacén no retorna Personal directamente desde contratos.
@@ -246,19 +246,19 @@ export default function AttendancePage() {
   if (cargando) {
     return (
       <div className="flex min-h-[400px] items-center justify-center">
-        <p className="text-sm text-slate-500 font-medium">Cargando asistencia…</p>
+        <p className="text-sm text-muted font-medium">Cargando asistencia…</p>
       </div>
     )
   }
 
   if (!proyecto) {
     return (
-      <div className="min-h-[400px] flex flex-col items-center justify-center text-slate-500">
+      <div className="min-h-[400px] flex flex-col items-center justify-center text-muted">
         <p className="text-sm font-medium">Proyecto no encontrado.</p>
         <button
           type="button"
           onClick={() => navigate('/projects')}
-          className="mt-4 inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+          className="mt-4 btn-glass-secondary text-xs font-semibold"
         >
           ← Volver a proyectos
         </button>
@@ -272,36 +272,32 @@ export default function AttendancePage() {
         <div className="flex items-center gap-3">
           <Logo style={{ width: 32, height: 32 }} />
           <div>
-            <h1 className="text-lg font-bold text-slate-900">Asistencia diaria</h1>
-            <p className="text-xs text-slate-500">
+            <h1 className="text-lg font-bold text-glass-primary">Asistencia diaria</h1>
+            <p className="text-xs text-muted">
               Control de personal y cuadrillas · {proyecto.codigo_proyecto}
             </p>
           </div>
         </div>
         <div className="flex items-center gap-2">
-          <input
-            type="date"
-            value={fechaSeleccionada}
-            onChange={(e) => setFechaSeleccionada(e.target.value)}
-            className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none"
-          />
-          <button
-            type="button"
-            onClick={handleGuardarAsistencia}
-            disabled={guardando || !registroForm.contratoId}
-            className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
-              guardando || !registroForm.contratoId
-                ? 'bg-slate-300 text-slate-500 cursor-not-allowed'
-                : 'bg-teal-700 text-white hover:bg-teal-800'
-            }`}
-          >
-            {guardando ? 'Guardando…' : 'Registrar asistencia'}
-          </button>
+            <input
+              type="date"
+              value={fechaSeleccionada}
+              onChange={(e) => setFechaSeleccionada(e.target.value)}
+              className="input-glass text-xs font-semibold"
+            />
+            <button
+              type="button"
+              onClick={handleGuardarAsistencia}
+              disabled={guardando || !registroForm.contratoId}
+              className={`btn-glass-full text-xs font-semibold ${guardando || !registroForm.contratoId ? 'cursor-not-allowed opacity-50' : 'btn-glass-primary'}`}
+            >
+              {guardando ? 'Guardando…' : 'Registrar asistencia'}
+            </button>
         </div>
       </div>
 
       {/* Métricas */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+      <div className="grid gap-3">
         <CompactMetric
           label="Contratos vigentes"
           value={contratosConPersonal.length.toString()}
@@ -328,19 +324,19 @@ export default function AttendancePage() {
         />
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+      <div className="grid gap-4">
         {/* Panel izquierdo: registro de asistencia */}
-        <div className="lg:col-span-1 space-y-4">
-          <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-            <h2 className="text-sm font-bold text-slate-900 mb-3">Registrar asistencia</h2>
+        <div className="space-y-4">
+          <div className="surface-card p-4">
+            <h2 className="text-sm font-bold text-glass-primary mb-3">Registrar asistencia</h2>
 
             <div className="space-y-3">
               <div>
-                <label className="block text-[11px] uppercase font-semibold text-slate-500 mb-1">
+                <label className="block text-xs uppercase font-semibold text-muted mb-1">
                   Contrato / Personal
                 </label>
                 <select
-                  className="block w-full rounded-lg border px-2.5 py-1.5 text-sm border-slate-300 focus:ring-2 focus:ring-teal-500 outline-none"
+                  className="input-glass text-sm"
                   value={registroForm.contratoId}
                   onChange={(e) => {
                     const contrato = contratosConPersonal.find((c) => c.id === e.target.value)
@@ -359,37 +355,37 @@ export default function AttendancePage() {
                   ))}
                 </select>
                 {errores.contratoId && (
-                  <p className="mt-1 text-[11px] text-rose-600">{errores.contratoId}</p>
+                  <p className="mt-1 text-xs text-glass-danger">{errores.contratoId}</p>
                 )}
               </div>
 
               <div>
-                <label className="block text-[11px] uppercase font-semibold text-slate-500 mb-1">
+                <label className="block text-xs uppercase font-semibold text-muted mb-1">
                   Fecha
                 </label>
                 <input
                   type="date"
-                  className="block w-full rounded-lg border px-2.5 py-1.5 text-sm border-slate-300 focus:ring-2 focus:ring-teal-500 outline-none"
+                  className="input-glass text-sm"
                   value={registroForm.fecha}
                   onChange={(e) => actualizarCampo('fecha', e.target.value)}
                 />
-                {errores.fecha && <p className="mt-1 text-[11px] text-rose-600">{errores.fecha}</p>}
+                {errores.fecha && <p className="mt-1 text-xs text-glass-danger">{errores.fecha}</p>}
               </div>
 
               <div>
-                <label className="block text-[11px] uppercase font-semibold text-slate-500 mb-1">
+                <label className="block text-xs uppercase font-semibold text-muted mb-1">
                   Estado de asistencia
                 </label>
-                <div className="grid grid-cols-3 gap-1">
+                <div className="grid gap-1">
                   {ESTADO_ASISTENCIA_OPTIONS.map((o) => (
                     <button
                       key={o.value}
                       type="button"
                       onClick={() => actualizarCampo('estadoAsistencia', o.value)}
-                      className={`rounded-lg border px-2 py-1.5 text-[10px] font-semibold transition-colors ${
+                      className={`btn-glass px-2 py-1 text-xs font-semibold transition-colors ${
                         registroForm.estadoAsistencia === o.value
-                          ? o.color.replace('text-', 'bg-').replace('-50', '-100') + ' text-slate-900'
-                          : 'border-slate-300 bg-white text-slate-600 hover:bg-slate-50'
+                          ? `${o.color} text-glass-primary`
+                          : 'border-glass-muted text-muted hover:bg-glass-muted'
                       }`}
                     >
                       {o.label}
@@ -398,9 +394,9 @@ export default function AttendancePage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid gap-3">
                 <div>
-                  <label className="block text-[11px] uppercase font-semibold text-slate-500 mb-1">
+                  <label className="block text-xs uppercase font-semibold text-muted mb-1">
                     Horas ordinarias
                   </label>
                   <input
@@ -408,16 +404,16 @@ export default function AttendancePage() {
                     step="0.5"
                     min="0"
                     max="24"
-                    className="block w-full rounded-lg border px-2.5 py-1.5 text-sm border-slate-300 focus:ring-2 focus:ring-teal-500 outline-none"
+                    className="input-glass text-sm"
                     value={registroForm.horasOrdinarias}
                     onChange={(e) => actualizarCampo('horasOrdinarias', Number(e.target.value) || 8)}
                   />
                   {errores.horasOrdinarias && (
-                    <p className="mt-1 text-[11px] text-rose-600">{errores.horasOrdinarias}</p>
+                    <p className="mt-1 text-xs text-glass-danger">{errores.horasOrdinarias}</p>
                   )}
                 </div>
                 <div>
-                  <label className="block text-[11px] uppercase font-semibold text-slate-500 mb-1">
+                  <label className="block text-xs uppercase font-semibold text-muted mb-1">
                     Horas extra
                   </label>
                   <input
@@ -425,21 +421,21 @@ export default function AttendancePage() {
                     step="0.5"
                     min="0"
                     max="12"
-                    className="block w-full rounded-lg border px-2.5 py-1.5 text-sm border-slate-300 focus:ring-2 focus:ring-teal-500 outline-none"
+                    className="input-glass text-sm"
                     value={registroForm.horasExtra}
                     onChange={(e) => actualizarCampo('horasExtra', Number(e.target.value) || 0)}
                   />
-                  {errores.horasExtra && <p className="mt-1 text-[11px] text-rose-600">{errores.horasExtra}</p>}
+                  {errores.horasExtra && <p className="mt-1 text-xs text-glass-danger">{errores.horasExtra}</p>}
                 </div>
               </div>
 
               <div>
-                <label className="block text-[11px] uppercase font-semibold text-slate-500 mb-1">
+                <label className="block text-xs uppercase font-semibold text-muted mb-1">
                   Observaciones
                 </label>
                 <textarea
                   rows={2}
-                  className="block w-full rounded-lg border px-2.5 py-1.5 text-sm border-slate-300 focus:ring-2 focus:ring-teal-500 outline-none"
+                  className="input-glass text-sm"
                   value={registroForm.observaciones}
                   onChange={(e) => actualizarCampo('observaciones', e.target.value)}
                   placeholder="Observaciones del día"
@@ -450,21 +446,21 @@ export default function AttendancePage() {
         </div>
 
         {/* Panel central: asistencias de la fecha seleccionada */}
-        <div className="lg:col-span-2 space-y-4">
-          <div className="rounded-xl border border-slate-200 bg-white shadow-sm">
-            <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3">
-              <h2 className="text-sm font-bold text-slate-900">
+        <div className="space-y-4">
+          <div className="surface-card">
+            <div className="flex items-center justify-between border-b border-glass-subtle px-4 py-3">
+              <h2 className="text-sm font-bold text-glass-primary">
                 Asistencia del {formatDate(fechaSeleccionada)}
               </h2>
-              <span className="text-[11px] font-semibold text-slate-500">
+              <span className="text-xs font-semibold text-muted">
                 {contratosConAsistenciaDelDia.length} de {contratosConPersonal.length} contratos registrados
               </span>
             </div>
-            <div className="divide-y divide-slate-100">
+            <div className="divide-y divide-glass-muted">
               {contratosConPersonal.length === 0 ? (
-                <div className="p-6 text-center text-slate-500">
+                <div className="p-6 text-center text-muted">
                   <p className="text-sm">No hay contratos vigentes para este proyecto.</p>
-                  <p className="text-[11px] text-slate-400 mt-1">
+                  <p className="text-xs text-muted mt-1">
                     Crea contratos en el módulo Equipo antes de registrar asistencia.
                   </p>
                 </div>
@@ -477,31 +473,31 @@ export default function AttendancePage() {
                   return (
                     <div
                       key={c.id}
-                      className="px-4 py-3 hover:bg-slate-50 border-b border-slate-50 flex items-center justify-between"
+                      className="px-4 py-3 hover:bg-glass-subtle border-b border-glass-muted flex items-center justify-between"
                     >
                       <div className="flex-1 min-w-0">
-                        <p className="text-sm font-semibold text-slate-900 mb-0.5">
+                          <p className="text-sm font-semibold text-glass-primary mb-0.5">
                           {getPersonalNombre(c)}
                         </p>
-                        <p className="text-[11px] text-slate-500">
+                          <p className="text-xs text-muted">
                           {c.puesto_asignado} · Contrato {c.codigo_contrato}
                         </p>
                       </div>
                       <div className="flex items-center gap-2">
-                        <span
-                          className={`rounded-full px-2 py-0.5 text-[10px] font-bold border ${estadoOpt?.color}`}
-                        >
+                          <span
+                            className={`badge-glass px-2 py-0.5 text-xs font-bold ${estadoOpt?.color}`}
+                          >
                           {estadoOpt?.label ?? 'Presente'}
                         </span>
                         {existente && (
-                          <span className="text-[11px] font-mono tabular-nums text-slate-600">
+                          <span className="text-xs tabular-nums text-muted">
                             {existente.horas_ordinarias}h +{existente.horas_extra}h extra
                           </span>
                         )}
                         <button
                           type="button"
                           onClick={() => eliminarAsistencia(existente!.id)}
-                          className="text-rose-600 hover:text-rose-800 hidden"
+                          className="text-glass-danger hover:text-glass-danger-strong hidden"
                           aria-label="Eliminar asistencia"
                         >
                           ✕
@@ -517,12 +513,12 @@ export default function AttendancePage() {
       </div>
 
       {/* Tabla de asistencias recientes */}
-      <div className="rounded-xl border border-slate-200 bg-white shadow-sm">
-        <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3">
-          <h2 className="text-sm font-bold text-slate-900">Asistencias recientes</h2>
+      <div className="surface-card">
+        <div className="flex items-center justify-between border-b border-glass-subtle px-4 py-3">
+          <h2 className="text-sm font-bold text-glass-primary">Asistencias recientes</h2>
           <Link
             to="/payroll"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+            className="btn-glass-secondary text-xs font-semibold"
           >
             Ir a planillas →
           </Link>
@@ -538,7 +534,7 @@ export default function AttendancePage() {
               const color = getEstadoColor(estado)
               const label = ESTADO_ASISTENCIA_OPTIONS.find((o) => o.value === estado)?.label ?? estado
               return (
-                <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold border ${color}`}>
+                <span className={`badge-glass px-2 py-0.5 text-xs font-bold ${color}`}>
                   {label}
                 </span>
               )
@@ -549,17 +545,15 @@ export default function AttendancePage() {
           ]}
           emptyMessage="No hay registros de asistencia."
           emptyIcon="📋"
-          className="mt-0"
-          style={{ border: 'none', borderRadius: 0, boxShadow: 'none', background: 'transparent' }}
         />
         {asistencias.length > 12 && (
-          <div className="px-4 py-2 text-[11px] text-slate-500 text-right">
+          <div className="px-4 py-2 text-xs text-muted text-right">
             Mostrando 12 de {asistencias.length} registros.
           </div>
         )}
       </div>
 
-      <div className="text-[11px] text-slate-400 text-right mt-2">
+      <div className="text-xs text-muted text-right mt-2">
         {currentPeriodLabel()} · GTQ · {formatRelative(new Date().toISOString())}
       </div>
     </div>
