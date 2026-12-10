@@ -51,6 +51,7 @@
   --glass-bg: rgba(255, 255, 255, 0.56);
   --glass-bg-strong: rgba(255, 255, 255, 0.78);
   --glass-bg-subtle: rgba(255, 255, 255, 0.42);
+  --glass-bg-hover: rgba(255, 255, 255, 0.72);
   --glass-border: rgba(255, 255, 255, 0.72);
   --glass-border-strong: rgba(255, 255, 255, 0.88);
   --glass-blur: 24px;
@@ -58,6 +59,14 @@
   --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.85);
   --glass-highlight-subtle: inset 0 0.5px 0 rgba(255, 255, 255, 0.55);
   --glass-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+
+  /* Fondo ambiental con esferas difuminadas para dar profundidad al cristal */
+  --orb-1: #6366f1;
+  --orb-2: #06b6d4;
+  --orb-3: #ec4899;
+  --orb-1-hover: #818cf8;
+  --orb-2-hover: #22d3ee;
+  --orb-3-hover: #f472b6;
 
   /* Gradientes de profundidad para tarjetas — más granulares */
   --glass-granular:
@@ -149,6 +158,7 @@
   --glass-bg: rgba(28, 38, 52, 0.62);
   --glass-bg-strong: rgba(28, 38, 52, 0.84);
   --glass-bg-subtle: rgba(28, 38, 52, 0.45);
+  --glass-bg-hover: rgba(28, 38, 52, 0.78);
   --glass-border: rgba(255, 255, 255, 0.1);
   --glass-border-strong: rgba(255, 255, 255, 0.16);
   --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.08);
@@ -193,6 +203,7 @@
   --glass-bg: rgba(10, 30, 64, 0.62);
   --glass-bg-strong: rgba(10, 30, 64, 0.84);
   --glass-bg-subtle: rgba(10, 30, 64, 0.45);
+  --glass-bg-hover: rgba(10, 30, 64, 0.78);
   --glass-border: rgba(186, 230, 253, 0.14);
   --glass-border-strong: rgba(186, 230, 253, 0.22);
   --glass-highlight: inset 0 1px 0 rgba(186, 230, 253, 0.15);
@@ -231,6 +242,7 @@
   --glass-bg: rgba(255, 255, 255, 0.68);
   --glass-bg-strong: rgba(255, 255, 255, 0.9);
   --glass-bg-subtle: rgba(255, 255, 255, 0.5);
+  --glass-bg-hover: rgba(255, 255, 255, 0.85);
   --glass-border: rgba(30, 42, 56, 0.12);
   --glass-border-strong: rgba(30, 42, 56, 0.2);
   --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.9);
@@ -442,10 +454,10 @@ select:focus-visible {
 }
 
 .glass-hover:hover {
-  background: var(--glass-granular), var(--glass-bg-strong);
+  background: var(--glass-granular), var(--glass-bg-hover);
   border-color: var(--glass-border-strong);
   box-shadow: var(--glass-highlight), var(--shadow-sm);
-  transform: translateY(-1px);
+  transform: translateY(-2px);
 }
 
 /* Animación de entrada escalonada */
@@ -466,6 +478,77 @@ select:focus-visible {
 @keyframes scale-in {
   from { opacity: 0; transform: scale(0.96); }
   to { opacity: 1; transform: scale(1); }
+}
+
+/* ---------- Fondo ambiental con esferas difuminadas ---------- */
+.ambient-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.65;
+  animation: float-orb 16s ease-in-out infinite alternate;
+}
+
+.orb-1 {
+  width: 420px;
+  height: 420px;
+  background: var(--orb-1);
+  top: -100px;
+  left: -80px;
+}
+
+.orb-2 {
+  width: 360px;
+  height: 360px;
+  background: var(--orb-2);
+  bottom: -80px;
+  right: -60px;
+  animation-delay: -5s;
+}
+
+.orb-3 {
+  width: 280px;
+  height: 280px;
+  background: var(--orb-3);
+  top: 40%;
+  left: 55%;
+  animation-delay: -10s;
+}
+
+@keyframes float-orb {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(45px, -35px) scale(1.12); }
+}
+
+/* Respetar preferencia de reducción de movimiento */
+@media (prefers-reduced-motion: reduce) {
+  .orb {
+    animation: none;
+  }
+  .glass-hover {
+    transition: none;
+  }
+  .glass-hover:hover {
+    transform: none;
+  }
+}
+
+/* Fallback para navegadores sin soporte de backdrop-filter */
+@supports not ((backdrop-filter: blur(10px)) or (-webkit-backdrop-filter: blur(10px))) {
+  .glass,
+  .glass-subtle,
+  .glass-strong {
+    background: var(--color-bg-elevated);
+    opacity: 0.96;
+  }
 }
 
 @keyframes pulse-soft {

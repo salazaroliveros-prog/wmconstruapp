@@ -8,6 +8,7 @@ import React, { useEffect, useMemo, useState } from 'react'
 import { Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import Login from './components/Login'
 import AppShell from './components/layout/AppShell'
+import AmbientBackground from './components/AmbientBackground'
 import ProjectsPage from './pages/ProjectsPage'
 import ProjectWorkspacePage from './pages/ProjectWorkspacePage'
 import BudgetFormPage from './pages/BudgetFormPage'
@@ -166,13 +167,16 @@ const [proyectoActivoId, setProyectoActivoId] = useState<string | null>(null)
   if (!user) {
     return (
       <>
+        <AmbientBackground />
         <Login onLoginSuccess={() => navigate('/')} />
       </>
     )
   }
 
   return (
-    <AppShell
+    <>
+      <AmbientBackground />
+      <AppShell
         seccionActiva={seccionActiva}
         onCambiarSeccion={(seccion) => {
           const modulo = appModules.find((m) => m.id === seccion)
@@ -217,6 +221,7 @@ const [proyectoActivoId, setProyectoActivoId] = useState<string | null>(null)
           <Route path="*" element={<Navigate to="/" replace />}/>
         </Routes>
       </AppShell>
-    )
-  }
+    </>
+  )
+}
 
