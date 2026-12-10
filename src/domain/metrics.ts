@@ -42,6 +42,13 @@ export interface DashboardMetrics {
   headcount: number
   recentActivity: ActivityItem[]
   
+  // Alertas adicionales
+  rejectedQuotes: number
+  pendingExpenses: number
+  pendingPayroll: number
+  budgetExceededProjects: number
+  staleProjects: number // Proyectos sin actividad en los últimos 30 días
+  
   // Indicadores del Valor Ganado (EVM)
   plannedValue: number        // Valor planificado
   earnedValue: number         // Valor ganado
@@ -66,7 +73,15 @@ const isOverdue = (record: ModuleRecord): boolean => {
 const isLowStock = (record: ModuleRecord): boolean => {
   const quantity = fieldNumber(record, 'quantity')
   const minimum = fieldNumber(record, 'minimum')
-  return minimum > 0 && quantity <= minimum
+  return minimum > 0 && quantity < minimum
+}
+
+const isStaleProject = (record: ModuleRecord): boolean => {
+  const updatedAt = new Date(record.updatedAt).getTime()
+  const thirtyDaysAgo = Date.now() - (30 * 24 * 60 * 60 * 1000)
+  const status = recordStatus(record).toLowerCase()
+  // Proyectos en ejecución sin actividad en los últimos 30 días
+  return (status === 'en ejecución' || status === 'en_ejecucion') && updatedAt < thirtyDaysAgo
 }
 
 /**
@@ -146,6 +161,19 @@ export const computeDashboardMetrics = (
   const costPerformanceIndex = actualCost > 0 ? earnedValue / actualCost : 1
   const schedulePerformanceIndex = plannedValue > 0 ? earnedValue / plannedValue : 1
 
+  // Calcular alertas adicionales
+  const rejectedQuotes = countByStatus(quotes, 'Rechazada')
+  const pendingExpenses = countByStatus(expenses, 'Pendiente')
+  const pendingPayroll = countByStatus(staff, 'Pendiente') + countByStatus(staff, 'Ausente')
+  const budgetExceededProjects = projects.filter((p) => {
+    const progress = fieldNumber(p, 'progress') || 0
+    const budget = fieldNumber(p, 'budget') || 0
+    const status = fieldText(p, 'status') || ''
+    // Proyectos en ejecución con progreso > 90% pero gastos que exceden presupuesto
+    return (status === 'En ejecución' || status === 'EN_EJECUCION') && progress > 90 && executedBudget > totalBudget
+  }).length
+  const staleProjects = projects.filter(isStaleProject).length
+
   return {
     hasProjects: projects.length > 0,
     hasBudget: totalBudget > 0,
@@ -162,6 +190,12 @@ export const computeDashboardMetrics = (
     inventoryValue: inventory.reduce((sum, item) => sum + fieldNumber(item, 'quantity'), 0),
     headcount: staff.length,
     recentActivity,
+    // Alertas adicionales
+    rejectedQuotes,
+    pendingExpenses,
+    pendingPayroll,
+    budgetExceededProjects,
+    staleProjects,
     // Indicadores del Valor Ganado (EVM)
     plannedValue: Math.round(plannedValue * 100) / 100,
     earnedValue: Math.round(earnedValue * 100) / 100,

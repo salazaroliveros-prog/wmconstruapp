@@ -55,18 +55,24 @@ export default function Dashboard({ userId, userLabel }: DashboardProps) {
 
   useEffect(() => {
     if (alertsNotified.current) return
-    if (metrics.overdueTasks > 0 || metrics.lowStockItems > 0) {
+    const alertCount = metrics.overdueTasks + metrics.lowStockItems + metrics.rejectedQuotes + metrics.pendingExpenses + metrics.pendingPayroll + metrics.budgetExceededProjects + metrics.staleProjects
+    if (alertCount > 0) {
       alertsNotified.current = true
       const parts: string[] = []
       if (metrics.overdueTasks > 0) parts.push(`${metrics.overdueTasks} tarea(s) atrasada(s)`)
       if (metrics.lowStockItems > 0) parts.push(`${metrics.lowStockItems} artículo(s) bajo mínimo`)
+      if (metrics.rejectedQuotes > 0) parts.push(`${metrics.rejectedQuotes} cotización(es) rechazada(s)`)
+      if (metrics.pendingExpenses > 0) parts.push(`${metrics.pendingExpenses} gasto(s) pendiente(s)`)
+      if (metrics.pendingPayroll > 0) parts.push(`${metrics.pendingPayroll} planilla(s) pendiente(s)`)
+      if (metrics.budgetExceededProjects > 0) parts.push(`${metrics.budgetExceededProjects} proyecto(s) con presupuesto excedido`)
+      if (metrics.staleProjects > 0) parts.push(`${metrics.staleProjects} proyecto(s) sin actividad reciente`)
       pushNotification({
         type: 'warning',
         title: 'Atención requerida',
         message: parts.join(' · '),
       })
     }
-  }, [metrics.overdueTasks, metrics.lowStockItems])
+  }, [metrics.overdueTasks, metrics.lowStockItems, metrics.rejectedQuotes, metrics.pendingExpenses, metrics.pendingPayroll, metrics.budgetExceededProjects, metrics.staleProjects])
 
   // Generate mock sparkline data based on metrics
   useEffect(() => {
@@ -386,6 +392,26 @@ export default function Dashboard({ userId, userLabel }: DashboardProps) {
             <li className={metrics.lowStockItems > 0 ? 'alert-warning' : 'alert-ok'} style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)', padding: 'var(--space-2) var(--space-3)', borderRadius: 'var(--radius-md)', fontSize: 'var(--text-sm)' }}>
               <span style={{ fontSize: 'var(--text-base)' }}>{metrics.lowStockItems > 0 ? '📦' : '✅'}</span>
               <p style={{ margin: 0 }}>Artículos bajo mínimo <strong style={{ fontVariantNumeric: 'tabular-nums' }}>{formatNumber(metrics.lowStockItems)}</strong></p>
+            </li>
+            <li className={metrics.rejectedQuotes > 0 ? 'alert-danger' : 'alert-ok'} style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)', padding: 'var(--space-2) var(--space-3)', borderRadius: 'var(--radius-md)', fontSize: 'var(--text-sm)' }}>
+              <span style={{ fontSize: 'var(--text-base)' }}>{metrics.rejectedQuotes > 0 ? '❌' : '✅'}</span>
+              <p style={{ margin: 0 }}>Cotizaciones rechazadas <strong style={{ fontVariantNumeric: 'tabular-nums' }}>{formatNumber(metrics.rejectedQuotes)}</strong></p>
+            </li>
+            <li className={metrics.pendingExpenses > 0 ? 'alert-warning' : 'alert-ok'} style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)', padding: 'var(--space-2) var(--space-3)', borderRadius: 'var(--radius-md)', fontSize: 'var(--text-sm)' }}>
+              <span style={{ fontSize: 'var(--text-base)' }}>{metrics.pendingExpenses > 0 ? '💳' : '✅'}</span>
+              <p style={{ margin: 0 }}>Gastos pendientes <strong style={{ fontVariantNumeric: 'tabular-nums' }}>{formatNumber(metrics.pendingExpenses)}</strong></p>
+            </li>
+            <li className={metrics.pendingPayroll > 0 ? 'alert-warning' : 'alert-ok'} style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)', padding: 'var(--space-2) var(--space-3)', borderRadius: 'var(--radius-md)', fontSize: 'var(--text-sm)' }}>
+              <span style={{ fontSize: 'var(--text-base)' }}>{metrics.pendingPayroll > 0 ? '👥' : '✅'}</span>
+              <p style={{ margin: 0 }}>Planillas pendientes <strong style={{ fontVariantNumeric: 'tabular-nums' }}>{formatNumber(metrics.pendingPayroll)}</strong></p>
+            </li>
+            <li className={metrics.budgetExceededProjects > 0 ? 'alert-danger' : 'alert-ok'} style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)', padding: 'var(--space-2) var(--space-3)', borderRadius: 'var(--radius-md)', fontSize: 'var(--text-sm)' }}>
+              <span style={{ fontSize: 'var(--text-base)' }}>{metrics.budgetExceededProjects > 0 ? '📉' : '✅'}</span>
+              <p style={{ margin: 0 }}>Presupuesto excedido <strong style={{ fontVariantNumeric: 'tabular-nums' }}>{formatNumber(metrics.budgetExceededProjects)}</strong></p>
+            </li>
+            <li className={metrics.staleProjects > 0 ? 'alert-warning' : 'alert-ok'} style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)', padding: 'var(--space-2) var(--space-3)', borderRadius: 'var(--radius-md)', fontSize: 'var(--text-sm)' }}>
+              <span style={{ fontSize: 'var(--text-base)' }}>{metrics.staleProjects > 0 ? '🕐' : '✅'}</span>
+              <p style={{ margin: 0 }}>Sin actividad reciente <strong style={{ fontVariantNumeric: 'tabular-nums' }}>{formatNumber(metrics.staleProjects)}</strong></p>
             </li>
           </ul>
         </article>

@@ -103,8 +103,59 @@ export default function ProjectWorkspacePage() {
   const balanceLabel = balanceNeto >= 0 ? 'Superávit' : 'Déficit'
   const balanceColor = balanceNeto >= 0 ? 'success' : 'danger'
 
+  // Calcular alertas específicas del proyecto
+  const projectAlerts = {
+    presupuestoExcedido: totalGastos > precioVentaTotal && proyecto.estado === 'EN_EJECUCION',
+    bajoAvance: avanceFisico < 30 && proyecto.estado === 'EN_EJECUCION',
+    sinRenglones: renglones.length === 0 && proyecto.estado === 'EN_EJECUCION',
+    renglonesAtrasados: renglones.filter((r) => r.porcentaje_avance_fisico < 50 && r.estado_ejecucion !== 'COMPLETADO').length,
+    balanceNegativo: balanceNeto < 0,
+  }
+
   return (
     <div className="space-y-4">
+      {/* Alertas del proyecto */}
+      {(projectAlerts.presupuestoExcedido || projectAlerts.bajoAvance || projectAlerts.sinRenglones || projectAlerts.renglonesAtrasados > 0 || projectAlerts.balanceNegativo) && (
+        <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 shadow-sm">
+          <div className="flex items-center gap-2 mb-3">
+            <span className="text-lg">⚠️</span>
+            <h3 className="text-sm font-bold text-amber-900">Alertas del proyecto</h3>
+          </div>
+          <ul className="space-y-2 text-xs text-amber-800">
+            {projectAlerts.presupuestoExcedido && (
+              <li className="flex items-center gap-2">
+                <span>📉</span>
+                <span>Los gastos exceden el presupuesto del proyecto ({formatCurrency(totalGastos)} vs {formatCurrency(precioVentaTotal)})</span>
+              </li>
+            )}
+            {projectAlerts.bajoAvance && (
+              <li className="flex items-center gap-2">
+                <span>📊</span>
+                <span>Avance físico bajo ({avanceFisico.toFixed(1)}%) para un proyecto en ejecución</span>
+              </li>
+            )}
+            {projectAlerts.sinRenglones && (
+              <li className="flex items-center gap-2">
+                <span>🧱</span>
+                <span>El proyecto no tiene renglones de presupuesto asignados</span>
+              </li>
+            )}
+            {projectAlerts.renglonesAtrasados > 0 && (
+              <li className="flex items-center gap-2">
+                <span>⏰</span>
+                <span>{projectAlerts.renglonesAtrasados} renglón(es) con ejecución atrasada</span>
+              </li>
+            )}
+            {projectAlerts.balanceNegativo && (
+              <li className="flex items-center gap-2">
+                <span>💰</span>
+                <span>Balance financiero negativo ({formatCurrency(balanceNeto)})</span>
+              </li>
+            )}
+          </ul>
+        </div>
+      )}
+
       <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
