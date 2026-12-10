@@ -30,7 +30,7 @@ jobs:
           node-version: 22
           cache: npm
       - name: Install dependencies
-        run: npm ci
+        run: npm install
       # Validación sin build para evitar builds redundantes
       - name: Check types
         run: npm run typecheck
