@@ -410,6 +410,30 @@ img {
   display: block;
 }
 
+/* Asegurar que los elementos absolute tengan contexto de posicionamiento */
+.absolute-parent {
+  position: relative;
+}
+
+/* Prevenir traslapes de texto en contenedores flex */
+.text-truncate-wrap {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+/* Contenedores flex que deben permitir wrapping en móviles */
+.flex-wrap-responsive {
+  flex-wrap: wrap;
+}
+
+@media (max-width: 768px) {
+  .flex-wrap-responsive {
+    flex-wrap: wrap;
+  }
+}
+
 button:focus-visible,
 a:focus-visible,
 input:focus-visible,
@@ -4868,6 +4892,7 @@ select:focus-visible {
   padding: var(--space-4);
   padding-bottom: calc(var(--space-5) + env(safe-area-inset-bottom));
   background: transparent;
+  overflow-x: hidden;
 }
 
 /* Bottom navigation móvil */
@@ -4881,6 +4906,16 @@ select:focus-visible {
   background: var(--glass-bg-strong);
   backdrop-filter: blur(var(--glass-blur));
   display: none;
+}
+
+@media (max-width: 768px) {
+  .app-bottom-nav {
+    display: block;
+  }
+  
+  .app-shell-main {
+    padding-bottom: calc(var(--space-5) + env(safe-area-inset-bottom) + 56px);
+  }
 }
 
 .bottom-nav-grid {
