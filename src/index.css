@@ -404,6 +404,12 @@ select {
   -webkit-tap-highlight-color: transparent;
 }
 
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
 button:focus-visible,
 a:focus-visible,
 input:focus-visible,
@@ -797,6 +803,8 @@ select:focus-visible {
               border-color var(--duration-base) var(--ease-fluid),
               box-shadow var(--duration-base) var(--ease-fluid),
               transform var(--duration-fast) var(--ease-fluid);
+  box-sizing: border-box;
+  max-width: 100%;
 }
 
 .btn-glass:hover {
@@ -1116,15 +1124,25 @@ select:focus-visible {
 /* ---------- Tabla de vidrio ---------- */
 .table-glass {
   width: 100%;
+  max-width: 100%;
   border-collapse: collapse;
   font-size: var(--text-sm);
+  overflow-x: auto;
+  display: block;
+}
+
+.table-glass thead,
+.table-glass tbody,
+.table-glass tr {
+  display: table;
+  width: 100%;
 }
 
 .table-glass th,
 .table-glass td {
   padding: var(--space-1) var(--space-2);
   border-bottom: 1px solid var(--color-border);
-  white-space: nowrap;
+  max-width: 0;
 }
 
 .table-glass th {
@@ -1137,6 +1155,13 @@ select:focus-visible {
   position: sticky;
   top: 0;
   z-index: 1;
+  white-space: nowrap;
+}
+
+.table-glass td {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .table-glass tr:nth-child(even) {
@@ -1452,6 +1477,8 @@ select:focus-visible {
               border-color var(--duration-base) var(--ease-fluid),
               box-shadow var(--duration-base) var(--ease-fluid),
               transform var(--duration-fast) var(--ease-fluid);
+  box-sizing: border-box;
+  max-width: 100%;
 }
 
 .btn-primary,
@@ -3414,6 +3441,7 @@ select:focus-visible {
   backdrop-filter: blur(var(--glass-blur)) saturate(140%);
   max-height: calc(100vh - var(--topbar-h) - var(--space-5));
   overflow-y: auto;
+  overflow-x: hidden;
 }
 
 .module-form-grid {
@@ -3450,6 +3478,9 @@ select:focus-visible {
   transition: border-color var(--duration-fast) var(--ease-fluid),
               box-shadow var(--duration-fast) var(--ease-fluid);
   min-height: 38px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .module-field input:focus,
