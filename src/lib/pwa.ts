@@ -20,6 +20,7 @@ export const isStandalone = (): boolean => {
 }
 
 let deferredInstallPrompt: BeforeInstallPromptEvent | null = null
+let updateAvailable = false
 
 /** Observa el evento de instalación y notifica al usuario. Devuelve cleanup. */
 export const watchInstallPrompt = (): (() => void) => {
@@ -29,14 +30,20 @@ export const watchInstallPrompt = (): (() => void) => {
     if (isStandalone()) return
     pushNotification({
       type: 'info',
-      title: 'Instala wmconstruapp',
+      title: '📱 Instala wmconstruapp',
       message: 'Agrega la app a tu pantalla de inicio para acceso rápido y funcionamiento sin conexión.',
       persistent: true,
       actions: [
         {
-          label: 'Instalar',
+          label: 'Instalar ahora',
           onClick: () => {
             void promptInstall()
+          },
+        },
+        {
+          label: 'Más tarde',
+          onClick: () => {
+            // Cerrar notificación sin acción
           },
         },
       ],
@@ -47,8 +54,8 @@ export const watchInstallPrompt = (): (() => void) => {
     deferredInstallPrompt = null
     pushNotification({
       type: 'success',
-      title: 'App instalada',
-      message: 'wmconstruapp se agregó a tu dispositivo.',
+      title: '✅ App instalada',
+      message: 'wmconstruapp se agregó exitosamente a tu dispositivo.',
     })
   }
 
@@ -96,6 +103,7 @@ export const registerServiceWorker = (onUpdateAvailable: () => void): void => {
   let hadController = Boolean(navigator.serviceWorker.controller)
   navigator.serviceWorker.addEventListener('controllerchange', () => {
     if (hadController) {
+      updateAvailable = true
       onUpdateAvailable()
     } else {
       // Primera instalación del SW (la página pasa a estar controlada).
@@ -112,6 +120,7 @@ export const registerServiceWorker = (onUpdateAvailable: () => void): void => {
         if (!worker) return
         worker.addEventListener('statechange', () => {
           if (worker.state === 'installed' && navigator.serviceWorker.controller) {
+            updateAvailable = true
             onUpdateAvailable()
           }
         })
@@ -122,7 +131,42 @@ export const registerServiceWorker = (onUpdateAvailable: () => void): void => {
     })
 }
 
+/** Verifica si hay una actualización disponible */
+export const hasUpdateAvailable = (): boolean => updateAvailable
+
+/** Muestra notificación de actualización disponible */
+export const showUpdateNotification = (): void => {
+  if (!updateAvailable) return
+  pushNotification({
+    type: 'warning',
+    title: '🔄 Nueva versión disponible',
+    message: 'Hay una actualización de wmconstruapp lista para instalar.',
+    persistent: true,
+    actions: [
+      {
+        label: 'Actualizar ahora',
+        onClick: () => {
+          applyUpdate()
+        },
+      },
+      {
+        label: 'Más tarde',
+        onClick: () => {
+          // La notificación se cerrará pero la actualización seguirá disponible
+        },
+      },
+    ],
+  })
+}
+
 /** Aplica la actualización recargando la página (el SW ya toma el control). */
 export const applyUpdate = (): void => {
-  window.location.reload()
+  pushNotification({
+    type: 'info',
+    title: 'Actualizando...',
+    message: 'La aplicación se recargará con la nueva versión.',
+  })
+  setTimeout(() => {
+    window.location.reload()
+  }, 1000)
 }

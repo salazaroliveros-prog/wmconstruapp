@@ -14,7 +14,7 @@ import {
   type NotificationCategory,
   type NotificationAction,
 } from '../lib/notifications'
-import { registerServiceWorker, watchInstallPrompt, applyUpdate } from '../lib/pwa'
+import { registerServiceWorker, watchInstallPrompt, applyUpdate, showUpdateNotification } from '../lib/pwa'
 import { useNavigate } from 'react-router-dom'
 
 /**
@@ -352,21 +352,7 @@ export default function NotificationCenter() {
     const stopInstallWatch = watchInstallPrompt()
 
     registerServiceWorker(() => {
-      pushNotification({
-        id: 'update-available',
-        type: 'info',
-        title: 'Actualización disponible',
-        message: 'Hay una versión nueva de wmconstruapp sin instalar.',
-        persistent: true,
-        category: 'system',
-        priority: 'high',
-        actions: [
-          {
-            label: 'Actualizar ahora',
-            onClick: () => applyUpdate(),
-          },
-        ],
-      })
+      showUpdateNotification()
     })
 
     const handleOffline = () => {

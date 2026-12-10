@@ -10,6 +10,7 @@ import { isFirebaseConfigured } from '../firebase'
 import ExportCenter from './ExportCenter'
 import AiWorkspace from '../components/AiWorkspace'
 import Logo from '../components/Logo'
+import ConfirmDialog from '../components/ConfirmDialog'
 import { Sparkline, InlineBar, MiniDonut } from '../components/InlineChart'
 
 interface ModuleViewProps {
@@ -36,6 +37,8 @@ export default function ModuleView({ module, userId, userLabel }: ModuleViewProp
   const [density, setDensity] = useState<'comfortable' | 'compact'>('comfortable')
   const [viewMode, setViewMode] = useState<'cards' | 'table'>('cards')
   const [hoveredRecord, setHoveredRecord] = useState<string | null>(null)
+  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false)
+  const [recordToDelete, setRecordToDelete] = useState<string | null>(null)
 
   useEffect(() => {
     setEditingId(null)
@@ -141,18 +144,33 @@ export default function ModuleView({ module, userId, userLabel }: ModuleViewProp
   }
 
   const deleteRecord = async (recordId: string) => {
-    const saved = await save(records.filter((record) => record.id !== recordId))
+    setRecordToDelete(recordId)
+    setDeleteDialogOpen(true)
+  }
+
+  const confirmDelete = async () => {
+    if (!recordToDelete) return
+    const saved = await save(records.filter((record) => record.id !== recordToDelete))
     if (!saved) {
       setSaveError('No se pudo eliminar el registro. Revisa el almacenamiento disponible.')
+      setDeleteDialogOpen(false)
+      setRecordToDelete(null)
       return
     }
-    if (editingId === recordId) resetForm()
+    if (editingId === recordToDelete) resetForm()
     setSaveError('')
+    setDeleteDialogOpen(false)
+    setRecordToDelete(null)
     pushNotification({
       type: 'success',
       title: `${form?.recordName ?? 'Registro'} eliminado`,
       message: `Se eliminó de ${module.label}.`,
     })
+  }
+
+  const cancelDelete = () => {
+    setDeleteDialogOpen(false)
+    setRecordToDelete(null)
   }
 
   const handleSort = (key: string) => {
@@ -355,6 +373,7 @@ export default function ModuleView({ module, userId, userLabel }: ModuleViewProp
   }
 
   return (
+    <>
     <div className="module-page">
       {module.id === 'reports' && (
         <div className="report-letterhead glass-subtle" style={{ marginBottom: 'var(--space-4)' }}>
@@ -609,5 +628,17 @@ export default function ModuleView({ module, userId, userLabel }: ModuleViewProp
         </section>
       )}
     </div>
+
+    <ConfirmDialog
+      isOpen={deleteDialogOpen}
+      title={`Eliminar ${form?.recordName ?? 'registro'}`}
+      message={`¿Estás seguro de que deseas eliminar este ${form?.recordName ?? 'registro'}? Esta acción no se puede deshacer y los datos se perderán permanentemente.`}
+      confirmText="Sí, eliminar"
+      cancelText="Cancelar"
+      type="danger"
+      onConfirm={confirmDelete}
+      onCancel={cancelDelete}
+    />
+  </>
   )
 }
