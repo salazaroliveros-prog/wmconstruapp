@@ -3,23 +3,27 @@ import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 
 export default defineConfig(({ command }) => {
-  const base = command === 'serve' ? '/' : (process.env.VITE_BASE_PATH || '/').replace(/\/$/, '') + '/'
+  const resolvedBase = (() => {
+    if (command === 'serve') return '/'
+    const envBase = process.env.VITE_BASE_PATH
+    return (envBase || '/wmconstruapp/').replace(/\/$/, '') + '/'
+  })()
   return {
-    base,
+    base: resolvedBase,
     plugins: [
     react(),
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: false,
       manifest: {
-        id: base,
+        id: resolvedBase,
         name: 'wmconstruapp | Gestión de Proyectos',
         short_name: 'wmconstruapp',
         description: 'Aplicación de gestión de proyectos de construcción',
         lang: 'es',
         dir: 'ltr',
-        start_url: base === '/' ? './' : base,
-        scope: base === '/' ? './' : base,
+        start_url: resolvedBase === '/' ? './' : resolvedBase,
+        scope: resolvedBase === '/' ? './' : resolvedBase,
         display: 'standalone',
         display_override: ['standalone', 'minimal-ui'],
         background_color: '#0b1016',
