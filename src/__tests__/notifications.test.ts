@@ -99,9 +99,12 @@ describe('lib/pwa', () => {
   })
 
   it('applyUpdate recarga la página', () => {
+    vi.useFakeTimers()
     const reload = vi.fn()
     vi.stubGlobal('window', { location: { reload } })
     applyUpdate()
+    vi.advanceTimersByTime(1100)
     expect(reload).toHaveBeenCalledTimes(1)
+    vi.useRealTimers()
   })
 })
