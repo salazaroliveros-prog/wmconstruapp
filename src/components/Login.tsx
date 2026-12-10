@@ -237,7 +237,7 @@ export default function Login({ onLoginSuccess }: LoginProps) {
 
             {error && <div id="login-error" className="error-message" role="alert">{error}</div>}
 
-            <h1 id="login-heading" tabIndex={-1}>
+            <h1 id="login-heading" tabIndex={0}>
               {mode === 'register' ? 'Crea tu cuenta' : 'Bienvenido de nuevo'}
             </h1>
             <p className="login-subtitle">
