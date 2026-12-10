@@ -5,6 +5,7 @@ node_modules/
 dist/
 dist-ssr/
 dev-dist/
+assets/
 *.local
 
 # Environment
