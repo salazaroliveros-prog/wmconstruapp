@@ -39,23 +39,29 @@ import { cargarCatalogosDesdeJSON, yaExistenCatalogos } from './lib/seed-catalog
 import type { ProyectoResumenShell } from './components/layout/AppShell'
 import type { Proyecto } from './domain/entities'
 
-type SeccionApp = 'proyectos' | 'presupuesto' | 'schedule' | 'bitacora' | 'estimaciones' | 'campo' | 'compras' | 'finanzas' | 'asistencia' | 'reportes' | 'bodega' | 'contratos' | 'dashboard' | 'clientes'
+type SeccionApp = 'projects' | 'budgets' | 'quotes' | 'schedule' | 'machinery' | 'bitacora' | 'estimaciones' | 'campo' | 'expenses' | 'fel-invoices' | 'payroll' | 'staff' | 'reports' | 'inventory' | 'contratos' | 'ai' | 'gmail' | 'settings' | 'clients' | 'dashboard'
 
 const SECCION_POR_PATH: Record<string, SeccionApp> = {
   '/': 'dashboard',
-  '/projects': 'proyectos',
-  '/budgets': 'presupuesto',
+  '/projects': 'projects',
+  '/budgets': 'budgets',
+  '/quotes': 'quotes',
   '/schedule': 'schedule',
+  '/machinery': 'machinery',
   '/bitacora': 'bitacora',
   '/estimaciones': 'estimaciones',
   '/campo': 'campo',
-  '/expenses': 'compras',
-  '/finances': 'finanzas',
-  '/staff': 'asistencia',
-  '/reports': 'reportes',
-  '/inventory': 'bodega',
+  '/expenses': 'expenses',
+  '/fel-invoices': 'fel-invoices',
+  '/payroll': 'payroll',
+  '/staff': 'staff',
+  '/reports': 'reports',
+  '/inventory': 'inventory',
   '/team': 'contratos',
-  '/clients': 'clientes',
+  '/ai': 'ai',
+  '/gmail': 'gmail',
+  '/settings': 'settings',
+  '/clients': 'clients',
 }
 
 const toResumenShell = (p: Proyecto): ProyectoResumenShell => ({
@@ -79,7 +85,7 @@ const [proyectoActivoId, setProyectoActivoId] = useState<string | null>(null)
   const navigate = useNavigate()
   const { config, setPalette } = useTheme()
 
-  const seccionActiva = useMemo<SeccionApp>(() => SECCION_POR_PATH[location.pathname] ?? 'proyectos', [location.pathname])
+  const seccionActiva = useMemo<SeccionApp>(() => SECCION_POR_PATH[location.pathname] ?? 'projects', [location.pathname])
 
   const proyectoActivo = useMemo(() => proyectosDisponibles.find((p) => p.id === proyectoActivoId) ?? null, [proyectosDisponibles, proyectoActivoId])
   useEffect(() => {

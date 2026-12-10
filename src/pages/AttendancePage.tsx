@@ -118,10 +118,11 @@ export default function AttendancePage() {
           const cs = await almacenConstruccionOffline.obtenerContratos(pid)
           // Cargar personal para cada contrato
           const contratosConP: ContratoConPersonal[] = []
+          const todosPersonal = await almacenConstruccionOffline.obtenerPersonal()
+          const personalMap = new Map(todosPersonal.map((p) => [p.id, p]))
           for (const c of cs) {
-            const personal = await almacenConstruccionOffline.obtenerClientePorId(c.personal_id) as Personal | undefined
-            // Nota: obtenerClientePorId retorna Cliente, no Personal. Usamos un fallback.
-            contratosConP.push({ ...c, personal: undefined as unknown as Personal })
+            const personal = personalMap.get(c.personal_id)
+            contratosConP.push({ ...c, personal: personal ?? undefined })
           }
           setContratos(contratosConP)
 

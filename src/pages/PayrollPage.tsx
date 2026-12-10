@@ -110,18 +110,9 @@ export default function PayrollPage() {
           const cs = await almacenConstruccionOffline.obtenerContratos(pid)
           setContratos(cs)
 
-          // Cargar personal para cada contrato (usamos obtenerClientePorId como fallback temporal)
-          const map = new Map<string, Personal>()
-          for (const c of cs) {
-            try {
-              const personal = await almacenConstruccionOffline.obtenerClientePorId(c.personal_id)
-              if (personal) {
-                map.set(c.personal_id, personal as unknown as Personal)
-              }
-            } catch {
-              // Ignorar
-            }
-          }
+          // Cargar personal para cada contrato
+          const todosPersonal = await almacenConstruccionOffline.obtenerPersonal()
+          const map = new Map<string, Personal>(todosPersonal.map((p) => [p.id, p]))
           setPersonalMap(map)
 
           const as = await almacenConstruccionOffline.obtenerAsistencia(pid)

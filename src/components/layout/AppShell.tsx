@@ -27,41 +27,49 @@ import { formatCurrency, formatRelative, currentPeriodLabel } from '../../lib/fo
 import { colaOfflineCampo } from '../../domain/offline/sync-queue'
 
 export type SeccionApp =
-  | 'proyectos'
-  | 'presupuesto'
+  | 'projects'
+  | 'budgets'
+  | 'quotes'
   | 'schedule'
+  | 'machinery'
   | 'bitacora'
   | 'estimaciones'
   | 'campo'
-  | 'compras'
-  | 'finanzas'
-  | 'asistencia'
-  | 'reportes'
-  | 'bodega'
+  | 'expenses'
+  | 'fel-invoices'
+  | 'payroll'
+  | 'staff'
+  | 'reports'
+  | 'inventory'
   | 'contratos'
-  | 'cotizaciones'
-  | 'personal'
+  | 'ai'
+  | 'gmail'
+  | 'settings'
+  | 'clients'
   | 'dashboard'
-  | 'clientes'
 
 // Mapa de sección -> permiso requerido para verla en el menú
 const PERMISO_POR_SECCION: Record<SeccionApp, Permiso> = {
-  proyectos: 'ver_proyectos',
-  presupuesto: 'ver_presupuestos',
+  projects: 'ver_proyectos',
+  budgets: 'ver_presupuestos',
+  quotes: 'ver_cotizaciones',
   schedule: 'ver_cronograma',
+  machinery: 'ver_compras',
   bitacora: 'ver_bitacora',
   estimaciones: 'ver_estimaciones',
   campo: 'ver_alertas_operativas',
-  compras: 'ver_compras',
-  finanzas: 'ver_finanzas',
-  asistencia: 'ver_asistencia',
-  reportes: 'ver_reportes',
-  bodega: 'ver_bodega',
+  expenses: 'ver_compras',
+  'fel-invoices': 'ver_finanzas',
+  payroll: 'ver_planillas',
+  staff: 'ver_asistencia',
+  reports: 'ver_reportes',
+  inventory: 'ver_bodega',
   contratos: 'ver_contratos',
-  cotizaciones: 'ver_cotizaciones',
-  personal: 'ver_personal',
+  ai: 'ver_reportes',
+  gmail: 'ver_reportes',
+  settings: 'ver_proyectos',
+  clients: 'ver_proyectos',
   dashboard: 'ver_proyectos',
-  clientes: 'ver_proyectos',
 }
 
 interface ItemNavegacion {
@@ -73,21 +81,25 @@ interface ItemNavegacion {
 }
 
 const ITEMS_NAV: ItemNavegacion[] = [
-  { id: 'clientes', etiqueta: 'Clientes', icono: '👥', path: '/clients', permiso: 'ver_proyectos' },
-  { id: 'proyectos', etiqueta: 'Proyectos', icono: '🏗️', path: '/projects', permiso: 'ver_proyectos' },
-  { id: 'presupuesto', etiqueta: 'Presupuesto APU', icono: '📊', path: '/budgets', permiso: 'ver_presupuestos' },
+  { id: 'projects', etiqueta: 'Proyectos', icono: '🏗️', path: '/projects', permiso: 'ver_proyectos' },
+  { id: 'budgets', etiqueta: 'Presupuesto APU', icono: '📊', path: '/budgets', permiso: 'ver_presupuestos' },
+  { id: 'quotes', etiqueta: 'Cotizaciones', icono: '📝', path: '/quotes', permiso: 'ver_cotizaciones' },
   { id: 'schedule', etiqueta: 'Cronograma', icono: '📅', path: '/schedule', permiso: 'ver_cronograma' },
+  { id: 'machinery', etiqueta: 'Maquinaria', icono: '🚜', path: '/machinery', permiso: 'ver_compras' },
   { id: 'bitacora', etiqueta: 'Bitácora', icono: '📔', path: '/bitacora', permiso: 'ver_bitacora' },
   { id: 'estimaciones', etiqueta: 'Estimaciones', icono: '💰', path: '/estimaciones', permiso: 'ver_estimaciones' },
   { id: 'campo', etiqueta: 'Campo', icono: '👷‍♂️', path: '/campo', permiso: 'ver_alertas_operativas' },
-  { id: 'compras', etiqueta: 'Compras', icono: '💸', path: '/expenses', permiso: 'ver_compras' },
-  { id: 'finanzas', etiqueta: 'Balance Financiero', icono: '💰', path: '/finances', permiso: 'ver_finanzas' },
-  { id: 'asistencia', etiqueta: 'Asistencia', icono: '👷', path: '/staff', permiso: 'ver_asistencia' },
-  { id: 'bodega', etiqueta: 'Bodega', icono: '📦', path: '/inventory', permiso: 'ver_bodega' },
-  { id: 'reportes', etiqueta: 'Reportes', icono: '📄', path: '/reports', permiso: 'ver_reportes' },
+  { id: 'expenses', etiqueta: 'Compras', icono: '💸', path: '/expenses', permiso: 'ver_compras' },
+  { id: 'fel-invoices', etiqueta: 'Balance Financiero', icono: '💰', path: '/fel-invoices', permiso: 'ver_finanzas' },
+  { id: 'payroll', etiqueta: 'Planillas', icono: '💵', path: '/payroll', permiso: 'ver_planillas' },
+  { id: 'staff', etiqueta: 'Asistencia', icono: '👷', path: '/staff', permiso: 'ver_asistencia' },
+  { id: 'reports', etiqueta: 'Reportes', icono: '📄', path: '/reports', permiso: 'ver_reportes' },
+  { id: 'inventory', etiqueta: 'Bodega', icono: '📦', path: '/inventory', permiso: 'ver_bodega' },
   { id: 'contratos', etiqueta: 'Contratos', icono: '📋', path: '/team', permiso: 'ver_contratos' },
-  { id: 'cotizaciones', etiqueta: 'Cotizaciones', icono: '📝', path: '/quotes', permiso: 'ver_cotizaciones' },
-  { id: 'personal', etiqueta: 'Personal', icono: '👤', path: '/personal', permiso: 'ver_personal' },
+  { id: 'ai', etiqueta: 'Asistente IA', icono: '🤖', path: '/ai', permiso: 'ver_reportes' },
+  { id: 'gmail', etiqueta: 'Correo', icono: '📧', path: '/gmail', permiso: 'ver_reportes' },
+  { id: 'settings', etiqueta: 'Configuración', icono: '⚙️', path: '/settings', permiso: 'ver_proyectos' },
+  { id: 'clients', etiqueta: 'Clientes', icono: '👥', path: '/clients', permiso: 'ver_proyectos' },
 ]
 
 export interface ProyectoResumenShell {
