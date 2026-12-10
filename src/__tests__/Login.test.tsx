@@ -80,6 +80,9 @@ describe('Login', () => {
     await user.click(screen.getByRole('button', { name: /crea una cuenta/i }))
     expect(screen.getByRole('heading', { name: /crea tu cuenta/i })).toBeInTheDocument()
 
+    // Wait for component to stabilize after mode switch
+    await vi.waitFor(() => screen.getByRole('button', { name: 'Crear cuenta' }))
+
     await user.type(screen.getByLabelText(/correo electrónico/i), 'nuevo@example.com')
     await user.type(screen.getByLabelText(/contraseña/i), 'segura123')
     await user.click(screen.getByRole('button', { name: 'Crear cuenta' }))
