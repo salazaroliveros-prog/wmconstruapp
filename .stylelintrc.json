@@ -10,6 +10,7 @@
     }],
     "value-keyword-case": null,
     "selector-no-unmatchable": null,
+    "selector-class-pattern": null,
     "property-no-vendor-prefix": null,
     "declaration-empty-line-before": null,
     "rule-empty-line-before": null,
