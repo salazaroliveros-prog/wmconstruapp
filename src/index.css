@@ -327,15 +327,18 @@
 
 html {
   min-width: 320px;
+  max-width: 100vw;
   scroll-behavior: smooth;
   text-rendering: optimizelegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
 }
 
 body {
   min-width: 320px;
   min-height: 100vh;
+  max-width: 100vw;
   margin: 0;
   font-family: var(--font-sans);
   font-size: var(--text-base);
@@ -347,6 +350,7 @@ body {
     linear-gradient(145deg, #eef1f6 0%, #f4f2eb 40%, #ebf0f5 100%);
   background-attachment: fixed;
   transition: color var(--duration-base) var(--ease-fluid), background-color var(--duration-base) var(--ease-fluid);
+  overflow-x: hidden;
 }
 
 :root[data-theme="dark"] body {
@@ -1780,6 +1784,7 @@ select:focus-visible {
   background: transparent;
   box-shadow: none;
   backdrop-filter: none;
+  overflow-x: hidden;
 }
 
 .app-container { max-width: 1520px; margin: 0 auto; padding: 0; }
@@ -5256,6 +5261,7 @@ select:focus-visible {
   background: transparent;
   box-shadow: none;
   backdrop-filter: none;
+  overflow-x: hidden;
 }
 
 .app-container {
