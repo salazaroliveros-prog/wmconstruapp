@@ -255,7 +255,7 @@ export default function PersonalPage() {
             <div className="flex min-h-full items-center justify-center p-4 sm:p-6">
               <form
                 onSubmit={handleSubmit}
-                className="w-full max-w-md rounded-xl border border-slate-200 bg-white p-6 shadow-lg"
+                className="w-full max-w-md rounded-xl border border-slate-200 bg-[var(--color-bg-elevated)] p-6 shadow-lg"
               >
                 <div className="flex items-center justify-between mb-4">
                   <h2 className="text-lg font-bold text-slate-900">Nuevo trabajador</h2>
@@ -406,7 +406,7 @@ export default function PersonalPage() {
                   <button
                     type="button"
                     onClick={() => setFormAbierto(false)}
-                    className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+                    className="rounded-lg border border-slate-300 bg-[var(--color-bg-elevated)] px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50"
                     disabled={envio}
                   >
                     Cancelar
@@ -426,7 +426,7 @@ export default function PersonalPage() {
       )}
 
       {/* Tabla de personal */}
-      <div className="rounded-xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+      <div className="rounded-xl border border-slate-200 bg-[var(--color-bg-elevated)] shadow-sm overflow-hidden">
         <div className="border-b border-slate-200 bg-slate-50 px-4 py-2">
           <p className="text-xs font-semibold text-slate-700">
             {personalFiltrado.length} de {personal.length} trabajador(es)
@@ -461,7 +461,7 @@ export default function PersonalPage() {
 
       {/* Acciones rápidas por estado */}
       {personal.length > 0 && (
-        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+        <div className="rounded-xl border border-slate-200 bg-[var(--color-bg-elevated)] p-4 shadow-sm">
           <h2 className="text-sm font-bold text-slate-900 mb-3">Cambiar estado de trabajador</h2>
           <p className="text-xs text-slate-500 mb-3">
             Selecciona un trabajador y su nuevo estado.

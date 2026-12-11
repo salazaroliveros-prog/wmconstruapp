@@ -248,7 +248,7 @@ export default function CotizacionesPage() {
         <button
           type="button"
           onClick={() => navigate('/projects')}
-          className="mt-4 inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+          className="mt-4 inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-[var(--color-bg-elevated)] px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
         >
           ← Volver a proyectos
         </button>
@@ -312,7 +312,7 @@ export default function CotizacionesPage() {
             <div className="flex min-h-full items-center justify-center p-4 sm:p-6">
               <form
                 onSubmit={handleSubmit}
-                className="w-full max-w-md rounded-xl border border-slate-200 bg-white p-6 shadow-lg"
+                className="w-full max-w-md rounded-xl border border-slate-200 bg-[var(--color-bg-elevated)] p-6 shadow-lg"
               >
                 <div className="flex items-center justify-between mb-4">
                   <h2 className="text-lg font-bold text-slate-900">Nueva cotización</h2>
@@ -476,7 +476,7 @@ export default function CotizacionesPage() {
                   <button
                     type="button"
                     onClick={() => setFormAbierto(false)}
-                    className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+                    className="rounded-lg border border-slate-300 bg-[var(--color-bg-elevated)] px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50"
                     disabled={envio}
                   >
                     Cancelar
@@ -496,7 +496,7 @@ export default function CotizacionesPage() {
       )}
 
       {/* Tabla de cotizaciones */}
-      <div className="rounded-xl border border-slate-200 bg-white shadow-sm">
+      <div className="rounded-xl border border-slate-200 bg-[var(--color-bg-elevated)] shadow-sm">
         <DataTable
           data={cotizaciones as unknown as Record<string, unknown>[]}
           keyField="id"
@@ -533,7 +533,7 @@ export default function CotizacionesPage() {
 
       {/* Acciones rápidas para cambiar estado */}
       {cotizaciones.length > 0 && (
-        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+        <div className="rounded-xl border border-slate-200 bg-[var(--color-bg-elevated)] p-4 shadow-sm">
           <h2 className="text-sm font-bold text-slate-900 mb-3">Cambiar estado de cotización</h2>
           <p className="text-xs text-slate-500 mb-3">
             Al aprobar una cotización, el proyecto entra automáticamente en Modo Ejecución y sus renglones se activan.

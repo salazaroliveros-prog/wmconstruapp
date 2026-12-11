@@ -199,7 +199,7 @@ export default function ReportsPage() {
         <button
           type="button"
           onClick={() => navigate('/projects')}
-          className="mt-4 inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+          className="mt-4 inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-[var(--color-bg-elevated)] px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
         >
           ← Volver a proyectos
         </button>
@@ -214,7 +214,7 @@ export default function ReportsPage() {
         <button
           type="button"
           onClick={() => navigate('/projects')}
-          className="mt-4 inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+          className="mt-4 inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-[var(--color-bg-elevated)] px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
         >
           ← Volver a proyectos
         </button>
@@ -273,7 +273,7 @@ export default function ReportsPage() {
         </div>
         <div className="flex items-center gap-2">
           <select
-            className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm focus:ring-2 focus:ring-teal-500 outline-none"
+            className="rounded-lg border border-slate-300 bg-[var(--color-bg-elevated)] px-2.5 py-1.5 text-sm focus:ring-2 focus:ring-teal-500 outline-none"
             value={proyecto.id}
             onChange={(e) => cambiarProyecto(e.target.value)}
           >
@@ -331,7 +331,7 @@ export default function ReportsPage() {
       {/* Selector de hojas y formato */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         <div className="lg:col-span-1 space-y-4">
-          <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+          <div className="rounded-xl border border-slate-200 bg-[var(--color-bg-elevated)] p-4 shadow-sm">
             <h2 className="text-sm font-bold text-slate-900 mb-3">Hojas del reporte</h2>
             <div className="space-y-2">
               {hojasReporte.map((hojaId) => {
@@ -369,7 +369,7 @@ export default function ReportsPage() {
             </div>
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+          <div className="rounded-xl border border-slate-200 bg-[var(--color-bg-elevated)] p-4 shadow-sm">
             <h2 className="text-sm font-bold text-slate-900 mb-3">Formato de exportación</h2>
             <div className="space-y-2">
               {(['xlsx', 'pdf', 'csv'] as const).map((f) => (
@@ -409,13 +409,13 @@ export default function ReportsPage() {
             tablasPorHoja.map(({ hoja, columnas, datos }) => (
               <div
                 key={hoja.id}
-                className="rounded-xl border border-slate-200 bg-white shadow-sm overflow-hidden"
+                className="rounded-xl border border-slate-200 bg-[var(--color-bg-elevated)] shadow-sm overflow-hidden"
               >
                 <div className="bg-slate-50 px-4 py-3 border-b border-slate-100 flex justify-between items-center">
                   <h3 className="text-sm font-bold text-slate-900">
                     {nombreHoja[hoja.id]}
                   </h3>
-                  <span className="text-[10px] uppercase font-semibold text-slate-400 bg-white px-2 py-0.5 rounded border border-slate-200">
+                  <span className="text-[10px] uppercase font-semibold text-slate-400 bg-[var(--color-bg-elevated)] px-2 py-0.5 rounded border border-slate-200">
                     GTQ
                   </span>
                 </div>

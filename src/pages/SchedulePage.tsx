@@ -250,7 +250,7 @@ export default function SchedulePage() {
       </div>
 
       {proyecto && (
-        <div className="bg-white border border-slate-200 rounded-lg p-4 mb-2">
+        <div className="bg-[var(--color-bg-elevated)] border border-slate-200 rounded-lg p-4 mb-2">
           <div className="flex flex-wrap items-center gap-4 text-sm">
             <span className="font-semibold text-slate-900">{proyecto.codigo_proyecto}</span>
             <span className="text-slate-500">·</span>
@@ -263,40 +263,40 @@ export default function SchedulePage() {
 
       {/* Métricas de resumen */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <div className="bg-white border border-slate-200 rounded-lg p-3">
+        <div className="bg-[var(--color-bg-elevated)] border border-slate-200 rounded-lg p-3">
           <div className="text-[10px] uppercase font-semibold text-slate-500 mb-1">Tareas totales</div>
           <div className="text-2xl font-bold text-slate-900">{resumenCronograma.total}</div>
         </div>
-        <div className="bg-white border border-slate-200 rounded-lg p-3">
+        <div className="bg-[var(--color-bg-elevated)] border border-slate-200 rounded-lg p-3">
           <div className="text-[10px] uppercase font-semibold text-slate-500 mb-1">Completadas</div>
           <div className="text-2xl font-bold text-emerald-700">{resumenCronograma.completadas}</div>
         </div>
-        <div className="bg-white border border-slate-200 rounded-lg p-3">
+        <div className="bg-[var(--color-bg-elevated)] border border-slate-200 rounded-lg p-3">
           <div className="text-[10px] uppercase font-semibold text-slate-500 mb-1">Atrasadas</div>
           <div className="text-2xl font-bold text-rose-700">{resumenCronograma.atrasadas}</div>
         </div>
-        <div className="bg-white border border-slate-200 rounded-lg p-3">
+        <div className="bg-[var(--color-bg-elevated)] border border-slate-200 rounded-lg p-3">
           <div className="text-[10px] uppercase font-semibold text-slate-500 mb-1">En proceso</div>
           <div className="text-2xl font-bold text-amber-700">{resumenCronograma.enProceso}</div>
         </div>
-        <div className="bg-white border border-slate-200 rounded-lg p-3">
+        <div className="bg-[var(--color-bg-elevated)] border border-slate-200 rounded-lg p-3">
           <div className="text-[10px] uppercase font-semibold text-slate-500 mb-1">Programadas</div>
           <div className="text-2xl font-bold text-blue-700">{resumenCronograma.programadas}</div>
         </div>
-        <div className="bg-white border border-slate-200 rounded-lg p-3">
+        <div className="bg-[var(--color-bg-elevated)] border border-slate-200 rounded-lg p-3">
           <div className="text-[10px] uppercase font-semibold text-slate-500 mb-1">Avance promedio</div>
           <div className="text-2xl font-bold text-slate-900">{formatNumber(resumenCronograma.avancePromedio, 1)}%</div>
         </div>
       </div>
 
       {/* Filtros */}
-      <div className="bg-white border border-slate-200 rounded-lg p-3 flex flex-col sm:flex-row gap-3 items-end">
+      <div className="bg-[var(--color-bg-elevated)] border border-slate-200 rounded-lg p-3 flex flex-col sm:flex-row gap-3 items-end">
         <div className="flex items-center gap-2">
           <span className="text-[11px] font-semibold text-slate-500">Estado:</span>
           <select
             value={filtroEstado}
             onChange={(e) => setFiltroEstado(e.target.value as EstadoTareaCronograma | 'TODOS')}
-            className="rounded border border-slate-300 bg-white px-2 py-1 text-xs text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none"
+            className="rounded border border-slate-300 bg-[var(--color-bg-elevated)] px-2 py-1 text-xs text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none"
           >
             <option value="TODOS">Todos</option>
             {ESTADO_TAREA_OPTIONS.map((o) => (
@@ -311,7 +311,7 @@ export default function SchedulePage() {
           <select
             value={filtroRenglon}
             onChange={(e) => setFiltroRenglon(e.target.value)}
-            className="rounded border border-slate-300 bg-white px-2 py-1 text-xs text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none"
+            className="rounded border border-slate-300 bg-[var(--color-bg-elevated)] px-2 py-1 text-xs text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none"
           >
             <option value="">Todos los renglones</option>
             {renglones.map((r) => (
@@ -326,7 +326,7 @@ export default function SchedulePage() {
       </div>
 
       {/* Formulario nueva tarea */}
-      <div className="bg-white border border-slate-200 rounded-lg p-4">
+      <div className="bg-[var(--color-bg-elevated)] border border-slate-200 rounded-lg p-4">
         <h2 className="text-sm font-bold text-slate-900 mb-3 flex items-center gap-1">
           📝 Nueva tarea de cronograma
         </h2>
@@ -339,7 +339,7 @@ export default function SchedulePage() {
               type="text"
               value={tareaForm.tarea}
               onChange={(e) => handleInputChange('tarea', e.target.value)}
-              className="block w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none"
+              className="block w-full rounded border border-slate-300 bg-[var(--color-bg-elevated)] px-2.5 py-1.5 text-sm text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none"
               placeholder="Ej. Cimiento, estructuración, acabados"
             />
           </div>
@@ -351,7 +351,7 @@ export default function SchedulePage() {
               type="text"
               value={tareaForm.descripcion}
               onChange={(e) => handleInputChange('descripcion', e.target.value)}
-              className="block w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none"
+              className="block w-full rounded border border-slate-300 bg-[var(--color-bg-elevated)] px-2.5 py-1.5 text-sm text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none"
               placeholder="Detalles de la tarea"
             />
           </div>
@@ -362,7 +362,7 @@ export default function SchedulePage() {
             <select
               value={tareaForm.proyectoRenglonId}
               onChange={(e) => handleInputChange('proyectoRenglonId', e.target.value)}
-              className="block w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none"
+              className="block w-full rounded border border-slate-300 bg-[var(--color-bg-elevated)] px-2.5 py-1.5 text-sm text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none"
             >
               <option value="">Sin renglón asignado</option>
               {renglones.map((r) => (
@@ -380,7 +380,7 @@ export default function SchedulePage() {
               type="date"
               value={tareaForm.fechaInicioProgramada}
               onChange={(e) => handleInputChange('fechaInicioProgramada', e.target.value)}
-              className="block w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none"
+              className="block w-full rounded border border-slate-300 bg-[var(--color-bg-elevated)] px-2.5 py-1.5 text-sm text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none"
             />
           </div>
           <div>
@@ -391,7 +391,7 @@ export default function SchedulePage() {
               type="date"
               value={tareaForm.fechaFinProgramada}
               onChange={(e) => handleInputChange('fechaFinProgramada', e.target.value)}
-              className="block w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none"
+              className="block w-full rounded border border-slate-300 bg-[var(--color-bg-elevated)] px-2.5 py-1.5 text-sm text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none"
             />
           </div>
           <div>
@@ -402,7 +402,7 @@ export default function SchedulePage() {
               type="number"
               value={tareaForm.duracionDiasProgramada}
               onChange={(e) => handleInputChange('duracionDiasProgramada', e.target.value)}
-              className="block w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none"
+              className="block w-full rounded border border-slate-300 bg-[var(--color-bg-elevated)] px-2.5 py-1.5 text-sm text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none"
               min="1"
             />
           </div>
@@ -413,7 +413,7 @@ export default function SchedulePage() {
             <select
               value={tareaForm.estado}
               onChange={(e) => handleInputChange('estado', e.target.value as EstadoTareaCronograma)}
-              className="block w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none"
+              className="block w-full rounded border border-slate-300 bg-[var(--color-bg-elevated)] px-2.5 py-1.5 text-sm text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none"
             >
               {ESTADO_TAREA_OPTIONS.map((o) => (
                 <option key={o.value} value={o.value}>
@@ -430,7 +430,7 @@ export default function SchedulePage() {
               type="number"
               value={tareaForm.porcentajeAvance}
               onChange={(e) => handleInputChange('porcentajeAvance', e.target.value)}
-              className="block w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none"
+              className="block w-full rounded border border-slate-300 bg-[var(--color-bg-elevated)] px-2.5 py-1.5 text-sm text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none"
               min="0"
               max="100"
             />
@@ -443,7 +443,7 @@ export default function SchedulePage() {
               type="text"
               value={tareaForm.responsable}
               onChange={(e) => handleInputChange('responsable', e.target.value)}
-              className="block w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none"
+              className="block w-full rounded border border-slate-300 bg-[var(--color-bg-elevated)] px-2.5 py-1.5 text-sm text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none"
               placeholder="Nombre del responsable"
             />
           </div>
@@ -465,7 +465,7 @@ export default function SchedulePage() {
       </div>
 
       {/* Tabla de tareas */}
-      <div className="bg-white border border-slate-200 rounded-lg overflow-hidden">
+      <div className="bg-[var(--color-bg-elevated)] border border-slate-200 rounded-lg overflow-hidden">
         <DataTable
           data={tareasFiltradas as unknown as Record<string, unknown>[]}
           keyField="id"
@@ -570,7 +570,7 @@ export default function SchedulePage() {
                           e.target.value as EstadoTareaCronograma,
                         )
                       }
-                      className="w-full rounded border border-slate-300 bg-white px-2 py-1 text-xs text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none"
+                      className="w-full rounded border border-slate-300 bg-[var(--color-bg-elevated)] px-2 py-1 text-xs text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none"
                     >
                       {ESTADO_TAREA_OPTIONS.map((o) => (
                         <option key={o.value} value={o.value}>

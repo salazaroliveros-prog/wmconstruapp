@@ -218,7 +218,7 @@ export default function ContratosPage() {
         <button
           type="button"
           onClick={() => navigate('/projects')}
-          className="mt-4 inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+          className="mt-4 inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-[var(--color-bg-elevated)] px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
         >
           ← Volver a proyectos
         </button>
@@ -241,7 +241,7 @@ export default function ContratosPage() {
         <button
           type="button"
           onClick={() => setFormAbierto(true)}
-          className="inline-flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-semibold bg-teal-700 text-white hover:bg-teal-800"
+          className="inline-flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-semibold bg-[var(--color-primary)] text-white hover:bg-[var(--color-primary-hover)]"
         >
           + Contrato
         </button>
@@ -282,7 +282,7 @@ export default function ContratosPage() {
             <div className="flex min-h-full items-center justify-center p-4 sm:p-6">
               <form
                 onSubmit={handleSubmit}
-                className="w-full max-w-md rounded-xl border border-slate-200 bg-white p-6 shadow-lg"
+                className="w-full max-w-md rounded-xl border border-slate-200 bg-[var(--color-bg-elevated)] p-6 shadow-lg"
               >
                 <div className="flex items-center justify-between mb-4">
                   <h2 className="text-lg font-bold text-slate-900">Nuevo contrato</h2>
@@ -466,7 +466,7 @@ export default function ContratosPage() {
                   <button
                     type="button"
                     onClick={() => setFormAbierto(false)}
-                    className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+                    className="rounded-lg border border-slate-300 bg-[var(--color-bg-elevated)] px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50"
                     disabled={envio}
                   >
                     Cancelar
@@ -474,7 +474,7 @@ export default function ContratosPage() {
                   <button
                     type="submit"
                     disabled={envio}
-                    className="rounded-lg bg-teal-700 px-4 py-2 text-xs font-semibold text-white hover:bg-teal-800 disabled:opacity-50"
+                    className="rounded-lg bg-[var(--color-primary)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--color-primary-hover)] disabled:opacity-50"
                   >
                     {envio ? 'Guardando…' : 'Crear contrato'}
                   </button>
@@ -486,7 +486,7 @@ export default function ContratosPage() {
       )}
 
       {/* Tabla de contratos */}
-      <div className="rounded-xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+      <div className="rounded-xl border border-slate-200 bg-[var(--color-bg-elevated)] shadow-sm overflow-hidden">
         <div className="border-b border-slate-200 bg-slate-50 px-4 py-2">
           <p className="text-xs font-semibold text-slate-700">
             {contratosFiltrados.length} de {contratos.length} contrato(s)
@@ -524,7 +524,7 @@ export default function ContratosPage() {
 
       {/* Acciones rápidas por estado */}
       {contratos.length > 0 && (
-        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+        <div className="rounded-xl border border-slate-200 bg-[var(--color-bg-elevated)] p-4 shadow-sm">
           <h2 className="text-sm font-bold text-slate-900 mb-3">Cambiar estado de contrato</h2>
           <p className="text-xs text-slate-500 mb-3">
             Selecciona un contrato y su nuevo estado.

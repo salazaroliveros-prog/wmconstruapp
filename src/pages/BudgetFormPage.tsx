@@ -532,7 +532,7 @@ export default function BudgetFormPage() {
         <button
           type="button"
           onClick={() => navigate('/projects')}
-          className="mt-4 inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+          className="mt-4 inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-[var(--color-bg-elevated)] px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
         >
           ← Volver a proyectos
         </button>
@@ -560,7 +560,7 @@ export default function BudgetFormPage() {
               setDepartamento(depto)
               calcularPresupuesto()
             }}
-            className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none"
+            className="rounded-lg border border-slate-300 bg-[var(--color-bg-elevated)] px-2.5 py-1.5 text-xs font-semibold text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none"
           >
             {DEPARTMENTS.map((d) => (
               <option key={d.name} value={d.name}>
@@ -575,7 +575,7 @@ export default function BudgetFormPage() {
             className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
               guardando || renglones.length === 0
                 ? 'bg-slate-300 text-slate-500 cursor-not-allowed'
-                : 'bg-teal-700 text-white hover:bg-teal-800'
+                : 'bg-[var(--color-primary)] text-white hover:bg-[var(--color-primary-hover)]'
             }`}
           >
             {guardando ? 'Guardando…' : 'Guardar presupuesto'}
@@ -616,7 +616,7 @@ export default function BudgetFormPage() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         {/* Panel izquierdo: formulario de renglón */}
         <div className="lg:col-span-1 space-y-4">
-          <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+          <div className="rounded-xl border border-slate-200 bg-[var(--color-bg-elevated)] p-4 shadow-sm">
             <h2 className="text-sm font-bold text-slate-900 mb-3">Nuevo renglón</h2>
 
             <div className="space-y-3">
@@ -727,7 +727,7 @@ export default function BudgetFormPage() {
                 type="button"
                 onClick={agregarRenglon}
                 disabled={Object.keys(errores).length > 0}
-                className="w-full rounded-lg bg-teal-700 px-3 py-2 text-xs font-semibold text-white hover:bg-teal-800 disabled:opacity-50"
+                className="w-full rounded-lg bg-[var(--color-primary)] px-3 py-2 text-xs font-semibold text-white hover:bg-[var(--color-primary-hover)] disabled:opacity-50"
               >
                 Agregar renglón
               </button>
@@ -737,7 +737,7 @@ export default function BudgetFormPage() {
 
         {/* Panel central: lista de renglones con detalle */}
         <div className="lg:col-span-2 space-y-4">
-          <div className="rounded-xl border border-slate-200 bg-white shadow-sm">
+          <div className="rounded-xl border border-slate-200 bg-[var(--color-bg-elevated)] shadow-sm">
             <div className="border-b border-slate-100 px-4 py-3">
               <h2 className="text-sm font-bold text-slate-900">Renglones del presupuesto</h2>
             </div>
@@ -775,7 +775,7 @@ export default function BudgetFormPage() {
                         <button
                           type="button"
                           onClick={(ev) => { ev.stopPropagation(); editarRenglon(r) }}
-                          className="min-h-[32px] rounded border border-slate-300 bg-white px-2 text-[10px] font-semibold text-slate-700 hover:bg-slate-100"
+                          className="min-h-[32px] rounded border border-slate-300 bg-[var(--color-bg-elevated)] px-2 text-[10px] font-semibold text-slate-700 hover:bg-slate-100"
                         >
                           Editar
                         </button>
@@ -806,7 +806,7 @@ export default function BudgetFormPage() {
 
       {/* Panel derecho: detalle de materiales/mano de obra/equipo del renglón en edición */}
       {renglonForm.nombre && (
-        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+        <div className="rounded-xl border border-slate-200 bg-[var(--color-bg-elevated)] p-4 shadow-sm">
           <h2 className="text-sm font-bold text-slate-900 mb-3">
             Detalle: {renglonForm.nombre}
           </h2>
@@ -951,7 +951,7 @@ export default function BudgetFormPage() {
 
       {/* Selectores de insumos rápidos */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-        <div className="rounded-lg border border-slate-200 bg-white p-3">
+        <div className="rounded-lg border border-slate-200 bg-[var(--color-bg-elevated)] p-3">
           <h3 className="text-[11px] uppercase font-semibold text-slate-500 mb-2">
             Materiales disponibles
           </h3>
@@ -967,7 +967,7 @@ export default function BudgetFormPage() {
                     o.value,
                   )
                 }
-                className="w-full text-left px-2 py-1.5 rounded border border-slate-200 bg-white text-[11px] text-left text-slate-700 hover:bg-teal-50 hover:text-teal-900 transition-colors"
+                className="w-full text-left px-2 py-1.5 rounded border border-slate-200 bg-[var(--color-bg-elevated)] text-[11px] text-left text-slate-700 hover:bg-teal-50 hover:text-teal-900 transition-colors"
               >
                 {o.label} · {formatCurrency(o.precio)}
               </button>
@@ -977,7 +977,7 @@ export default function BudgetFormPage() {
             )}
           </div>
         </div>
-        <div className="rounded-lg border border-slate-200 bg-white p-3">
+        <div className="rounded-lg border border-slate-200 bg-[var(--color-bg-elevated)] p-3">
           <h3 className="text-[11px] uppercase font-semibold text-slate-500 mb-2">
             Mano de obra disponible
           </h3>
@@ -993,7 +993,7 @@ export default function BudgetFormPage() {
                     o.value,
                   )
                 }
-                className="w-full text-left px-2 py-1.5 rounded border border-slate-200 bg-white text-[11px] text-left text-slate-700 hover:bg-teal-50 hover:text-teal-900 transition-colors"
+                className="w-full text-left px-2 py-1.5 rounded border border-slate-200 bg-[var(--color-bg-elevated)] text-[11px] text-left text-slate-700 hover:bg-teal-50 hover:text-teal-900 transition-colors"
               >
                 {o.label} · {formatCurrency(o.precio)}
               </button>
@@ -1003,7 +1003,7 @@ export default function BudgetFormPage() {
             )}
           </div>
         </div>
-        <div className="rounded-lg border border-slate-200 bg-white p-3">
+        <div className="rounded-lg border border-slate-200 bg-[var(--color-bg-elevated)] p-3">
           <h3 className="text-[11px] uppercase font-semibold text-slate-500 mb-2">
             Equipo disponible
           </h3>
@@ -1019,7 +1019,7 @@ export default function BudgetFormPage() {
                     o.value,
                   )
                 }
-                className="w-full text-left px-2 py-1.5 rounded border border-slate-200 bg-white text-[11px] text-left text-slate-700 hover:bg-teal-50 hover:text-teal-900 transition-colors"
+                className="w-full text-left px-2 py-1.5 rounded border border-slate-200 bg-[var(--color-bg-elevated)] text-[11px] text-left text-slate-700 hover:bg-teal-50 hover:text-teal-900 transition-colors"
               >
                 {o.label} · {formatCurrency(o.precio)}
               </button>

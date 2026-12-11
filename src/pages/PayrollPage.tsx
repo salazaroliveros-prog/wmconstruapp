@@ -324,7 +324,7 @@ export default function PayrollPage() {
         <button
           type="button"
           onClick={() => navigate('/projects')}
-          className="mt-4 inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+          className="mt-4 inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-[var(--color-bg-elevated)] px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
         >
           ← Volver a proyectos
         </button>
@@ -351,7 +351,7 @@ export default function PayrollPage() {
           className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
             guardando || !resultadoCalculo
               ? 'bg-slate-300 text-slate-500 cursor-not-allowed'
-              : 'bg-teal-700 text-white hover:bg-teal-800'
+              : 'bg-[var(--color-primary)] text-white hover:bg-[var(--color-primary-hover)]'
           }`}
         >
           {guardando ? 'Guardando…' : 'Guardar planilla'}
@@ -391,7 +391,7 @@ export default function PayrollPage() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         {/* Panel izquierdo: configuración de planilla */}
         <div className="lg:col-span-1 space-y-4">
-          <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+          <div className="rounded-xl border border-slate-200 bg-[var(--color-bg-elevated)] p-4 shadow-sm">
             <h2 className="text-sm font-bold text-slate-900 mb-3">Configurar planilla</h2>
 
             <div className="space-y-3">
@@ -459,7 +459,7 @@ export default function PayrollPage() {
         {/* Panel central: resultado del cálculo */}
         <div className="lg:col-span-2 space-y-4">
           {resultadoCalculo && (
-            <div className="rounded-xl border border-slate-200 bg-white shadow-sm">
+            <div className="rounded-xl border border-slate-200 bg-[var(--color-bg-elevated)] shadow-sm">
               <div className="border-b border-slate-100 px-4 py-3">
                 <h2 className="text-sm font-bold text-slate-900">
                   Detalle de planilla · {resultadoCalculo.tipo_periodo}
@@ -573,7 +573,7 @@ export default function PayrollPage() {
           )}
 
           {/* Tabla de planillas guardadas */}
-          <div className="rounded-xl border border-slate-200 bg-white shadow-sm">
+          <div className="rounded-xl border border-slate-200 bg-[var(--color-bg-elevated)] shadow-sm">
             <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3">
               <h2 className="text-sm font-bold text-slate-900">Planillas registradas</h2>
             </div>
@@ -608,7 +608,7 @@ export default function PayrollPage() {
 
       {/* Panel derecho: acciones de estado de planilla */}
       {planillaEnEdicion && (
-        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+        <div className="rounded-xl border border-slate-200 bg-[var(--color-bg-elevated)] p-4 shadow-sm">
           <h2 className="text-sm font-bold text-slate-900 mb-3">Cambiar estado</h2>
           <p className="text-[11px] text-slate-500 mb-3">
             Planilla {planillaEnEdicion.tipo_periodo} · {formatDate(planillaEnEdicion.periodo_inicio)} al {formatDate(planillaEnEdicion.periodo_fin)}
@@ -627,7 +627,7 @@ export default function PayrollPage() {
                       ? 'border-slate-300 bg-slate-50 text-slate-400 cursor-not-allowed'
                       : planillaEnEdicion.estado === o.value
                         ? 'border-teal-200 bg-teal-50 text-teal-900'
-                        : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-100'
+                        : 'border-slate-300 bg-[var(--color-bg-elevated)] text-slate-700 hover:bg-slate-100'
                   }`}
                 >
                   {o.label}{planillaEnEdicion.estado === o.value ? ' (actual)' : ''}
@@ -638,7 +638,7 @@ export default function PayrollPage() {
           <button
             type="button"
             onClick={() => setEditandoPlanillaId(null)}
-            className="mt-3 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+            className="mt-3 w-full rounded-lg border border-slate-300 bg-[var(--color-bg-elevated)] px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
           >
             Cerrar
           </button>

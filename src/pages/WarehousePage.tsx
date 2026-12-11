@@ -304,7 +304,7 @@ export default function WarehousePage() {
         <button
           type="button"
           onClick={() => navigate('/projects')}
-          className="mt-4 inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+          className="mt-4 inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-[var(--color-bg-elevated)] px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
         >
           ← Volver a proyectos
         </button>
@@ -319,7 +319,7 @@ export default function WarehousePage() {
         <button
           type="button"
           onClick={() => navigate('/projects')}
-          className="mt-4 inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+          className="mt-4 inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-[var(--color-bg-elevated)] px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
         >
           ← Volver a proyectos
         </button>
@@ -382,7 +382,7 @@ export default function WarehousePage() {
       </div>
 
       {/* Stock por renglón */}
-      <div className="rounded-xl border border-slate-200 bg-white shadow-sm">
+      <div className="rounded-xl border border-slate-200 bg-[var(--color-bg-elevated)] shadow-sm">
         <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3">
           <h2 className="text-sm font-bold text-slate-900">Stock por renglón</h2>
         </div>
@@ -408,7 +408,7 @@ export default function WarehousePage() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         {/* Panel izquierdo: formulario de movimiento */}
         <div className="lg:col-span-1 space-y-4">
-          <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+          <div className="rounded-xl border border-slate-200 bg-[var(--color-bg-elevated)] p-4 shadow-sm">
             <h2 className="text-sm font-bold text-slate-900 mb-3">Nuevo movimiento</h2>
 
             <div className="space-y-3">
@@ -519,7 +519,7 @@ export default function WarehousePage() {
             </div>
             <div className="flex gap-2">
               <select
-                className="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs text-slate-700 focus:ring-2 focus:ring-teal-500 outline-none"
+                className="rounded-lg border border-slate-300 bg-[var(--color-bg-elevated)] px-2 py-1 text-xs text-slate-700 focus:ring-2 focus:ring-teal-500 outline-none"
                 value={filtroTipo}
                 onChange={(e) => setFiltroTipo(e.target.value as TipoMovimientoBodega | 'TODOS')}
               >
@@ -531,7 +531,7 @@ export default function WarehousePage() {
                 ))}
               </select>
               <select
-                className="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs text-slate-700 focus:ring-2 focus:ring-teal-500 outline-none"
+                className="rounded-lg border border-slate-300 bg-[var(--color-bg-elevated)] px-2 py-1 text-xs text-slate-700 focus:ring-2 focus:ring-teal-500 outline-none"
                 value={filtroRenglon}
                 onChange={(e) => setFiltroRenglon(e.target.value)}
               >
